@@ -60,6 +60,8 @@ rules/
 │   ├── voidlink_basic_auth_nov26.yml               VoidLink C2 Basic auth realm
 │   ├── vshell_favicon_nov26.yml                    Vshell C2 favicon
 │   └── vshell_title_nov26.yml                      Vshell C2 management platform
+├── database/
+│   └── rqlite_version_header_nov26.yml             rqlite version header
 ├── malware-panel/
 │   ├── hookbot_favicon_nov26.yml                   HookBot panel favicon
 │   ├── hookbot_title_nov26.yml                     HookBot panel
