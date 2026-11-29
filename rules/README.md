@@ -15,6 +15,7 @@ rules/
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
 │   ├── qdrant_root_nov26.yml                       Qdrant root document, with version
+│   ├── streamlit_page_nov26.yml                    Streamlit application shell
 │   └── tensorboard_page_nov26.yml                  TensorBoard page
 ├── c2/
 │   ├── adaptixc2_page_nov26.yml                    AdaptixC2 page
