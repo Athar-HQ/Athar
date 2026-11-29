@@ -70,6 +70,7 @@ rules/
 ├── offensive-tool/
 │   ├── aof_ai_infra_guard_favicon_nov26.yml        AI-Infra-Guard favicon
 │   ├── aof_ai_infra_guard_page_nov26.yml           AI-Infra-Guard web console page
+│   ├── aof_aida_nov26.yml                          AIDA dashboard title
 │   ├── aof_artex_nov26.yml                         family rule
 │   ├── aof_artex_antifox_nov26.yml                 AntiFox variant
 │   ├── aof_artex_antifox_favicon_nov26.yml         AntiFox favicon, MurmurHash3
@@ -87,19 +88,25 @@ rules/
 │   ├── aof_autocve_nov26.yml                       AutoCVE title
 │   ├── aof_autocve_favicon_nov26.yml               favicon, MurmurHash3
 │   ├── aof_autocve_favicon_sha256_nov26.yml        favicon, SHA-256
+│   ├── aof_bugtraceai_nov26.yml                    BugTraceAI-WEB dashboard title
 │   ├── aof_cairn_nov26.yml                         console title of the Cairn fork CL-STA-1238 used
 │   ├── aof_cairn_body_nov26.yml                    Cairn upstream console
 │   ├── aof_cairn_cert_nov26.yml                    the fork's certificate, common name
 │   ├── aof_cairn_cert_org_nov26.yml                the fork's certificate, organisation
+│   ├── aof_cyber_harness_nov26.yml                 cyber-harness workbench title and theme key
 │   ├── aof_cyberstrikeai_nov26.yml                 CyberStrikeAI title
 │   ├── aof_cyberstrikeai_cert_nov26.yml            default certificate
 │   ├── aof_cyberstrikeai_favicon_nov26.yml         favicon, MurmurHash3
 │   ├── aof_cyberstrikeai_favicon_sha256_nov26.yml  favicon, SHA-256
 │   ├── aof_cyberstrikeai_wordmark_nov26.yml        wordmark in the classic interface
+│   ├── aof_decepticon_nov26.yml                    Decepticon legacy dashboard title
 │   ├── aof_deepaudit_nov26.yml                     DeepAudit title
 │   ├── aof_deepaudit_favicon_nov26.yml             favicon, MurmurHash3
 │   ├── aof_deepaudit_favicon_sha256_nov26.yml      favicon, SHA-256
 │   ├── aof_luan1aoagent_nov26.yml                  LuaN1aoAgent workbench title
+│   ├── aof_mergen_mcp_nov26.yml                    Mergen MCP dashboard title
+│   ├── aof_nyxstrike_nov26.yml                     NyxStrike dashboard title
+│   ├── aof_open_kritt_nov26.yml                    open-kritt workspace title
 │   ├── aof_pentagi_cert_nov26.yml                  default certificate, issuer
 │   ├── aof_pentagi_cert_san_nov26.yml              default certificate, DNS name
 │   ├── aof_pentagi_favicon_nov26.yml               favicons, MurmurHash3
@@ -108,6 +115,7 @@ rules/
 │   ├── aof_redamon_nov26.yml                       RedAmon title
 │   ├── aof_redamon_favicon_nov26.yml               favicons, MurmurHash3
 │   ├── aof_redamon_favicon_sha256_nov26.yml        favicons, SHA-256
+│   ├── aof_redcell_nov26.yml                       RedCell console title
 │   ├── aof_strix_nov26.yml                         Strix results viewer title
 │   ├── aof_strix_favicon_nov26.yml                 viewer icon, MurmurHash3
 │   ├── aof_strix_favicon_sha256_nov26.yml          viewer icon, SHA-256
