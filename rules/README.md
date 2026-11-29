@@ -15,6 +15,7 @@ rules/
 │   ├── jupyter_redirect_nov26.yml                  Jupyter server redirect
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
+│   ├── optuna_dashboard_nov26.yml                  Optuna Dashboard, redirect and probed title
 │   ├── qdrant_root_nov26.yml                       Qdrant root document, with version
 │   ├── streamlit_page_nov26.yml                    Streamlit application shell
 │   └── tensorboard_page_nov26.yml                  TensorBoard page
