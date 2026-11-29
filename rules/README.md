@@ -51,6 +51,7 @@ rules/
 │   ├── salt_typhoon_ssh_banner_nov26.yml           Salt Typhoon ClosedSSH banner
 │   ├── sliver_cert_nov26.yml                       Sliver multiplayer certificate
 │   ├── smokedham_page_nov26.yml                    SMOKEDHAM page hashes
+│   ├── sovereign_title_nov26.yml                   Sovereign web console title
 │   ├── spacex1337_title_nov26.yml                  Space X 1337 C2 login title
 │   ├── supershell_page_nov26.yml                   Supershell C2 page
 │   ├── tuoni_cert_nov26.yml                        Tuoni C2 certificate
