@@ -63,7 +63,8 @@ rules/
 ├── iot/
 │   ├── go2rtc_title_nov26.yml                      go2rtc web interface title
 │   ├── mediamtx_server_header_nov26.yml            MediaMTX Server header
-│   └── nodered_page_nov26.yml                      Node-RED editor page
+│   ├── nodered_page_nov26.yml                      Node-RED editor page
+│   └── octoprint_version_nov26.yml                 OctoPrint version attribute, with version
 ├── malware-panel/
 │   ├── hookbot_favicon_nov26.yml                   HookBot panel favicon
 │   ├── hookbot_title_nov26.yml                     HookBot panel
