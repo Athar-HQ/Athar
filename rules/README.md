@@ -157,6 +157,8 @@ rules/
 ├── remote-access/
 │   ├── gotty_server_header_nov26.yml               GoTTY server header
 │   └── webssh_page_nov26.yml                       WebSSH client page
+├── web-server/
+│   └── caddy_server_header_nov26.yml               Caddy Server header
 └── …
 ```
 
