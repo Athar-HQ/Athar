@@ -124,6 +124,7 @@ rules/
 │   ├── aof_vulnhunter_favicon_nov26.yml            VulnHunter favicon
 │   ├── aof_vulnhunter_title_nov26.yml              VulnHunter title and body
 │   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title
+│   ├── 3proxy_admin_title_nov26.yml                3proxy web administration page title
 │   ├── burp_collaborator_server_nov26.yml          Burp Collaborator server header
 │   ├── chisel_server_nov26.yml                     Chisel server, health and version endpoints
 │   ├── frp_not_found_page_nov26.yml                frp server not-found page
