@@ -159,6 +159,7 @@ rules/
 │   └── webssh_page_nov26.yml                       WebSSH client page
 ├── web-server/
 │   ├── caddy_server_header_nov26.yml               Caddy Server header
+│   ├── dufs_assets_nov26.yml                       Dufs versioned asset path, with version
 │   ├── miniserve_page_nov26.yml                    miniserve internal asset path
 │   └── python_http_server_nov26.yml                Python http.server Server header, with Python version
 └── …
