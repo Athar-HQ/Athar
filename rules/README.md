@@ -156,6 +156,7 @@ rules/
 │   └── modlishka_cert_nov26.yml                    Modlishka generated certificate
 ├── remote-access/
 │   ├── gotty_server_header_nov26.yml               GoTTY server header
+│   ├── ttyd_server_header_nov26.yml                ttyd Server header, with version
 │   └── webssh_page_nov26.yml                       WebSSH client page
 └── …
 ```
