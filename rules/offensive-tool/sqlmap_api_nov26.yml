@@ -1,5 +1,8 @@
 title: Offensive Tool - sqlmap REST API server
 id: 3a121e53-e989-4c7c-ae00-27b811541750
+related:
+  - id: 69642f86-0d34-46ed-a863-078403bd7f80   # Offensive Tool - sqlmap REST API server without credentials
+    type: similar
 status: experimental
 description: |
   REST API server of sqlmap, the open-source SQL injection tool
@@ -13,7 +16,9 @@ description: |
   Server value, the content type, the Expires value and the missing
   challenge together. No single one identifies the tool, so the confidence
   is medium. Search engines can't test for a missing header, so their
-  queries drop that part.
+  queries drop that part. Versions from before 2026-06-10 run without
+  credentials and answer 404 instead; the rule sqlmap_api_open_nov26.yml
+  covers them.
 references:
   - https://github.com/sqlmapproject/sqlmap
   - https://github.com/sqlmapproject/sqlmap/blob/master/lib/utils/api.py

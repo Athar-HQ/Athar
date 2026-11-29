@@ -120,6 +120,7 @@ rules/
 │   ├── spiderfoot_favicon_sha256_nov26.yml         SpiderFoot icon, SHA-256
 │   ├── spiderfoot_title_nov26.yml                  SpiderFoot web interface title, with version
 │   ├── sqlmap_api_nov26.yml                        sqlmap REST API server
+│   ├── sqlmap_api_open_nov26.yml                   sqlmap REST API server of older versions, without credentials
 │   ├── updog_page_nov26.yml                        updog file server page
 │   └── wstunnel_page_nov26.yml                     wstunnel default page and certificate
 ├── phishing-kit/

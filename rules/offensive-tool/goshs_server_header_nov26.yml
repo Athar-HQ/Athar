@@ -11,7 +11,9 @@ description: |
   in "goshs/v1.1.4 (windows; go1.26.11)". The rule matches that prefix and
   reads the version. The directory listing also has a title that starts with
   "goshs - " and ends with the served directory, but a server that asks for
-  a password shows no page, while the header is still there.
+  a password shows no page, while the header is still there. In invisible
+  mode (-I) goshs sets no Server header, so the rule doesn't match such a
+  server.
 references:
   - https://github.com/patrickhener/goshs
   - https://goshs.de
