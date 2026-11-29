@@ -164,7 +164,7 @@ rules/
 │   ├── nginx_default_page_nov26.yml                nginx default welcome page
 │   ├── python_http_server_nov26.yml                Python http.server Server header, with Python version
 │   ├── tomcat_default_page_nov26.yml               Apache Tomcat default page, with version
-│   └── traefik_dashboard_nov26.yml                 Traefik dashboard, redirect and probed title
+│   └── traefik_default_cert_nov26.yml              Traefik default certificate
 └── …
 ```
 
