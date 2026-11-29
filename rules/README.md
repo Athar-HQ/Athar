@@ -10,6 +10,7 @@ One folder per category, using the controlled category list from the spec:
 rules/
 ├── ai-infrastructure/
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
+│   ├── gradio_config_nov26.yml                     Gradio application, with version
 │   ├── jupyter_redirect_nov26.yml                  Jupyter server redirect
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
