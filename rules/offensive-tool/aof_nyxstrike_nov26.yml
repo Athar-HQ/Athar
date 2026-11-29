@@ -33,12 +33,14 @@ confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
 tests:
-  # Upstream dashboard title and a synthetic near miss.
+  # Title from the upstream dashboard HTML.
   - name: NyxStrike dashboard
     expect: match
     response:
       http.title: 'NyxStrike'
-  - name: Extended NyxStrike title
+  # HTML report title with an example session name.
+  # https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/backend/server_api/ops/session_reports.py#L625
+  - name: NyxStrike security report
     expect: no_match
     response:
-      http.title: 'NyxStrike Documentation'
+      http.title: 'Security Report — NyxStrike demo assessment'

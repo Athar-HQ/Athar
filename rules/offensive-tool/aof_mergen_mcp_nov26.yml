@@ -38,7 +38,9 @@ tests:
     expect: match
     response:
       http.title: 'MERGEN — Arsenal'
-  - name: Page with an extended dashboard title
+  # HTML report title with an example session name.
+  # https://github.com/g4sk0/mergen-mcp/blob/1274a0c73505fb183997e742b8e6cd7053455607/server.py#L656-L658
+  - name: Mergen session report
     expect: no_match
     response:
-      http.title: 'MERGEN — Arsenal Documentation'
+      http.title: 'Mergen Report — sample-session'

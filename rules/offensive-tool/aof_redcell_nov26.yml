@@ -29,7 +29,7 @@ identifies:
   product: RedCell
   family: redcell
   category: offensive-tool
-confidence: high
+confidence: medium
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
   - Unrelated websites with REDCELL as their full HTML title
@@ -39,7 +39,8 @@ tests:
     expect: match
     response:
       http.title: 'REDCELL'
-  - name: Synthetic documentation-style title
+  # https://redcell.sh/
+  - name: RedCell terminal pentesting product site
     expect: no_match
     response:
-      http.title: 'REDCELL Documentation'
+      http.title: 'AI Pentesting Agent for Your Terminal, Scope-Guarded | RedCell'

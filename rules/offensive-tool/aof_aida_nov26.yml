@@ -32,12 +32,14 @@ confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
 tests:
-  # Upstream dashboard title and a synthetic near miss.
+  # Title from the upstream dashboard HTML.
   - name: AIDA dashboard
     expect: match
     response:
       http.title: 'AIDA - AI-Driven Security Assessment'
-  - name: Similar AIDA title
+  # Report template with an example assessment name.
+  # https://github.com/Vasco0x4/AIDA/blob/7f428c0b582292d8cb00ec5f7d8ed57d2de59cf9/backend/services/report_templates/report.html.j2#L5
+  - name: AIDA security report
     expect: no_match
     response:
-      http.title: 'AIDA - AI-Driven Security Assessment Documentation'
+      http.title: 'Example assessment — AIDA Security Report'

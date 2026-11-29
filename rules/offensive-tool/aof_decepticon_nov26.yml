@@ -34,12 +34,14 @@ confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
 tests:
-  # Upstream dashboard title and a synthetic near miss.
+  # Title from the upstream dashboard layout.
   - name: Decepticon legacy dashboard
     expect: match
     response:
       http.title: 'Decepticon — Autonomous Red Team Platform'
-  - name: Dashboard title with an added suffix
+  # Swagger UI title generated from the sandbox daemon's FastAPI app name.
+  # https://github.com/BitterSecurity/Decepticon/blob/d26ddaa1e3b0ccaffd50b982fcc2debeb650c840/packages/decepticon/decepticon/sandbox_server/app.py#L259-L263
+  - name: Decepticon sandbox API docs
     expect: no_match
     response:
-      http.title: 'Decepticon — Autonomous Red Team Platform Documentation'
+      http.title: 'Decepticon sandbox daemon - Swagger UI'

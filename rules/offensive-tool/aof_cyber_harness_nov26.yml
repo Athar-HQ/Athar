@@ -29,7 +29,7 @@ identifies:
   product: cyber-harness
   family: cyber-harness
   category: offensive-tool
-confidence: high
+confidence: medium
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
   - Unrelated pages using both the Cyber title and the same theme key

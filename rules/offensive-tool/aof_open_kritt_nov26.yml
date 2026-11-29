@@ -31,12 +31,13 @@ confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
 tests:
-  # Upstream workspace title and a synthetic near miss.
+  # Title from the upstream workspace HTML.
   - name: open-kritt workspace
     expect: match
     response:
       http.title: 'open·kritt'
-  - name: Extended open-kritt title
+  # https://kritt.ai/
+  - name: Kritt product site
     expect: no_match
     response:
-      http.title: 'open·kritt Documentation'
+      http.title: 'AI-Assisted Code Security Research | Kritt'
