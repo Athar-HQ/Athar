@@ -130,6 +130,7 @@ rules/
 │   ├── frp_not_found_page_nov26.yml                frp server not-found page
 │   ├── goshs_server_header_nov26.yml               goshs server header, with version
 │   ├── gowitness_title_nov26.yml                   gowitness report server title
+│   ├── hetty_title_nov26.yml                       Hetty web interface title
 │   ├── interactsh_body_nov26.yml                   Interactsh server landing page
 │   ├── ligolo_ng_cert_nov26.yml                    Ligolo-ng certificate organisation
 │   ├── mitmproxy_server_header_nov26.yml           mitmproxy server header, with version
