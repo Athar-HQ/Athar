@@ -61,7 +61,8 @@ rules/
 │   ├── vshell_favicon_nov26.yml                    Vshell C2 favicon
 │   └── vshell_title_nov26.yml                      Vshell C2 management platform
 ├── database/
-│   └── rqlite_version_header_nov26.yml             rqlite version header
+│   ├── rqlite_version_header_nov26.yml             rqlite version header
+│   └── victoriametrics_root_nov26.yml              VictoriaMetrics single-node root page
 ├── malware-panel/
 │   ├── hookbot_favicon_nov26.yml                   HookBot panel favicon
 │   ├── hookbot_title_nov26.yml                     HookBot panel
