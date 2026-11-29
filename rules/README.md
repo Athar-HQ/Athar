@@ -65,7 +65,8 @@ rules/
 │   ├── h2_console_nov26.yml                        H2 database web console
 │   ├── pocketbase_health_nov26.yml                 PocketBase, JSON 404 and probed health document
 │   ├── rqlite_version_header_nov26.yml             rqlite version header
-│   └── victoriametrics_root_nov26.yml              VictoriaMetrics single-node root page
+│   ├── victoriametrics_root_nov26.yml              VictoriaMetrics single-node root page
+│   └── zincsearch_header_nov26.yml                 ZincSearch version header
 ├── malware-panel/
 │   ├── hookbot_favicon_nov26.yml                   HookBot panel favicon
 │   ├── hookbot_title_nov26.yml                     HookBot panel
