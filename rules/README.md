@@ -62,7 +62,8 @@ rules/
 │   └── vshell_title_nov26.yml                      Vshell C2 management platform
 ├── iot/
 │   ├── go2rtc_title_nov26.yml                      go2rtc web interface title
-│   └── mediamtx_server_header_nov26.yml            MediaMTX Server header
+│   ├── mediamtx_server_header_nov26.yml            MediaMTX Server header
+│   └── nodered_page_nov26.yml                      Node-RED editor page
 ├── malware-panel/
 │   ├── hookbot_favicon_nov26.yml                   HookBot panel favicon
 │   ├── hookbot_title_nov26.yml                     HookBot panel
