@@ -9,6 +9,7 @@ One folder per category, using the controlled category list from the spec:
 ```text
 rules/
 ├── ai-infrastructure/
+│   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
 │   ├── gradio_config_nov26.yml                     Gradio application, with version
 │   ├── jupyter_redirect_nov26.yml                  Jupyter server redirect
