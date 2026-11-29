@@ -1,0 +1,50 @@
+title: IoT - MediaMTX
+id: c344d0d3-efde-4ca1-a066-6b2a620503c5
+status: experimental
+description: |
+  MediaMTX, an open-source media server and proxy for live video: it
+  receives and republishes streams over RTSP, RTMP, HLS, WebRTC and SRT, and
+  is a common bridge in front of IP cameras. Its HTTP listeners, HLS,
+  WebRTC and the API, name the product in the Server header. The baseline
+  request to the HLS port names no stream and gets a plain 404 with
+  "Server: mediamtx". The rule matches that header. Streams are readable
+  without credentials unless the operator configures authentication, so an
+  exposed server often shows the cameras it relays.
+references:
+  - https://github.com/bluenviron/mediamtx
+author: Ialle Teixeira
+date: 2026-11-29
+tags:
+  - category.iot
+target:
+  protocol: http
+  tls: auto
+  ports: [8888, 8889]   # default HLS and WebRTC ports
+detection:
+  selection_server:
+    http.headers.server: 'mediamtx'
+  condition: selection_server
+identifies:
+  product: MediaMTX
+  family: mediamtx
+  category: iot
+confidence: high
+falsepositives:
+  - Proxies in front of MediaMTX that pass the header on
+tests:
+  # Captured on 2026-11-29 from the HLS port of the MediaMTX 1.21.4 release
+  # started on localhost.
+  - name: 404 for a path that names no stream
+    expect: match
+    raw: "HTTP/1.1 404 Not Found\r\nContent-Type: text/plain\r\nServer: mediamtx\r\nDate: Sun, 29 Nov 2026 19:43:42 GMT\r\nContent-Length: 18\r\n\r\n404 page not found"
+  # Made-up near misses.
+  - name: Same 404 from another Go server
+    expect: no_match
+    response:
+      http.status_code: 404
+      http.body: '404 page not found'
+  - name: Older product name
+    expect: no_match
+    response:
+      http.status_code: 404
+      http.headers.server: 'rtsp-simple-server'
