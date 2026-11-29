@@ -5,12 +5,15 @@ description: |
   Report server of gowitness, an open-source tool that takes screenshots of
   web interfaces in bulk during reconnaissance. "gowitness report server"
   serves a web application to browse the results; its page is titled
-  "gowitness - a golang screenshotting tool by @leonjza". The rule matches
-  that title. The server has no authentication, so an exposed one shows
+  "gowitness - a golang screenshotting tool by @leonjza" in version 3 and
+  carries a magnifier emoji in front in version 2. The rule matches the
+  title's end, so it covers both. The server has no authentication, so an exposed one shows
   every target the operator scanned, with screenshots, headers and
   technologies.
 references:
   - https://github.com/sensepost/gowitness
+  - https://github.com/sensepost/gowitness/blob/3.2.2/web/ui/index.html
+  - https://github.com/sensepost/gowitness/blob/2.5.1/web/ui-templates/base.html
 author: Ialle Teixeira
 date: 2026-11-28
 tags:
@@ -24,7 +27,7 @@ target:
   ports: [7171]   # default port of "gowitness report server"
 detection:
   selection_title:
-    http.title: 'gowitness - a golang screenshotting tool by @leonjza'
+    http.title|endswith: 'gowitness - a golang screenshotting tool by @leonjza'
   condition: selection_title
 identifies:
   product: gowitness
@@ -35,8 +38,8 @@ confidence: high
 falsepositives:
   - Authorised use by penetration testers and attack-surface teams (the tool is dual-use)
 tests:
-  # Captured on 2026-11-28 from "gowitness report server" (latest release)
-  # started on localhost with an empty database.
+  # Captured on 2026-11-28 from "gowitness report server" 3.2.2 started on
+  # localhost with an empty database.
   - name: Report application
     expect: match
     raw: |
@@ -62,6 +65,11 @@ tests:
       </body>
 
       </html>
+  # Title from web/ui-templates/base.html in 2.5.1, not captured.
+  - name: Version 2 report server
+    expect: match
+    response:
+      http.title: '🔍 gowitness - a golang screenshotting tool by @leonjza'
   # Made-up near misses.
   - name: Project page on a code host
     expect: no_match
