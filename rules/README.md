@@ -157,6 +157,7 @@ rules/
 ├── remote-access/
 │   ├── filebrowser_page_nov26.yml                  File Browser title and client configuration
 │   ├── gotty_server_header_nov26.yml               GoTTY server header
+│   ├── meshcentral_cert_nov26.yml                  MeshCentral generated root certificate
 │   ├── meshcentral_title_nov26.yml                 MeshCentral login page title
 │   ├── ttyd_server_header_nov26.yml                ttyd Server header, with version
 │   ├── websockify_server_header_nov26.yml          websockify Server header, the usual host of noVNC
