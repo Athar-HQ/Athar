@@ -1,14 +1,12 @@
-title: Database - Meilisearch mini-dashboard
+title: Database - Meilisearch Mini-Dashboard Title
 id: ddd656b2-95f6-499d-b445-f75f26886393
 status: experimental
 description: |
-  Meilisearch, an open-source search engine. Started in its default
-  "development" environment it serves a search preview at "/", the
-  mini-dashboard, titled "Mini-dashboard | Meilisearch". The rule matches
-  that title. Development mode is also the mode in which a master key is
-  optional, so a match is very often an instance whose indexes anyone can
-  read, change and delete. In the "production" environment the dashboard is
-  off and the rule does not match.
+  Detects the Meilisearch search engine in its default "development"
+  environment by the title "Mini-dashboard | Meilisearch" of the dashboard it
+  serves at "/". A master key is optional in that mode, so a match is often
+  an instance whose indexes anyone can read and change. In the "production"
+  environment the dashboard is off and the rule does not match.
 references:
   - https://github.com/meilisearch/meilisearch
   - https://www.meilisearch.com/docs/learn/security/basic_security

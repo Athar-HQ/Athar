@@ -1,14 +1,11 @@
-title: Database - H2 Console
+title: Database - H2 Database Console Page
 id: b1e966d8-33cb-45b6-973f-9b157bc509d9
 status: experimental
 description: |
-  Web console of H2, the embedded Java SQL database. The console is a small
-  web server that connects to any JDBC URL the visitor enters. Its pages are
-  titled "H2 Console" and begin with the licence comment of the H2 Group.
-  The rule requires both. An exposed console is a well-known way to run
-  code on the host: a visitor can create a new database and define a
-  function in it, or point the console at a remote class. Spring Boot
-  applications enable it under /h2-console, which this rule does not cover.
+  Detects the web console of the H2 Java database by the title "H2 Console"
+  together with the licence comment of the H2 Group. An exposed console is a
+  well-known way to run code on the host. The console that Spring Boot
+  applications serve under /h2-console is not covered.
 references:
   - https://github.com/h2database/h2database
   - https://h2database.com/html/tutorial.html#tutorial_starting_h2_console

@@ -1,14 +1,12 @@
-title: Database - rqlite
+title: Database - rqlite Version Header
 id: 35846ad6-8a58-49a3-8c25-11b3693a67df
 status: experimental
 description: |
-  rqlite, an open-source distributed relational database built on SQLite. It
-  is queried over HTTP, and every HTTP response carries the header
-  X-Rqlite-Version, the redirect of GET / to /console/ included. The rule
-  matches the presence of that header and reads the version from it. rqlite
-  has no authentication unless the operator configures users, so an exposed
-  node usually lets anyone read and write the database through /db/query
-  and /db/execute.
+  Detects rqlite, an open-source distributed database built on SQLite, by the
+  X-Rqlite-Version header that every HTTP response carries, the redirect of
+  GET / to /console/ included. The rule also reads the version from that
+  header. rqlite has no authentication unless users are configured, so an
+  exposed node usually lets anyone read and write the database.
 references:
   - https://github.com/rqlite/rqlite
   - https://rqlite.io/docs/api/

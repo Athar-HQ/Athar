@@ -1,16 +1,14 @@
-title: Database - PocketBase
+title: Database - PocketBase Health Endpoint
 id: 1563575a-1b72-4d52-93c5-6a9c7f3550bb
 status: experimental
 description: |
-  PocketBase, an open-source backend in one file: an embedded SQLite
-  database with a REST API, authentication and an admin dashboard. When no
-  site is deployed in pb_public, GET / gets a JSON 404,
-  {"data":{},"message":"File not found.","status":404}. The rule requires
-  that document together with the answer of /api/health, which begins
-  {"message":"API is healthy.", fetched by a custom probe. It is therefore
-  active-only: athar scan needs -probes. An instance that serves a site at
-  "/" does not match. The dashboard is at /_/, and collections whose API
-  rules are left open can be read without an account.
+  Detects PocketBase, an open-source backend with an embedded SQLite database
+  and REST API, by the JSON 404 at "/",
+  {"data":{},"message":"File not found.","status":404}, together with the
+  answer of /api/health, which begins {"message":"API is healthy.". The
+  health answer is fetched by a custom
+  probe, so the rule is active-only: athar scan needs -probes. An instance
+  that serves a site at "/" does not match.
 references:
   - https://github.com/pocketbase/pocketbase
   - https://pocketbase.io/docs/

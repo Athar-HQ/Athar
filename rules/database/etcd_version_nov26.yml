@@ -1,16 +1,13 @@
-title: Database - etcd
+title: Database - etcd Version Endpoint
 id: 0d7ca9cd-e9f7-4c58-ba5f-60bf9f0f751c
 status: experimental
 description: |
-  Client port of etcd, the distributed key-value store that holds the state
-  of Kubernetes clusters and many other systems. It has no page at "/": the
-  baseline request gets Go's plain "404 page not found", which identifies
-  nothing. The rule therefore declares a custom probe for /version, whose
-  answer is a JSON document that begins {"etcdserver":" and gives the server
-  and cluster versions, and requires it together with the 404. It is
-  active-only: athar scan needs -probes, and search-engine queries only
-  carry the 404 and return a large superset. An etcd without client
-  certificate authentication lets anyone read every key, secrets included.
+  Detects the client port of etcd, the key-value store behind Kubernetes, by
+  the JSON answer of /version, which begins {"etcdserver":", together with
+  Go's plain "404 page not found" at "/". The /version answer is fetched by a
+  custom probe, so the rule is active-only: athar scan needs -probes, and
+  search-engine queries carry only the 404 and return a large superset. An
+  etcd without client certificate authentication lets anyone read every key.
 references:
   - https://github.com/etcd-io/etcd
   - https://etcd.io/docs/latest/op-guide/security/

@@ -1,13 +1,12 @@
-title: Database - ZincSearch
+title: Database - ZincSearch Version Header
 id: 97d53b83-5d6f-42cb-b584-1243a4d1f581
 status: experimental
 description: |
-  ZincSearch, an open-source search engine with an Elasticsearch-compatible
-  API, used as a light replacement for it. Every response carries a header
-  of its own, "Zinc", with the running version, the redirect of GET / to the
-  console at ./ui/ included. The rule matches the presence of that header
-  and reads the version. The console and API ask for the administrator
-  account created at first start.
+  Detects ZincSearch, an open-source search engine with an
+  Elasticsearch-compatible API, by its own response header "Zinc", which
+  carries the running version on every response, the redirect of GET / to
+  ./ui/ included. The rule also reads the version. Pharo's Zinc HTTP server
+  sends "Server: Zinc HTTP Components" instead and does not match.
 references:
   - https://github.com/zincsearch/zincsearch
 author: Ialle Teixeira
@@ -51,3 +50,8 @@ tests:
     response:
       http.status_code: 200
       http.headers.x-elastic-product: 'Elasticsearch'
+  - name: Pharo Zinc HTTP server
+    expect: no_match
+    response:
+      http.status_code: 200
+      http.headers.server: 'Zinc HTTP Components 2.0 (Pharo/13.1)'

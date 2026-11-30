@@ -1,14 +1,12 @@
-title: Database - VictoriaMetrics single-node
+title: Database - VictoriaMetrics Single-Node Root Page
 id: 461c471a-219b-4569-8387-f0fe46eece74
 status: experimental
 description: |
-  VictoriaMetrics, an open-source time series database and monitoring
-  system, in its single-node form. GET / returns a plain page of links that
-  begins with the heading "Single-node VictoriaMetrics", followed by the
-  build version and the list of useful endpoints. The rule matches that
-  heading at the start of the body and reads the version. The server has no
-  authentication unless the operator sets one, so an exposed instance lets
-  anyone query, and usually write and delete, the stored metrics.
+  Detects single-node VictoriaMetrics, an open-source time series database, by
+  the heading "Single-node VictoriaMetrics" at the start of the page GET /
+  returns. The rule also reads the build version from that page. The server
+  has no authentication unless one is set, so an exposed instance lets anyone
+  query, and usually write and delete, its metrics.
 references:
   - https://github.com/VictoriaMetrics/VictoriaMetrics
   - https://docs.victoriametrics.com/
