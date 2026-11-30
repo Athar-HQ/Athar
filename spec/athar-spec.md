@@ -146,7 +146,7 @@ The taxonomy is what makes a rule portable. Fields describe one service (IP and 
 Three rules keep the taxonomy portable:
 
 - **Hash fields name their algorithm** (`.mmh3`, `.md5`, `.sha256`). A scanner computes all of them; a backend uses the one its engine supports.
-- **Engine-proprietary values** (FOFA `fid` and `app`, Shodan `http.component`, Censys labels, Modat `fingerprints.*` and `tag`, urlscan verdicts, brands and `content.technologies`) are not taxonomy fields. They go into `native` or an `x-<engine>.` namespace that other backends and the scanner ignore.
+- **Engine-proprietary values** (FOFA `fid` and `app`, Shodan `http.component`, Censys labels, Modat `fingerprints.*` and `tag`, urlscan verdicts, brands and `content.technologies`) are not taxonomy fields. They go into `native` or an `x-<engine>.` namespace that other backends and the scanner ignore. The engine name is lowercase letters and digits, and the field after it is a dotted name of letters, digits, `_` and `-`, such as `x-censys.host.services.labels`: converters copy it into the query as written.
 - **Engine-specific header hashes** (FOFA `header_hash`, ZoomEye `http.header_hash`) stay out until their algorithms are documented.
 
 ## 6. Detection

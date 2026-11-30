@@ -1,7 +1,10 @@
 // Package fields holds the Athar field taxonomy (spec section 5).
 package fields
 
-import "strings"
+import (
+	"regexp"
+	"strings"
+)
 
 // taxonomy lists every field a rule may use, as defined in spec section 5.
 var taxonomy = map[string]bool{
@@ -68,12 +71,13 @@ func Known(name string) bool {
 	if h, ok := strings.CutPrefix(name, HeaderPrefix); ok {
 		return h != "" && h == strings.ToLower(h)
 	}
-	if rest, ok := strings.CutPrefix(name, "x-"); ok {
-		engine, field, found := strings.Cut(rest, ".")
-		return found && engine != "" && field != ""
-	}
-	return false
+	return engineField.MatchString(name)
 }
+
+// engineField is an x-<engine>.<field> name. Converters copy the field into
+// the engine's query as written, so it is limited to dotted names: a quote, a
+// space or a parenthesis would change the query around it.
+var engineField = regexp.MustCompile(`^x-[a-z0-9]+(?:\.[A-Za-z0-9_][A-Za-z0-9_-]*)+$`)
 
 // EngineSpecific reports whether name is in an x-<engine>. namespace, which the
 // scanner ignores.
