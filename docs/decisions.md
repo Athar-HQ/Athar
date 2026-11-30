@@ -124,4 +124,4 @@ Consumers that don't support host rules would ignore them. The scanner would get
 - [x] Build `athar convert` for FOFA, Shodan, Censys, ZoomEye, Modat, urlscan.io and Hunt.io
 - [x] Convert rules to Nuclei templates
 - [x] Convert rules to an Nmap script (NSE)
-- [ ] Seed 20–30 rules with tests from published hunts (ARTEX family, common C2 panels)
+- [x] Seed 20–30 rules with tests from published hunts (ARTEX family, common C2 panels); 176 rules in ten categories by 30 November 2026
