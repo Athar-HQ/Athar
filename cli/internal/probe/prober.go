@@ -3,6 +3,7 @@ package probe
 import (
 	"bytes"
 	"context"
+	"crypto/rsa"
 	"crypto/tls"
 	"crypto/x509"
 	"fmt"
@@ -414,10 +415,18 @@ func certFields(f eval.Fields, c *x509.Certificate) {
 // selfSigned: subject equals issuer and the signature verifies with the
 // certificate's own key. CheckSignatureFrom is not used because it also
 // requires the CA flag, which many self-signed leaf certificates lack.
+// The server picks the key, so an RSA key larger than maxSelfSignedRSABits
+// is not checked: verifying with it costs far more than any real
+// certificate needs, and such a certificate counts as not self-signed.
 func selfSigned(c *x509.Certificate) bool {
+	if k, ok := c.PublicKey.(*rsa.PublicKey); ok && k.N.BitLen() > maxSelfSignedRSABits {
+		return false
+	}
 	return bytes.Equal(c.RawSubject, c.RawIssuer) &&
 		c.CheckSignature(c.SignatureAlgorithm, c.RawTBSCertificate, c.Signature) == nil
 }
+
+const maxSelfSignedRSABits = 8192
 
 func setString(f eval.Fields, key, v string) {
 	if v != "" {
