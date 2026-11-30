@@ -7,16 +7,14 @@ related:
     type: similar
 status: experimental
 description: |
-  Rebranded deployments of the family (derivatives), such as NKW, AntiFox,
-  ARGOS, HekerAI, ExploitFinder and RedOps: the family title without the
-  original ARTEX favicon. The published hunt finds them by excluding that
-  favicon. This rule also excludes titles that start with ARTEX, so it
-  matches exactly what the family rule matches and the ARTEX rule does not:
-  every family console is either ARTEX or a rebrand. A rebrand that kept the
-  ARTEX favicon counts as ARTEX, except ScopeWeaver: the fork ships that
-  favicon unchanged, so titles that start with ScopeWeaver count as a rebrand
-  whatever their favicon. The brand comes from the title, as in the family
-  rule.
+  Detects rebranded ARTEX family deployments (such as NKW, AntiFox, ARGOS,
+  HekerAI, ExploitFinder and RedOps) by the family title suffix when the
+  favicon is not the ARTEX one (MurmurHash3 -576220750) and the title does not
+  start with "ARTEX". Titles that start with "ScopeWeaver" count as a rebrand
+  whatever their favicon, because that fork ships the ARTEX favicon unchanged.
+  So the rule matches exactly what the family rule matches and the ARTEX rule
+  does not. The rule also reads the brand from the title, as the family rule
+  does.
 references:
   - https://x.com/MalGamy12/status/2124782039555547288
 author: Gameel Ali (@MalGamy12)

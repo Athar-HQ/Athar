@@ -2,11 +2,11 @@ title: C2 - Sliver multiplayer certificate
 id: 6c452df0-40ef-49e9-9583-c6c09d305a78
 status: experimental
 description: |
-  Sliver's multiplayer (operator) listener presents a certificate issued by
-  a CA named "operators" for the subject "multiplayer". The original query
-  combined this with a second service on the same host (an HTTP banner
-  hash), which one rule can't express and which is dropped. The original
-  queries are kept under native.
+  Detects the multiplayer (operator) listener of Sliver by its certificate:
+  the subject common name "multiplayer" together with the issuer common name
+  "operators", the CA that issues it. The original query also needed a second
+  service on the same host (an HTTP banner hash), which one rule can't express
+  and which is dropped. The original queries are kept under native.
 references:
   - https://github.com/BishopFox/sliver
 author: Shared by trusted source

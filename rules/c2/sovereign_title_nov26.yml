@@ -2,10 +2,10 @@ title: C2 - Sovereign web console
 id: a4ae43a0-6a9e-4dd8-9b31-44abf896efc6
 status: experimental
 description: |
-  Web console of Sovereign, an open-source C2 framework written in Go that
-  serves its React console, REST API and beacon endpoints from one binary on
-  one port. Matches the full HTML title "Sovereign - Professional Red Team
-  C2 Framework" set in frontend/index.html.
+  Detects the web console of Sovereign, an open-source C2 framework written in
+  Go that serves its React console, REST API and beacon endpoints from one
+  binary on one port, by the exact title "Sovereign - Professional Red Team C2
+  Framework" set in frontend/index.html.
 references:
   - https://github.com/r0si/sovereign
   - https://github.com/r0si/sovereign/blob/09fece330388bf9edf09ed69e448f4ba7e8c4600/frontend/index.html#L18

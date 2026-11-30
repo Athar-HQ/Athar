@@ -5,12 +5,12 @@ related:
     type: similar
 status: experimental
 description: |
-  The icons RedAmon ships in webapp/public, by their MurmurHash3 (Shodan/FOFA
-  style): favicon.ico (964522141) and favicon.png (-1953467025). The root
-  layout links favicon.ico as the icon and favicon.png as the Apple touch
-  icon; athar scan hashes favicon.ico, which is also the /favicon.ico most
-  engines fetch. Finds consoles whatever their title says. Censys has no
-  MurmurHash3 field; the SHA-256 favicon rule covers it.
+  Detects the RedAmon console by the MurmurHash3 (Shodan/FOFA style) of either
+  icon it ships in webapp/public: 964522141 (favicon.ico) or -1953467025
+  (favicon.png). The root layout links favicon.ico as the icon and favicon.png
+  as the Apple touch icon; athar scan hashes favicon.ico, which is also the
+  /favicon.ico most engines fetch. It finds consoles whatever their title
+  says. Censys has no MurmurHash3 field; the SHA-256 favicon rule covers it.
 references:
   - https://github.com/samugit83/redamon
 author: Gameel Ali (@MalGamy12)

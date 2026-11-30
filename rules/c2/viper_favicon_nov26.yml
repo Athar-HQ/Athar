@@ -2,9 +2,10 @@ title: C2 - Viper C2 favicon
 id: 96491f93-f87d-41bf-9ce7-9ff94e0ee8bd
 status: experimental
 description: |
-  Favicon of the Viper C2 platform, by its MD5. It finds Viper servers
-  whatever their title says; the title rule needs the landing page hash as
-  well, because the title "VIPER" alone is common.
+  Detects the Viper C2 platform by the MD5 of its favicon,
+  "a7469955bff5e489d2270d9b389064e1". It finds Viper servers whatever their
+  title says; the title rule needs the landing page hash as well, because the
+  title "VIPER" alone is common.
 references:
   - Internal Research
 author: Shared by trusted source

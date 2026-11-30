@@ -2,9 +2,8 @@ title: Phishing Kit - Evilginx API certificate organisation
 id: a716710d-518e-4197-8684-b40c7b207bc2
 status: experimental
 description: |
-  Evilginx, a reverse-proxy phishing framework that bypasses MFA, runs an API
-  server whose certificate has the issuer organisation "Evilginx API". The
-  rule matches that organisation.
+  Detects the API server of Evilginx, a reverse-proxy phishing framework that
+  bypasses MFA, by the TLS certificate issuer organisation "Evilginx API".
 references:
   - https://github.com/kgretzky/evilginx2
 author: Shared by trusted source

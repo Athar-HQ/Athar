@@ -5,12 +5,13 @@ related:
     type: variant-of
 status: experimental
 description: |
-  The AntiFox-branded deployment of the ARTEX family, often exposed on port 443.
-  Recognised by the family title plus either the AntiFox brand at the start of
-  the title or a TLS certificate for an antifox.<ip>.nip.io name. The hunt also
-  reports *.sslip.io certificates on AntiFox hosts; sslip.io and nip.io are
-  public wildcard DNS services used by many unrelated sites, so only the
-  antifox-prefixed name is used.
+  Detects the AntiFox-branded deployment of the ARTEX family by the family
+  title suffix ("自主渗透测试控制台" or its Korean, English, Portuguese, Russian or
+  Japanese form) together with either a title that starts with "AntiFox" or a
+  TLS certificate SAN matching antifox.<ip>.nip.io. AntiFox hosts may also
+  carry *.sslip.io certificates, but sslip.io and nip.io are public wildcard
+  DNS services used by many unrelated sites, so only the antifox-prefixed name
+  is used.
 references:
   - https://x.com/SansLimit3/status/2118049610996564345
 author: Gameel Ali (@MalGamy12)

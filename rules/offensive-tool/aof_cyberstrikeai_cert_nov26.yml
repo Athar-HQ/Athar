@@ -5,9 +5,9 @@ related:
     type: similar
 status: experimental
 description: |
-  The self-signed certificate CyberStrikeAI generates when it serves HTTPS
-  without one: subject CN "CyberStrikeAI", DNS name localhost, valid for 365
-  days (internal/app/main_server_tls.go). Finds consoles whatever their title
+  Detects CyberStrikeAI consoles by the subject CN "CyberStrikeAI" of the
+  self-signed certificate the tool generates when it serves HTTPS without one
+  (internal/app/main_server_tls.go). It finds consoles whatever their title
   says.
 references:
   - https://github.com/AIPentest/CyberStrikeAI

@@ -2,12 +2,13 @@ title: Agentic Offensive Framework - RedAmon
 id: ce6d9777-bf15-4864-a7e4-4628692bf699
 status: experimental
 description: |
-  Web console of RedAmon, an open-source, self-hosted AI penetration testing
-  framework that maps an attack surface into a graph and exploits it with
-  autonomous agents. Matched by the page title "RedAmon", which the Next.js
-  root layout (webapp/src/app/layout.tsx) sets for every page; the only page
-  that overrides it (invite) uses the same title. The favicon is covered by
-  separate rules.
+  Detects the web console of RedAmon, an open-source, self-hosted AI
+  penetration testing framework, by the exact page title "RedAmon". The
+  Next.js root layout (webapp/src/app/layout.tsx) sets this title for every
+  page, and the invite page, the only one that overrides it, uses the same
+  title. Without a session GET / redirects to /login, and athar scan does not
+  follow redirects, so it never sees the title. The separate favicon rules
+  find those consoles, because /favicon.ico is served without a session.
 
   Without a session, GET / answers with a redirect to /login. athar scan does
   not follow redirects, so it never sees this title; the favicon rules find

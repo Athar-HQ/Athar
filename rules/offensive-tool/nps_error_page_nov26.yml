@@ -5,15 +5,14 @@ related:
     type: similar
 status: experimental
 description: |
-  HTTP proxy port of an nps server. nps is an open-source intranet
-  penetration proxy that tunnels TCP, UDP, HTTP and SOCKS5 traffic to hosts
-  behind NAT, widely used by intruders to keep access to internal networks.
-  A request for a host name that no client has registered, which is what a
-  request by IP address is, gets the error page in
-  web/static/page/error.html: titled "nps error", with the line
-  "404 not found,power by nps" and a link to ehang.io/nps. The server sends
-  it as a bare status line with no headers at all. The rule matches the
-  link text. An operator can edit the page file; such servers do not match.
+  Detects the HTTP proxy port of an nps server by a 404 response whose body
+  contains "power by <a href="//ehang.io/nps">nps</a>". nps is an open-source
+  intranet penetration proxy that tunnels TCP, UDP, HTTP and SOCKS5 traffic to
+  hosts behind NAT, widely used by intruders to keep access to internal
+  networks. A request for a host name that no client has registered, such as a
+  request by IP address, gets the error page web/static/page/error.html,
+  titled "nps error" and sent as a bare status line with no headers. Servers
+  whose operator edited the page do not match.
 references:
   - https://github.com/ehang-io/nps
   - https://github.com/ehang-io/nps/blob/master/web/static/page/error.html

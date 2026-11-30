@@ -2,13 +2,11 @@ title: Offensive Tool - uploadserver directory listing
 id: cd23f88e-970b-4823-b61b-bde9ee9764de
 status: experimental
 description: |
-  uploadserver, a Python module that extends "python -m http.server" with a
-  file upload page. Penetration testing guides recommend it for pulling
-  files off a target with nothing but curl. It serves Python's standard
-  directory listing and injects its own lines into it, each block wrapped in
-  the HTML comment "Injected by uploadserver", with a link to /upload. The
-  rule matches that comment. The title and Server header are the standard
-  library's and identify nothing.
+  Detects uploadserver, a Python module that adds a file upload page to
+  "python -m http.server", by the HTML comment "<!-- Injected by uploadserver
+  -->" that it puts into the standard directory listing. Penetration testing
+  guides recommend it for pulling files off a target with nothing but curl.
+  The title and Server header are the standard library's and identify nothing.
 references:
   - https://github.com/Densaugeo/uploadserver
   - https://pypi.org/project/uploadserver/

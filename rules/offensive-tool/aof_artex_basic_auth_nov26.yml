@@ -5,11 +5,12 @@ related:
     type: similar
 status: experimental
 description: |
-  ARTEX deployments that protect the console with HTTP Basic authentication.
-  The server answers with 401 and the realm "ARTEX", so neither the console
-  title nor its route is visible, and the family and ARTEX rules can't match.
-  The realm is the only signal, which is why confidence is medium: another
-  product could use the same realm name.
+  Detects ARTEX deployments that protect the console with HTTP Basic
+  authentication by the WWW-Authenticate header 'Basic realm="ARTEX",
+  charset="UTF-8"' on the 401 response. Neither the console title nor its
+  route is visible, so the family and ARTEX rules can't match. The realm is
+  the only signal, which is why confidence is medium: another product could
+  use the same realm name.
 references:
   - https://magnify.modat.io/search?query=same_service(protocol%3D%22http%22+transport%3D%22tcp%22+http.headers%3D%22Www-Authenticate%3A+Basic+realm%3D%5C%22ARTEX%5C%22%2C+charset%3D%5C%22UTF-8%5C%22%22)&page=1&page_size=10&level=hosts
 author: Florian Roth

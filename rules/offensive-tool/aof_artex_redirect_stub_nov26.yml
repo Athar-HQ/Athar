@@ -7,16 +7,12 @@ related:
     type: similar
 status: experimental
 description: |
-  ARTEX deployments whose landing page is not the console but a short HTML
-  page that sends the browser on to it: the title is "artex" in lowercase,
-  and a meta refresh plus a location.replace() script point to
-  /function/tasks/, the console's task view. The console with the family
-  title is served there. The baseline probe requests / and follows no
-  redirects, so the family, ARTEX, stylesheet and LLM-driven console rules
-  see only this page and do not match; without this rule only the ARTEX
-  favicon rule finds such a host. Seen on one of 15 live ARTEX hosts on
-  2026-11-26. Linked as similar rather than variant-of because the page does
-  not carry the family title.
+  Detects ARTEX deployments whose landing page is a short redirect page rather
+  than the console, by the title "artex" together with "url=/function/tasks/"
+  in the body. The page sends the browser on to /function/tasks/, where the
+  console is served. The baseline probe requests / and follows no redirects,
+  so the family, ARTEX, stylesheet and LLM-driven console rules do not match
+  such a host; without this rule only the ARTEX favicon rule finds it.
 author: Florian Roth
 date: 2026-11-26
 tags:

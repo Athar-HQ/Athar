@@ -2,8 +2,8 @@ title: Agentic Offensive Framework - Decepticon (Legacy Dashboard)
 id: 551480eb-8edc-4914-a529-924577441e79
 status: experimental
 description: |
-  Legacy web dashboard of Decepticon, an open-source autonomous red team
-  framework. Matches the full HTML title "Decepticon — Autonomous Red Team
+  Detects the legacy web dashboard of Decepticon, an open-source autonomous
+  red team framework, by the full HTML title "Decepticon — Autonomous Red Team
   Platform" set by the Next.js root layout. Upstream removed the open-source
   dashboard in November 2026.
 references:

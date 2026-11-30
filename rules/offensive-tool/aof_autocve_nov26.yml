@@ -5,11 +5,11 @@ related:
     type: similar
 status: experimental
 description: |
-  Web interface of AutoCVE, an open-source agent-driven platform for automated
-  CVE discovery: source code auditing, vulnerability verification and
-  reporting. Its README credits DeepAudit's architecture as its starting
-  point. Matched by the page title "AutoCVE" from frontend/index.html. The
-  favicon is covered by separate rules.
+  Detects the web interface of AutoCVE, an open-source agent-driven platform
+  for automated CVE discovery (source code auditing, vulnerability
+  verification and reporting), by the page title "AutoCVE" from
+  frontend/index.html. Its README credits DeepAudit's architecture as its
+  starting point. The favicon is covered by separate rules.
 references:
   - https://github.com/larlarua/AutoCVE
 author: Gameel Ali (@MalGamy12)

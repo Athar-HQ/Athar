@@ -2,9 +2,11 @@ title: C2 - DesRedTeam favicon
 id: 4d33b3e5-4926-477e-98e7-67d0d388d13d
 status: experimental
 description: |
-  Favicon of DesRedTeam, a red-team platform with an integrated C2 (DesShell),
-  by its SHA-256. It finds DesRedTeam panels whatever their title says; the
-  title rule covers engines that store no favicon hash.
+  Detects panels of DesRedTeam, a red-team platform with an integrated C2
+  (DesShell), by the SHA-256 of the favicon,
+  "e2f62688c9f991cad61d62137999d4f1f0d49fb297166c9c6c8b288fa606bb29". It finds
+  panels whatever their title says; the title rule covers engines that store
+  no favicon hash.
 references:
   - https://github.com/Desred7eam/DesRedTeam
 author: Shared by trusted source

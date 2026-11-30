@@ -2,11 +2,11 @@ title: C2 - Covenant web console title
 id: 4f4b26f6-d8e1-4b3a-ac98-617b47946c79
 status: experimental
 description: |
-  The Covenant web console is titled "Covenant". A bare title is common, so
-  the rule also requires the Kestrel server header that Covenant's ASP.NET
-  host sends. The original query also required the Bootstrap technology
-  label, which has no taxonomy field and is dropped. The original queries
-  are kept under native.
+  Detects the Covenant web console by the exact title "Covenant" together with
+  the Server header "Kestrel" sent by its ASP.NET host. A bare title is
+  common, so both are required. The original query also required the Bootstrap
+  technology label, which has no taxonomy field and is dropped. The original
+  queries are kept under native.
 references:
   - https://github.com/cobbr/Covenant
 author: Shared by trusted source

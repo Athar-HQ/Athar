@@ -2,9 +2,10 @@ title: C2 - Hak5 Cloud C2 favicon
 id: ff17e481-1db9-4fb0-9c47-897ad74d6795
 status: experimental
 description: |
-  Favicon of Hak5 Cloud C2, the server that manages Hak5 implants, by its MD5.
-  It finds Cloud C2 servers whatever their title says; the title and page-hash
-  rules cover the other signals.
+  Detects Hak5 Cloud C2, the server that manages Hak5 implants, by the MD5 of
+  its favicon, "57f501d6fee2fdb024795abbdb750ad5". It finds Cloud C2 servers
+  whatever their title says; the title and page-hash rules cover the other
+  signals.
 references:
   - Internal Research
 author: Shared by trusted source

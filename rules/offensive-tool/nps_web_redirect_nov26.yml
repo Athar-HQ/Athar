@@ -5,16 +5,15 @@ related:
     type: similar
 status: experimental
 description: |
-  Web management interface of an nps server, the open-source intranet
-  penetration proxy. Without a session, GET / shows no page: the base
-  controller (web/controllers/base.go) answers 302 with the location
-  /login/index. The interface is built on the beego framework, which names
-  itself in the Server header, "beegoServer:" and its version, and sets the
-  session cookie beegosessionID. The baseline probe follows no redirect, so
-  the rule matches the redirect with those two beego defaults. Another beego
-  application whose login page is at /login/index would match too, hence the
-  medium confidence. The default credentials in the sample configuration are
-  admin and 123, so exposed interfaces are often open to anyone.
+  Detects the web management interface of an nps server by a 302 redirect to
+  /login/index together with a Server header that starts with "beegoServer"
+  and a Set-Cookie header that starts with "beegosessionID="; all are required
+  together. Without a session, the base controller (web/controllers/base.go)
+  answers GET / with this redirect, and the beego framework adds the two
+  defaults. Another beego application whose login page is at /login/index
+  would match too, hence the medium confidence. The sample configuration's
+  default credentials are admin and 123, so exposed interfaces are often open
+  to anyone.
 references:
   - https://github.com/ehang-io/nps
   - https://github.com/ehang-io/nps/blob/master/web/controllers/base.go

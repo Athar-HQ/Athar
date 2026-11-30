@@ -2,9 +2,10 @@ title: Agentic Offensive Framework - LuaN1aoAgent
 id: a30cab22-c0da-442f-93c5-70be0861f034
 status: experimental
 description: |
-  Web workbench for reviewing run activity, task graphs, and artifacts in
-  LuaN1aoAgent, an autonomous penetration testing agent. Matches the full
-  HTML title "鸾鸟渗透智能体 · Agent Workbench" set in web/index.html.
+  Detects the web workbench of LuaN1aoAgent, an autonomous penetration testing
+  agent, by the full HTML title "鸾鸟渗透智能体 · Agent Workbench" set in
+  web/index.html. The workbench is used to review run activity, task graphs
+  and artifacts.
 references:
   - https://github.com/SanMuzZzZz/LuaN1aoAgent/blob/19403774c802cea07c389af56a9310eab190da7a/web/index.html#L7
   - https://github.com/SanMuzZzZz/LuaN1aoAgent/blob/19403774c802cea07c389af56a9310eab190da7a/README.md#web-workbench

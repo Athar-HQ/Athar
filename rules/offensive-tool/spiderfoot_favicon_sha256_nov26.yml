@@ -7,10 +7,11 @@ related:
     type: similar
 status: experimental
 description: |
-  Web interface of SpiderFoot, an open-source OSINT automation tool. Matched
-  by the SHA-256 of its icon, spiderfoot/static/img/spiderfoot-icon.png, for
-  engines that store that hash (Censys, Modat, Hunt.io). Computed from the
-  file in the repository, which has not changed since July 2021.
+  Detects the web interface of SpiderFoot, an open-source OSINT automation
+  tool, by the SHA-256 of its icon, spiderfoot/static/img/spiderfoot-icon.png,
+  for engines that store this hash (Censys, Modat, Hunt.io). The hash is
+  computed from the file in the repository, which has not changed since July
+  2021.
 references:
   - https://github.com/smicallef/spiderfoot
   - https://github.com/smicallef/spiderfoot/blob/master/spiderfoot/static/img/spiderfoot-icon.png

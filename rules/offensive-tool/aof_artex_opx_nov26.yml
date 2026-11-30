@@ -5,18 +5,14 @@ related:
     type: similar
 status: experimental
 description: |
-  The OPX-branded deployment of the ARTEX family, first seen on 2026-11-25.
-  It replaces the family's title suffix with '运维控制台' ("operations
-  console"), so the title reads 'OPX — 运维控制台'. The rest of the landing
-  page is the family's: the same Next.js stylesheet, the meta description
-  'LLM 驱动的自主渗透测试系统控制台' and a redirect to /function/tasks.
-  Unrelated operations dashboards use the same title words, so the rule also
-  needs the meta description and the OPX brand at the start of the title.
-  Linked as similar rather than variant-of because the family rule does not
-  match this title. Widening the family title instead would need a body
-  condition, which Shodan cannot OR with the other titles.
-  Confidence is medium because the rule rests on a single console, found in
-  our own scan; no published hunt confirms the brand.
+  Detects the OPX-branded deployment of the ARTEX family by three signals
+  required together: a title containing "运维控制台" ("operations console"), a
+  title starting with "OPX", and the family meta description "LLM
+  驱动的自主渗透测试系统控制台" in the body. OPX replaces the family title suffix, so the
+  family rule does not match it. Unrelated operations dashboards use the same
+  title words, which is why the brand and meta description are also needed.
+  Confidence is medium because the rule rests on a single console found in
+  Athar's own scan; no published hunt confirms the brand.
 author: Florian Roth
 date: 2026-11-25
 modified: 2026-11-26

@@ -5,15 +5,14 @@ related:
     type: similar
 status: experimental
 description: |
-  Administration server of Gophish, an open-source phishing framework. When
-  it starts with TLS and finds no certificate, it creates a self-signed one
-  whose subject is only an organisation, O=Gophish, with no common name
-  (CheckAndCreateSSL in util/util.go). Subject and issuer are the same, so
-  the rule requires the organisation in both. That keeps out a certificate a
-  public CA issued to a company of that name. Forks that keep this code, such
-  as evilgophish, present the same certificate. The rule finds the admin
-  server whatever its pages look like, also behind a path the operator
-  changed, as long as the generated certificate is in use.
+  Detects the administration server of Gophish, an open-source phishing
+  framework, by the self-signed certificate it creates when started with TLS
+  and no certificate: subject organisation "Gophish" and issuer organisation
+  "Gophish", required together (CheckAndCreateSSL in util/util.go). Requiring
+  both keeps out a certificate a public CA issued to a company of that name.
+  Forks that keep this code, such as evilgophish, match too. The rule finds
+  the admin server whatever its pages look like, also behind a changed path,
+  as long as the generated certificate is in use.
 references:
   - https://github.com/gophish/gophish
   - https://github.com/gophish/gophish/blob/master/util/util.go

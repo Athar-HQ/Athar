@@ -2,10 +2,10 @@ title: Agentic Offensive Framework - AI-Infra-Guard console page
 id: 55ed965a-9a38-4d54-955a-e74ad3355c88
 status: experimental
 description: |
-  Tencent's AI-Infra-Guard is an AI red-teaming and infrastructure-scanning
-  platform. The rule matches the SHA-256 of its console page given in the
-  original query. The original query's `http.files.sha256` alternative is a
-  favicon and is covered by its own rule.
+  Detects the console of Tencent's AI-Infra-Guard, an AI red-teaming and
+  infrastructure-scanning platform, by the SHA-256 of its console page as
+  given in the original query. The original query's http.files.sha256
+  alternative is a favicon and is covered by its own rule.
 references:
   - https://github.com/Tencent/AI-Infra-Guard
 author: Shared by trusted source

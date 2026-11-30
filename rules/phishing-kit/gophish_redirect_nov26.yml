@@ -5,21 +5,14 @@ related:
     type: similar
 status: experimental
 description: |
-  Administration server of Gophish, an open-source phishing framework.
-  Without a session, GET / does not show a page: RequireLogin
-  (middleware/middleware.go) answers 307 with the location /login?next=%2F.
-  The baseline probe follows no redirect, so the title "Gophish - Login" is
-  never seen, and the rule matches the redirect itself. Three more defaults
-  ride on that response and make it specific (registerRoutes in
-  controllers/route.go): the gorilla/csrf cookie _gorilla_csrf, which is set
-  on every request that brings none, and the two headers ApplySecurityHeaders
-  adds, Content-Security-Policy "frame-ancestors 'none';" and
-  X-Frame-Options DENY. The rule requires the status, the location, the
-  cookie and the policy together. Each of them alone is common; another Go
-  application would have to share the same login path, the same CSRF library
-  and the same one-directive policy to match. Forks that keep this code, such
-  as evilgophish, match too. Older releases that sent no policy header do
-  not; the certificate rule covers them.
+  Detects the administration server of Gophish, an open-source phishing
+  framework, by its answer to GET / without a session: status 307, Location
+  "/login?next=%2F", a Set-Cookie that starts with "_gorilla_csrf=" and the
+  Content-Security-Policy "frame-ancestors 'none';", all required together.
+  Each alone is common; another Go application would need the same login
+  path, CSRF library and one-directive policy to match. Forks that keep this
+  code, such as evilgophish, match too. Older releases that sent no policy
+  header do not; the certificate rule covers them.
 references:
   - https://github.com/gophish/gophish
   - https://github.com/gophish/gophish/blob/master/middleware/middleware.go

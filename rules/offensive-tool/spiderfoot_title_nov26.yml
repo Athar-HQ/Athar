@@ -7,15 +7,14 @@ related:
     type: similar
 status: experimental
 description: |
-  Web interface of SpiderFoot, an open-source OSINT automation tool that
-  footprints a target with more than 200 modules. Every page starts from one
-  header template, spiderfoot/templates/HEADER.tmpl, whose title is
-  "SpiderFoot v" followed by the running version, as in "SpiderFoot v4.0.0".
-  GET / is the scan list and needs no session unless the operator created a
-  passwd file. The rule matches titles that start with "SpiderFoot v" and a
-  digit, so the hosted product ("SpiderFoot HX"), pages about the tool and
-  other names that begin the same way do not match, and reads the version
-  from the title.
+  Detects the web interface of SpiderFoot, an open-source OSINT automation
+  tool, by a title that starts with "SpiderFoot v" followed by a digit, as in
+  "SpiderFoot v4.0.0"; both checks are required together. The rule also reads
+  the version. Every page takes this title from
+  spiderfoot/templates/HEADER.tmpl, and GET / is the scan list, open without a
+  session unless the operator created a passwd file. The hosted product
+  ("SpiderFoot HX"), pages about the tool and other names that begin the same
+  way do not match.
 references:
   - https://github.com/smicallef/spiderfoot
   - https://github.com/smicallef/spiderfoot/blob/master/spiderfoot/templates/HEADER.tmpl

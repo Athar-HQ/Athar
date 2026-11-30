@@ -2,8 +2,10 @@ title: C2 - Vshell C2 favicon
 id: 578d04b2-3599-42e1-8b5e-6db5c369be48
 status: experimental
 description: |
-  Favicon of the Vshell C2 management panel, by its SHA-256. It finds Vshell
-  panels whatever their title says; the panel rule matches the page text.
+  Detects the Vshell C2 management panel by the SHA-256 of its favicon,
+  "562982402c04a4549dbcf4ef8108ecf5b62be48bc285eee127f5445840e0c3e0". It finds
+  Vshell panels whatever their title says; the panel rule matches the page
+  text.
 references:
   - https://censys.com/blog/vshell
 author: Shared by trusted source

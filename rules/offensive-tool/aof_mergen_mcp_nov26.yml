@@ -2,10 +2,10 @@ title: Agentic Offensive Framework - Mergen MCP
 id: 450817db-5d73-4293-9ac3-a14920a8eb34
 status: experimental
 description: |
-  Web dashboard of Mergen MCP, an open-source penetration testing toolkit
-  that exposes red-team tools to AI agents over the Model Context Protocol.
-  Matches the full HTML title "MERGEN — Arsenal" set in dashboard/index.html
-  and served on GET /.
+  Detects the web dashboard of Mergen MCP, an open-source penetration testing
+  toolkit that exposes red-team tools to AI agents over the Model Context
+  Protocol, by the full HTML title "MERGEN — Arsenal" set in
+  dashboard/index.html and served on GET /.
 references:
   - https://github.com/g4sk0/mergen-mcp/blob/1274a0c73505fb183997e742b8e6cd7053455607/dashboard/index.html#L7
   - https://github.com/g4sk0/mergen-mcp/blob/1274a0c73505fb183997e742b8e6cd7053455607/server.py#L160-L165

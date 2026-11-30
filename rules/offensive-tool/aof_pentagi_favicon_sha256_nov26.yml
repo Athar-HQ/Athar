@@ -5,10 +5,11 @@ related:
     type: similar
 status: experimental
 description: |
-  The same favicons as the PentAGI favicon rule, by their SHA-256, for engines
-  that store that hash instead of MurmurHash3 (Censys, Modat). The hashes are
-  computed from frontend/public/favicon/favicon-96x96.png, favicon.svg and
-  favicon.ico in the project repository.
+  Detects PentAGI by the SHA-256 of any of the three favicons in
+  frontend/public/favicon (favicon-96x96.png, favicon.svg and favicon.ico),
+  the same icons as the MurmurHash3 favicon rule. It is for engines that store
+  this hash instead of MurmurHash3 (Censys, Modat). The hashes are computed
+  from the files in the project repository.
 references:
   - https://github.com/vxcontrol/pentagi
 author: Gameel Ali (@MalGamy12)

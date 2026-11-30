@@ -5,16 +5,14 @@ related:
     type: similar
 status: experimental
 description: |
-  REST API server of sqlmap (sqlmapapi.py -s) in versions from before
-  2026-06-10, when sqlmap pull request 6073 made credentials mandatory. Most
-  installed copies are still such versions, and they run without
-  credentials unless the operator sets them, so anyone who reaches the port
-  can start scans. Such a server answers GET / from error404 in
-  lib/utils/api.py: status 404 and the body "Nothing here", with the
-  headers of security_headers, which replace the Server header with the
-  literal word "Server" and set Expires "0". The rule requires all four.
-  No single one identifies the tool, so the confidence is medium. Current
-  versions answer 401 instead; the rule sqlmap_api_nov26.yml covers them.
+  Detects the REST API server of sqlmap (sqlmapapi.py -s) in versions from
+  before 2026-06-10 by a 404 response with the body "Nothing here", the
+  literal Server header "Server" and Expires "0", all required together. These
+  come from error404 and security_headers in lib/utils/api.py. Such versions
+  run without credentials unless the operator sets them, so anyone who reaches
+  the port can start scans. No single signal identifies the tool, so the
+  confidence is medium. Current versions answer 401 instead;
+  sqlmap_api_nov26.yml covers them.
 references:
   - https://github.com/sqlmapproject/sqlmap
   - https://github.com/sqlmapproject/sqlmap/blob/7dc414b06bd49c39c7d2e40edfcda68dc7546f5f/lib/utils/api.py#L323-L350

@@ -2,9 +2,9 @@ title: C2 - HypeAgent C2 certificate
 id: 539d4e0a-db64-4f23-91aa-35aa708d2e6d
 status: experimental
 description: |
-  HypeAgent C2 listeners present a self-signed certificate with organisation
-  "Hype", common name "Hype" and the DNS name localhost, for subject and
-  issuer alike.
+  Detects HypeAgent C2 listeners by their self-signed certificate: common name
+  "Hype" and organisation "Hype" for subject and issuer alike, together with
+  the SAN "localhost". All five fields are required together.
 references:
   - Internal Research
 author: Shared by trusted source

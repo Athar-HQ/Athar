@@ -2,14 +2,15 @@ title: C2 - DeimosC2 Go 404 page and example certificate
 id: 17442472-50d4-4973-8edc-7b838dd97f4c
 status: experimental
 description: |
-  DeimosC2 serves its console over HTTPS with the Go example certificate,
-  organisation "Acme Co". The page hash in the original query is the SHA-256
-  of the plain text "404 page not found", the default 404 reply of Go web
-  frameworks such as Gin; on urlscan.io it appears on thousands of unrelated
-  sites. Together the two signals show a Go HTTPS server with the example
-  certificate, which DeimosC2 is one of, so the rule is low confidence and
-  needs another signal to confirm DeimosC2. The original queries are kept
-  under native.
+  Detects Go HTTPS servers that may be DeimosC2 by the Go example certificate,
+  with organisation "Acme Co" for subject and issuer, together with the
+  SHA-256 of the page body,
+  "99eb12f2ab3c4866a353e098ffa3cb7a967e617c49b98480394ec5d8ea92b094". That
+  hash is of the plain text "404 page not found", the default 404 reply of Go
+  web frameworks such as Gin, which urlscan.io shows on many unrelated sites.
+  DeimosC2 is only one of the servers that match, so the rule is low
+  confidence and needs another signal to confirm DeimosC2. The original
+  queries are kept under native.
 references:
   - https://github.com/DeimosC2/DeimosC2
   - https://github.com/frknaykc/Awesome-Malicious-Infra-Hunting-Queries

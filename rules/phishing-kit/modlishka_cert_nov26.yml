@@ -2,16 +2,14 @@ title: Phishing Kit - Modlishka generated certificate
 id: c12c4b00-a393-400d-9a66-c629105b2ed6
 status: experimental
 description: |
-  Modlishka, an open-source reverse proxy for phishing that relays a real
-  site to the victim and captures credentials and session cookies, second
-  factors included. When the operator supplies no certificate, its autocert
-  plugin (plugin/autocert.go) issues one for the phishing domain at start-up:
-  the subject carries the organisation "Mother Nature" and the country
-  "Earth", and it is signed by a CA embedded in the source whose every name
-  field is "pl". The rule requires the subject organisation and the issuer's
-  organisation and common name together. It finds a proxy whatever site it
-  relays, because the certificate does not depend on the target. Operators
-  who install a real certificate for their domain do not match.
+  Detects Modlishka, an open-source phishing reverse proxy that captures
+  credentials and session cookies, second factors included, by the
+  certificate its autocert plugin generates when the operator supplies none
+  (plugin/autocert.go). The rule requires the subject organisation "Mother
+  Nature" together with the issuer organisation "pl" and issuer common name
+  "pl". It finds a proxy whatever site it relays, because the certificate
+  does not depend on the target. Operators who install a real certificate for
+  their domain do not match.
 references:
   - https://github.com/drk1wi/Modlishka
   - https://github.com/drk1wi/Modlishka/blob/master/plugin/autocert.go

@@ -2,9 +2,10 @@ title: C2 - Geacon_Pro certificate
 id: c9841bc6-3c24-4a3a-8ba2-37534cf1dd8c
 status: experimental
 description: |
-  Certificate "C=KZ, O=NN Fern Sub, OU=NN Fern, CN=foren.zik" seen on
-  infrastructure of Geacon_Pro, a Go implementation of Cobalt Strike's
-  beacon.
+  Detects infrastructure of Geacon_Pro, a Go implementation of Cobalt Strike's
+  beacon, by the certificate "C=KZ, O=NN Fern Sub, OU=NN Fern, CN=foren.zik".
+  The rule requires the subject and issuer common name "foren.zik" together
+  with the subject organisation "NN Fern Sub".
 references:
   - https://github.com/frknaykc/Awesome-Malicious-Infra-Hunting-Queries
 author: Shared by trusted source

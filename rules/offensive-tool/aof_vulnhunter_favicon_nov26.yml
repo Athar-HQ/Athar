@@ -2,9 +2,9 @@ title: Agentic Offensive Framework - VulnHunter favicon
 id: d71ed4d2-7191-4866-a7c2-6404b950a978
 status: experimental
 description: |
-  Favicon of the VulnHunter console, an AI-driven vulnerability-discovery
-  platform, by its SHA-256. It finds the console whatever its title says. The
-  original queries are kept under native.
+  Detects the console of VulnHunter, an AI-driven vulnerability-discovery
+  platform, by the SHA-256 of its favicon. It finds the console whatever its
+  title says. The original queries are kept under native.
 references:
   - Internal Research
 author: Shared by trusted source

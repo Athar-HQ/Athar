@@ -2,13 +2,13 @@ title: Offensive Tool - reverse_ssh certificate
 id: c5e34800-839a-488b-8c4a-2a74d8ede110
 status: experimental
 description: |
-  reverse_ssh's web server generates a TLS certificate that copies the
-  identity of Cloudflare: country US, organisation "Cloudflare, Inc" and a
-  common name taken from the server's configured address (genX509KeyPair in
-  pkg/mux/multiplexer.go). The original query matches that common name as
-  "ip:port", and the rule does the same. The original query's banner hash
-  has no taxonomy field and is dropped. The original queries are kept under
-  native.
+  Detects the web server of reverse_ssh by its generated TLS certificate,
+  which copies the identity of Cloudflare: the subject and issuer organisation
+  must both contain "Cloudflare", and the subject and issuer common name must
+  both be an "ip:port" address. genX509KeyPair in pkg/mux/multiplexer.go takes
+  that common name from the server's configured address. The original query's
+  banner hash has no taxonomy field and is dropped. The original queries are
+  kept under native.
 references:
   - https://github.com/NHAS/reverse_ssh
   - https://github.com/NHAS/reverse_ssh/blob/main/pkg/mux/multiplexer.go

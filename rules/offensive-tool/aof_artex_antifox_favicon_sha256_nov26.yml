@@ -7,11 +7,10 @@ related:
     type: similar
 status: experimental
 description: |
-  The same icon as the AntiFox favicon rule, by its SHA-256, for engines that
-  store that hash instead of MurmurHash3 (Censys, Modat). Computed over the
-  raw icon bytes stored in the Shodan AntiFox records (the favicon data,
-  base64-decoded): all 320 records with icon data carried this one file
-  (2026-11-24).
+  Detects the AntiFox deployment of the ARTEX family by the SHA-256 of its
+  favicon, the same icon as the AntiFox favicon rule. It is for engines that
+  store that hash instead of MurmurHash3 (Censys, Modat). The hash was
+  computed over the raw icon bytes stored in Shodan's AntiFox records.
 references:
   - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
 author: Tomoki Murota (@reservoir-cmyk)

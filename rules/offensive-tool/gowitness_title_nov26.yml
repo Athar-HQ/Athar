@@ -2,14 +2,12 @@ title: Offensive Tool - gowitness report server
 id: 465d812f-c3a2-422e-9a01-dc03b60d6841
 status: experimental
 description: |
-  Report server of gowitness, an open-source tool that takes screenshots of
-  web interfaces in bulk during reconnaissance. "gowitness report server"
-  serves a web application to browse the results; its page is titled
-  "gowitness - a golang screenshotting tool by @leonjza" in version 3 and
-  carries a magnifier emoji in front in version 2. The rule matches the
-  title's end, so it covers both. The server has no authentication, so an exposed one shows
-  every target the operator scanned, with screenshots, headers and
-  technologies.
+  Detects the report server of gowitness, an open-source tool that screenshots
+  web interfaces in bulk during reconnaissance, by a title that ends with
+  "gowitness - a golang screenshotting tool by @leonjza". This covers version
+  3 and version 2, which puts a magnifier emoji in front. The server has no
+  authentication, so an exposed one shows every target the operator scanned,
+  with screenshots, headers and technologies.
 references:
   - https://github.com/sensepost/gowitness
   - https://github.com/sensepost/gowitness/blob/3.2.2/web/ui/index.html

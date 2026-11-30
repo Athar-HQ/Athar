@@ -2,10 +2,11 @@ title: Agentic Offensive Framework - DeepAudit
 id: b1968c15-6753-4749-8530-be52d3601827
 status: experimental
 description: |
-  Web interface of DeepAudit, an open-source multi-agent AI system that
-  describes itself as an "AI hacker team" for finding vulnerabilities. Matched
-  by the page title "DeepAudit" from frontend/index.html. The favicon is
-  covered by separate rules.
+  Detects the web interface of DeepAudit, an open-source multi-agent AI system
+  that describes itself as an "AI hacker team" for finding vulnerabilities, by
+  the page title "DeepAudit" from frontend/index.html. The favicon is covered
+  by separate rules. Unrelated projects named DeepAudit, such as financial
+  audit tools, can match.
 references:
   - https://github.com/lintsinghua/DeepAudit
 author: Gameel Ali (@MalGamy12)

@@ -2,16 +2,15 @@ title: Agentic Offensive Framework - ARTEX family
 id: 0ce69e91-baee-4475-81ee-4b8eca1a6c3b
 status: experimental
 description: |
-  Web console of an agentic offensive framework (AOF) that is deployed under
-  many brand names (ARTEX, AntiFox, NKW, LMTex, MiniHunter, SHRIKE, SKARN,
-  GOOGTEX and others). The family is named after ARTEX, its most common brand.
-  Every brand keeps the same title suffix in one of six languages: Chinese
-  '自主渗透测试控制台' (most common), Korean '자율 침투 테스트 콘솔', English 'Autonomous
-  Penetration Testing Console', Brazilian Portuguese 'Console de teste de
-  penetração autônomo', Russian 'Консоль автономного пентеста' or Japanese
-  '自律型ペネトレーションテストコンソール'. The brand
-  comes before the suffix, separated by an em dash, a colon or a middle dot.
-  Matching the suffix instead of the brand is what finds the rebrands.
+  Detects the web console of the ARTEX family, an agentic offensive framework
+  deployed under many brand names (ARTEX, AntiFox, NKW, LMTex, MiniHunter,
+  SHRIKE, SKARN, GOOGTEX and others), by its title suffix. Every brand keeps
+  the suffix in one of six languages: Chinese "自主渗透测试控制台", Korean "자율 침투 테스트
+  콘솔", English "Autonomous Penetration Testing Console", Brazilian Portuguese
+  "Console de teste de penetração autônomo", Russian "Консоль автономного
+  пентеста" or Japanese "自律型ペネトレーションテストコンソール". Matching the suffix instead of
+  the brand is what finds the rebrands. The rule also reads the brand, the
+  part of the title before the separator.
 references:
   - https://x.com/MalGamy12/status/2115089738403037207
   - https://x.com/SansLimit3/status/2118049610996564345

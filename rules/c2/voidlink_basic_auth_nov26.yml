@@ -2,8 +2,9 @@ title: C2 - VoidLink C2 Basic auth realm
 id: 73d03d7c-a3eb-40bb-a2aa-3d049771a823
 status: experimental
 description: |
-  VoidLink, a Linux cloud malware framework described by Check Point Research,
-  protects its C2 panel with Basic auth whose realm is "VoidLink C2".
+  Detects the C2 panel of VoidLink, a Linux cloud malware framework described
+  by Check Point Research, by its Basic auth header WWW-Authenticate: Basic
+  realm="VoidLink C2", charset="UTF-8".
 references:
   - https://research.checkpoint.com/2026/voidlink-the-cloud-native-malware-framework
 author: Shared by trusted source

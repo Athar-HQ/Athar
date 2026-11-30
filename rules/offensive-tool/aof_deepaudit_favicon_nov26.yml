@@ -5,10 +5,10 @@ related:
     type: similar
 status: experimental
 description: |
-  The icon DeepAudit's page links, frontend/public/logo_deepaudit.png, by its
-  MurmurHash3 (Shodan/FOFA style), computed from the file in the repository.
-  Finds interfaces whatever their title says. Censys has no MurmurHash3 field;
-  the SHA-256 favicon rule covers it.
+  Detects the interface of DeepAudit by the MurmurHash3 of the icon its page
+  links, frontend/public/logo_deepaudit.png, which is -757437337. It finds
+  interfaces whatever their title says. Censys has no MurmurHash3 field; the
+  SHA-256 favicon rule covers it.
 references:
   - https://github.com/lintsinghua/DeepAudit
 author: Gameel Ali (@MalGamy12)

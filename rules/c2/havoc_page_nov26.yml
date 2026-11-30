@@ -2,11 +2,12 @@ title: C2 - Havoc 404 page
 id: 27595477-b49f-44a3-9756-615d901a836f
 status: experimental
 description: |
-  Havoc answers unknown requests with a fixed nginx-style 404 page
-  (teamserver/pkg/handlers/404.html) and the header "X-Havoc: true". The
-  rule matches the SHA-256 of that page, which was re-computed from the
-  project file, and also the header on its own. The header is a Havoc
-  default in the teamserver source, but operators can strip it.
+  Detects the Havoc C2 teamserver by either of two signals: the SHA-256 of its
+  fixed nginx-style 404 page (teamserver/pkg/handlers/404.html),
+  "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0", or the
+  header "X-Havoc: true" on its own. The page hash was re-computed from the
+  project file. The header is a Havoc default in the teamserver source, but
+  operators can strip it.
 references:
   - https://github.com/HavocFramework/Havoc
   - https://github.com/HavocFramework/Havoc/blob/main/teamserver/pkg/handlers/http.go

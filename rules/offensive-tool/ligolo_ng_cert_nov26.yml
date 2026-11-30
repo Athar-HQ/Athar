@@ -2,8 +2,9 @@ title: Offensive Tool - Ligolo-ng certificate organisation
 id: ba924d8f-dc56-45dd-820b-662f058c4365
 status: experimental
 description: |
-  Ligolo-ng, a tunnelling tool used for pivoting, generates a self-signed
-  certificate with the organisation "ligolo" for subject and issuer.
+  Detects Ligolo-ng, a tunnelling tool used for pivoting, by its self-signed
+  certificate, whose subject organisation and issuer organisation are both
+  "ligolo". Both fields are required together.
 references:
   - https://github.com/nicocha30/ligolo-ng
 author: Shared by trusted source

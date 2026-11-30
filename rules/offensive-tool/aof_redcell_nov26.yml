@@ -2,9 +2,10 @@ title: Agentic Offensive Framework - RedCell
 id: 19a10d53-3f50-44a3-b40f-38307376785d
 status: experimental
 description: |
-  Web console of RedCell, an open-source platform that uses autonomous AI
-  agents for penetration testing and reporting. Matches the full HTML title
-  "REDCELL" set in apps/web/index.html.
+  Detects the web console of RedCell, an open-source platform that uses
+  autonomous AI agents for penetration testing and reporting, by the exact
+  HTML title "REDCELL" set in apps/web/index.html. Unrelated websites with
+  that exact title match too.
 references:
   - https://github.com/martian56/redcell/blob/9fb2600650d3476a65bdc001c3773d767f68c736/apps/web/index.html#L23
   - https://github.com/martian56/redcell/blob/9fb2600650d3476a65bdc001c3773d767f68c736/docker/web/nginx.conf#L1-L9

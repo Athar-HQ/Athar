@@ -2,10 +2,10 @@ title: C2 - AsyncRAT default server certificate
 id: f87b054d-19b5-48c8-b4a4-5b8b0ea0f4f0
 status: experimental
 description: |
-  AsyncRAT servers present a self-signed TLS certificate whose subject and
-  issuer are both "CN=AsyncRAT Server", the default name of its server
-  certificate. Finds listeners whatever the port, as long as the default
-  certificate is kept.
+  Detects AsyncRAT servers by their default self-signed TLS certificate, whose
+  subject and issuer common names are both "AsyncRAT Server"; the two fields
+  are required together. It finds listeners on any port, as long as the
+  default certificate is kept.
 references:
   - https://github.com/NYAN-x-CAT/AsyncRAT-C-Sharp
   - https://attack.mitre.org/software/S1087/

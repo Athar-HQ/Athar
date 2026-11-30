@@ -7,12 +7,11 @@ related:
     type: similar
 status: experimental
 description: |
-  The auto-generated TLS certificate of the customized Cairn fork that
-  CL-STA-1238 used (see the Cairn rule): its subject common name contains
-  "Cairn auto-generated TLS certificate", and its organisation is "Cairn
-  Platform" (see the related rule). Upstream Cairn serves plain HTTP and
-  generates no certificate. Finds the fork's consoles whatever their title
-  says, as long as the certificate is kept.
+  Detects consoles of the customised Cairn fork that CL-STA-1238 used by its
+  auto-generated TLS certificate, whose subject common name contains "Cairn
+  auto-generated TLS certificate". Upstream Cairn serves plain HTTP and
+  generates no certificate. The rule finds the fork's consoles whatever their
+  title says, as long as the certificate is kept.
 references:
   - https://definitely-not-c2.com/Autonomous_AI_Hunting/
   - https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/

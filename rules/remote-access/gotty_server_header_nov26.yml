@@ -2,13 +2,12 @@ title: Remote Access - GoTTY server header
 id: 9b472ae3-b33f-4222-b61c-38f30687a3b5
 status: experimental
 description: |
-  GoTTY, an open-source tool that shares a terminal as a web application:
-  it runs a command, usually a shell, and gives its terminal to whoever
-  opens the page. Every response carries the header "Server: GoTTY". The
-  rule matches that header. The page title is the command and the host
-  name, as in "bash@host", so it differs on every server. GoTTY has no
-  authentication unless the operator adds a credential, and with
-  --permit-write an exposed instance is an unauthenticated shell.
+  Detects GoTTY, an open-source tool that shares a terminal, usually a shell,
+  as a web application, by the header "Server: GoTTY" on every response. The
+  page title is the command and host name, as in "bash@host", so it differs
+  on every server and is not used. GoTTY has no authentication unless the
+  operator adds a credential, and with --permit-write an exposed instance is
+  an unauthenticated shell.
 references:
   - https://github.com/sorenisanerd/gotty
   - https://github.com/yudai/gotty

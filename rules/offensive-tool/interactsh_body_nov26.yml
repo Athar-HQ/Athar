@@ -2,12 +2,12 @@ title: Offensive Tool - Interactsh server landing page
 id: 688d4e4e-3f32-40fc-b7ae-c6b55795abb3
 status: experimental
 description: |
-  Interactsh is an out-of-band (OAST) interaction server from
-  ProjectDiscovery. Its default landing page is titled "Interactsh Server"
-  and its replies carry the header "X-Interactsh-Version" unless disabled;
-  both come from pkg/server/http_server.go. The original query matched the
-  word "interactsh" in the banner. The original queries are kept under
-  native.
+  Detects an Interactsh server, ProjectDiscovery's out-of-band (OAST)
+  interaction server, by either the body string "<h1> Interactsh Server </h1>"
+  of its default landing page or the presence of the header
+  "X-Interactsh-Version", which its replies carry unless disabled. Both come
+  from pkg/server/http_server.go. Security teams that run their own OAST
+  server match too. The original queries are kept under native.
 references:
   - https://github.com/projectdiscovery/interactsh
   - https://raw.githubusercontent.com/projectdiscovery/interactsh/main/pkg/server/http_server.go

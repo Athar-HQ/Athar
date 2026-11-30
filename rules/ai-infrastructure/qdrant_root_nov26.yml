@@ -2,13 +2,12 @@ title: AI Infrastructure - Qdrant
 id: 147b7ea6-36a6-4625-b6b3-552f2e7afae9
 status: experimental
 description: |
-  Qdrant, an open-source vector database used for semantic search and
-  retrieval-augmented generation. Its REST port answers GET / with a small
-  JSON document that names the product, "qdrant - vector search engine", and
-  gives the version and the commit it was built from. The rule matches the
-  title field at the start of that document and reads the version. Qdrant
-  has no authentication unless the operator sets an API key, so an exposed
-  server usually lets anyone read and delete collections.
+  Detects Qdrant, an open-source vector database used for semantic search and
+  retrieval-augmented generation, by the JSON document its REST port returns
+  for GET /, whose body starts with
+  '{"title":"qdrant - vector search engine"'. The rule also reads the
+  version. Qdrant has no authentication unless the operator sets an API key,
+  so an exposed server usually lets anyone read and delete collections.
 references:
   - https://github.com/qdrant/qdrant
   - https://qdrant.tech/documentation/guides/security/

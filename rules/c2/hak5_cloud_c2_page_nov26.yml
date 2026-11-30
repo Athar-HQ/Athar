@@ -2,8 +2,9 @@ title: C2 - Hak5 Cloud C2 page hashes
 id: 23c7d901-184f-42be-9de5-82be4c9e0cd2
 status: experimental
 description: |
-  SHA-256 of the Cloud C2 landing page in five builds. The hashes come from
-  the original query and are not re-measured here. The original queries are
+  Detects the Hak5 Cloud C2 landing page by the SHA-256 of the page body,
+  matching any of five values, one for each of five builds. The hashes come
+  from the original query and were not re-measured. The original queries are
   kept under native.
 references:
   - https://docs.hak5.org/cloud-c2

@@ -7,17 +7,12 @@ related:
     type: similar
 status: experimental
 description: |
-  Favicon of the AntiFox build, matched on its own, so it also covers
-  deployments whose title no longer carries the brand, which the AntiFox
-  rule (title and certificate) misses. Because it uses one signal, confirm
-  hits with that rule. The hash was published by ReversingLabs. In the
-  stored Shodan records gathered for AntiFox on 2026-11-24, 320 of the 321
-  records had icon data and every one of them carried this same icon file
-  (SHA-256 68e261808e123d7f33675acac8ca66132fcbc4e4c70a11c5b76487736b221c68);
-  the remaining record had no icon data. That population was gathered by
-  title, so it shows the icon is stable across the observed deployments;
-  title-changed deployments are covered by the rule's design, not measured
-  separately.
+  Detects the AntiFox deployment of the ARTEX family by its favicon
+  MurmurHash3, -1356779733, matched on its own. It also covers deployments
+  whose title no longer carries the brand, which the AntiFox rule (title and
+  certificate) misses. Because it uses one signal, confirm hits with that
+  rule. The hash was published by ReversingLabs, and the icon was stable
+  across the observed AntiFox deployments.
 references:
   - https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
 author: Tomoki Murota (@reservoir-cmyk)

@@ -2,18 +2,13 @@ title: Offensive Tool - goshs server header
 id: 32f68688-992c-4bd3-a9a9-99d7747b8e28
 status: experimental
 description: |
-  goshs, an open-source file server written for penetration testers as a
-  replacement for "python -m http.server": upload and download over HTTP,
-  WebDAV and SFTP, a clipboard, and catchers for SMB and LDAP hashes.
-  Operators use it to stage payloads and to collect files from a target.
-  Every response carries a Server header that starts with "goshs/", followed
-  by the version and, in brackets, the operating system and Go version, as
-  in "goshs/v1.1.4 (windows; go1.26.11)". The rule matches that prefix and
-  reads the version. The directory listing also has a title that starts with
-  "goshs - " and ends with the served directory, but a server that asks for
-  a password shows no page, while the header is still there. In invisible
-  mode (-I) goshs sets no Server header, so the rule doesn't match such a
-  server.
+  Detects goshs, an open-source file server for penetration testers that
+  replaces "python -m http.server", by a Server header that starts with
+  "goshs/", as in "goshs/v1.1.4 (windows; go1.26.11)". The rule also reads the
+  version. Operators use goshs to stage payloads and collect files over HTTP,
+  WebDAV and SFTP, and it can catch SMB and LDAP hashes. The header is present
+  even when the server asks for a password and shows no page. In invisible
+  mode (-I) goshs sets no Server header, and such a server does not match.
 references:
   - https://github.com/patrickhener/goshs
   - https://goshs.de

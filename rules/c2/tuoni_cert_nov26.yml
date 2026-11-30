@@ -2,9 +2,10 @@ title: C2 - Tuoni C2 certificate
 id: cc18703e-48c6-468f-b9e5-69babd3ce8b8
 status: experimental
 description: |
-  Tuoni, a C2 framework by ShellDot (Estonia) that is marketed for red-team
-  training, generates a certificate with the subject "C=Estonia, L=Tallinn,
-  O=ShellDot, OU=Tuoni". The rule matches the organisation and unit.
+  Detects Tuoni, a C2 framework by ShellDot (Estonia) that is marketed for
+  red-team training, by its generated certificate: the subject organisation
+  "ShellDot" together with a subject DN containing "OU=Tuoni". The full
+  subject is "C=Estonia, L=Tallinn, O=ShellDot, OU=Tuoni".
 references:
   - https://docs.shelldot.com
 author: Shared by trusted source

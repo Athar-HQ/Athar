@@ -2,9 +2,9 @@ title: Agentic Offensive Framework - AIDA
 id: c2e4f1d2-122f-4d45-947f-44d4101e26e4
 status: experimental
 description: |
-  Web dashboard of AIDA, an open-source platform for agent-driven penetration
-  testing. Matches the full HTML title "AIDA - AI-Driven Security Assessment"
-  set in frontend/index.html.
+  Detects the web dashboard of AIDA, an open-source platform for agent-driven
+  penetration testing, by the full HTML title "AIDA - AI-Driven Security
+  Assessment" set in frontend/index.html.
 references:
   - https://github.com/Vasco0x4/AIDA/blob/7f428c0b582292d8cb00ec5f7d8ed57d2de59cf9/frontend/index.html#L8
   - https://github.com/Vasco0x4/AIDA/blob/7f428c0b582292d8cb00ec5f7d8ed57d2de59cf9/frontend/nginx.conf#L4-L8

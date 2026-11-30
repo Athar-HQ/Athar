@@ -2,14 +2,13 @@ title: AI Infrastructure - MLflow tracking server
 id: 175102cb-1fc4-4edf-b532-0082cec1f0fc
 status: experimental
 description: |
-  Web interface of an MLflow tracking server, the open-source platform for
-  recording machine-learning experiments, models and, in current versions,
-  LLM traces. The landing page is a small shell for a JavaScript application:
-  its title is "MLflow" and its two containers carry the class
-  "mlflow-ui-container". The rule requires both, because the bare title also
-  heads documentation and unrelated pages. MLflow has no authentication
-  unless the operator enables it, so an exposed server usually lets anyone
-  read experiments and registered models.
+  Detects the web interface of an MLflow tracking server, the open-source
+  platform for recording machine-learning experiments, models and LLM traces,
+  by the title "MLflow" together with the body string "mlflow-ui-container".
+  Both are required, because the bare title also heads documentation and
+  unrelated pages. MLflow has no authentication unless the operator enables
+  it, so an exposed server usually lets anyone read experiments and
+  registered models.
 references:
   - https://github.com/mlflow/mlflow
   - https://mlflow.org/docs/latest/

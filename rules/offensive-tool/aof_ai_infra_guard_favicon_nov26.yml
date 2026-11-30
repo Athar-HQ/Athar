@@ -2,9 +2,10 @@ title: Agentic Offensive Framework - AI-Infra-Guard favicon
 id: 3be4e2ac-2ea7-4891-9de2-523901901c28
 status: experimental
 description: |
-  Favicon of Tencent's AI-Infra-Guard, an AI red-teaming and
-  infrastructure-scanning platform, by its SHA-256. It finds the console
-  whatever its title says. The original queries are kept under native.
+  Detects the console of Tencent's AI-Infra-Guard, an AI red-teaming and
+  infrastructure-scanning platform, by the SHA-256 of its favicon. It finds
+  the console whatever its title says. The original queries are kept under
+  native.
 references:
   - https://github.com/Tencent/AI-Infra-Guard
 author: Shared by trusted source

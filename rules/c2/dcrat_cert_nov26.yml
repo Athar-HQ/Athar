@@ -2,9 +2,10 @@ title: C2 - DcRat default server certificate
 id: fb917255-64c1-4ba6-9591-50ff3c7e6c03
 status: experimental
 description: |
-  DcRat, a fork of AsyncRAT, uses the default certificate "CN=DcRat Server,
-  OU=qwqdanchun, O=DcRat By qwqdanchun, L=SH, C=CN". The rule matches the
-  common name together with the organisation.
+  Detects DcRat, a fork of AsyncRAT, by its default TLS certificate: the
+  subject common name "DcRat Server" together with the subject organisation
+  "DcRat By qwqdanchun". The full default subject is "CN=DcRat Server,
+  OU=qwqdanchun, O=DcRat By qwqdanchun, L=SH, C=CN".
 references:
   - https://github.com/qwqdanchun/DcRat
 author: Shared by trusted source

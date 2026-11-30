@@ -5,12 +5,13 @@ related:
     type: similar
 status: experimental
 description: |
-  The self-signed certificate that PentAGI's scripts/entrypoint.sh creates
-  when no certificate is supplied: O=PentAGI, CN=localhost, issued by a local
-  CA named "PentAGI CA". The rule uses the issuer name because athar convert
-  turns it into a query on every engine that indexes certificates; it has no
-  mapping for the subject organisation yet. Finds consoles behind a proxy or
-  with a changed title, as long as the default certificate is kept.
+  Detects the default self-signed certificate of PentAGI by the certificate
+  issuer common name "PentAGI CA". PentAGI's scripts/entrypoint.sh creates
+  this certificate (O=PentAGI, CN=localhost) when no certificate is supplied.
+  The rule uses the issuer name because athar convert maps it on every engine
+  that indexes certificates; the subject organisation has no mapping yet. It
+  finds consoles behind a proxy or with a changed title, as long as the
+  default certificate is kept.
 references:
   - https://github.com/vxcontrol/pentagi
 author: Gameel Ali (@MalGamy12)

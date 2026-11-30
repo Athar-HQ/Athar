@@ -2,8 +2,9 @@ title: C2 - Covenant default certificate
 id: a3445369-574d-4eb2-84e1-432fceb2f9b0
 status: experimental
 description: |
-  Covenant, a .NET C2 framework, serves its team server on Kestrel with a
-  self-signed certificate "CN=Covenant" as both subject and issuer.
+  Detects the team server of Covenant, a .NET C2 framework served on Kestrel,
+  by its self-signed TLS certificate with the common name "Covenant" as both
+  subject and issuer, required together.
 references:
   - https://github.com/cobbr/Covenant
 author: Shared by trusted source
