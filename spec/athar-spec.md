@@ -351,6 +351,8 @@ A backend turns a rule into one engine's query and labels the result with its fi
 | `superset` | Unsupported parts dropped, so the query can only over-match | A custom-probe selection removed |
 | `unsupported` | Nothing meaningful left | A rule that is only a regex, on Shodan |
 
+A query carries the worst label among its parts, in the order of the table. A `superset` query can therefore also hold approximate terms, such as a tokenized `contains`, which may miss hosts.
+
 **Superset rule.** Replace each unconvertible selection with TRUE where it sits under an even number of `not`s, and with FALSE under an odd number, then simplify. The result can only return more services, never fewer, and the scanner confirms the rest. If the query collapses to TRUE, the backend refuses.
 
 **`target.tls`.** Engine queries leave out `tls: required` and `tls: none`, so an `exact` query becomes a `superset` with a note, unless a certificate or handshake condition already limits a `required` rule to TLS; scanner templates keep the constraint.

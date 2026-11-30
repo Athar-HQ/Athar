@@ -95,6 +95,7 @@ func Convert(r *rule.Rule, engine string) (Result, error) {
 		} else {
 			res.Query += b.orOp() + ac.query(aout)
 			res.Notes = dedup(append(res.Notes, ac.notes...))
+			res.Fidelity = max(res.Fidelity, ac.fid)
 		}
 		for _, what := range dedup(ac.absent) {
 			res.Notes = append(res.Notes, what+how)
