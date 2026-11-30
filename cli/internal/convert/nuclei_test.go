@@ -684,3 +684,36 @@ func TestNucleiCertificateHashMustBeWhole(t *testing.T) {
 		}
 	}
 }
+
+// athar scan doesn't send an unsafe probe; the template doesn't either, so
+// it never writes a second Host header or a credential.
+func TestNucleiDropsUnsafeProbe(t *testing.T) {
+	for _, request := range []string{
+		`{ path: /a, headers: { Host: evil.example } }`,
+		`{ path: /a, headers: { Authorization: 'Basic eDp5' } }`,
+		`{ method: POST, path: /a }`,
+	} {
+		r := parse(t, "t.yml", `
+title: t
+probes:
+  p: { protocol: http, request: `+request+` }
+detection:
+  selection:
+    http.title: 'Console'
+  selection_probe:
+    probe: p
+    http.status_code: 200
+  condition: selection and selection_probe
+`)
+		res, err := Convert(r, nucleiTarget)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if res.Fidelity != Superset || !hasNote(res.Notes, "which is not sent") {
+			t.Errorf("%s: fidelity %s, notes %q", request, res.Fidelity, res.Notes)
+		}
+		if strings.Contains(res.Template, "/a") {
+			t.Errorf("%s: the probe is still requested:\n%s", request, res.Template)
+		}
+	}
+}

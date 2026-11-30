@@ -121,6 +121,10 @@ func (n *nuclei) probeTerm(t term) (string, Fidelity, string, bool) {
 	if !ok || p.Request == nil {
 		return "", 0, fmt.Sprintf("%s uses the custom probe %q, which is not an HTTP request", describe(t), t.probe), false
 	}
+	// athar scan doesn't send an unsafe probe, so neither does the template.
+	if len(p.Unsafe()) > 0 {
+		return "", 0, fmt.Sprintf("%s uses the probe %q, which is not sent", describe(t), t.probe), false
+	}
 	marked := nucleiMarked(p.Request.Method) || nucleiMarked(p.Request.Path)
 	for k, v := range p.Request.Headers {
 		marked = marked || nucleiMarked(k) || nucleiMarked(v)
