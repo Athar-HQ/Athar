@@ -14,17 +14,37 @@ import (
 var (
 	safeMethods = set("GET", "HEAD", "OPTIONS")
 
-	// unsafeHeaders would send credentials, announce a body, or ask the server
-	// to treat the request as another method.
+	// unsafeHeaders would send credentials, announce a body, ask the server
+	// to treat the request as another method or another path, pretend to come
+	// from somewhere else, or switch protocols.
 	unsafeHeaders = set("authorization", "proxy-authorization", "cookie",
-		"content-length", "transfer-encoding",
+		"content-length", "transfer-encoding", "expect", "te", "upgrade",
+		"host", "forwarded", "x-forwarded-for", "x-forwarded-host", "x-real-ip",
+		"x-original-url", "x-rewrite-url",
 		"x-http-method-override", "x-http-method", "x-method-override")
 
-	// requestLine finds an HTTP request line at the start of any line of a
-	// raw payload, so pipelined requests are found too.
-	requestLine = regexp.MustCompile(`(?m)^[\t ]*([A-Za-z]+)[\t ]+\S+[\t ]+(?i:HTTP)/`)
-	headerLine  = regexp.MustCompile(`(?m)^[\t ]*([!#$%&'*+.^_|~0-9A-Za-z` + "`" + `-]+)[\t ]*:`)
+	// credentialHeader matches header names that usually carry a credential,
+	// such as X-Api-Key, X-Auth-Token or X-Session-Id.
+	credentialHeader = regexp.MustCompile(`(?i)auth|token|api-?key|secret|passw|session|csrf|xsrf`)
+
+	// requestLine finds an HTTP request line anywhere in a raw payload, so
+	// pipelined requests are found too. Servers skip leading whitespace and
+	// control bytes, so a method after \r, \v or \x00 counts as well.
+	requestLine = regexp.MustCompile(`(?:^|[^A-Za-z])([A-Za-z]+)[\x00-\x20\x7f]+[^\x00-\x20\x7f]+[\x00-\x20\x7f]+(?i:HTTP)/`)
+	headerLine  = regexp.MustCompile(`(?m)^[\x00-\x20\x7f]*([!#$%&'*+.^_|~0-9A-Za-z` + "`" + `-]+)[\x00-\x20\x7f]*:`)
+
+	// methodParam asks frameworks such as Rails or Laravel to treat a GET as
+	// another method.
+	methodParam = regexp.MustCompile(`(?i)[?&](_method|x-http-method-override)=`)
 )
+
+const headerRule = "probes send no credentials, no body, no method override, no path override, and no host, forwarding or upgrade headers"
+
+// unsafeHeader reports whether a probe must not send the header name.
+func unsafeHeader(name string) bool {
+	name = strings.ToLower(name)
+	return unsafeHeaders[name] || strings.HasPrefix(name, "proxy-") || credentialHeader.MatchString(name)
+}
 
 // Unsafe lists why a probe is not safe to send; nil means it is safe. An
 // http probe must use GET, HEAD or OPTIONS, a path that starts with "/", and
@@ -46,12 +66,15 @@ func (p Probe) Unsafe() []string {
 		if r.Path != "" && !validPath(r.Path) {
 			why = append(why, fmt.Sprintf("path %q must start with / and contain no spaces, line breaks or other control characters", r.Path))
 		}
+		if methodParam.MatchString(r.Path) {
+			why = append(why, fmt.Sprintf("path %q asks for a method override", r.Path))
+		}
 		for _, name := range sortedKeys(r.Headers) {
 			switch {
 			case !validHeaderName(name):
 				why = append(why, fmt.Sprintf("header name %q is not a valid HTTP token", name))
-			case unsafeHeaders[strings.ToLower(name)]:
-				why = append(why, fmt.Sprintf("header %q is not allowed: probes send no credentials, no body and no method override", name))
+			case unsafeHeader(name):
+				why = append(why, fmt.Sprintf("header %q is not allowed: %s", name, headerRule))
 			}
 			if !validHeaderValue(r.Headers[name]) {
 				why = append(why, fmt.Sprintf("header %q: the value contains a line break or another control character", name))
@@ -71,9 +94,13 @@ func (p Probe) Unsafe() []string {
 		}
 		if http {
 			for _, m := range headerLine.FindAllSubmatch(payload, -1) {
-				if name := string(m[1]); unsafeHeaders[strings.ToLower(name)] {
-					why = append(why, fmt.Sprintf("send contains the HTTP header %q: probes send no credentials, no body and no method override", name))
+				// A tcp probe writes the whole request, so it may name the host.
+				if name := string(m[1]); unsafeHeader(name) && !strings.EqualFold(name, "host") {
+					why = append(why, fmt.Sprintf("send contains the HTTP header %q: %s", name, headerRule))
 				}
+			}
+			if methodParam.Match(payload) {
+				why = append(why, "send contains an HTTP request that asks for a method override")
 			}
 		}
 	}

@@ -438,6 +438,22 @@ func TestProbeUnsafe(t *testing.T) {
 		"tcp escaped delete":    {Probe{Protocol: "tcp", Send: `\x44ELETE /x HTTP/1.1\r\n\r\n`}, "HTTP DELETE"},
 		"tcp pipelined put":     {Probe{Protocol: "tcp", Send: `GET / HTTP/1.1\r\nHost: x\r\n\r\nput /x http/1.1\r\n\r\n`}, "HTTP PUT"},
 		"tcp get with password": {Probe{Protocol: "tcp", Send: `GET / HTTP/1.1\r\nAuthorization: Basic eDp4\r\n\r\n`}, "Authorization"},
+		"tcp get with host":     {Probe{Protocol: "tcp", Send: `GET / HTTP/1.1\r\nHost: x\r\n\r\n`}, ""},
+		"tcp cr before post":    {Probe{Protocol: "tcp", Send: `\rPOST /x HTTP/1.1\r\n\r\n`}, "HTTP POST"},
+		"tcp vt before delete":  {Probe{Protocol: "tcp", Send: `\x0bDELETE /x HTTP/1.1\r\n\r\n`}, "HTTP DELETE"},
+		"tcp nul before put":    {Probe{Protocol: "tcp", Send: `\0PUT /x HTTP/1.1\r\n\r\n`}, "HTTP PUT"},
+		"tcp vt separator":      {Probe{Protocol: "tcp", Send: `POST\x0b/x\x0bHTTP/1.1\r\n\r\n`}, "HTTP POST"},
+		"tcp nul before auth":   {Probe{Protocol: "tcp", Send: `GET / HTTP/1.1\r\n\0Authorization: x\r\n\r\n`}, "Authorization"},
+		"tcp method param":      {Probe{Protocol: "tcp", Send: `GET /?_method=DELETE HTTP/1.1\r\n\r\n`}, "method override"},
+		"api key":               {get("/", map[string]string{"X-Api-Key": "k"}), "credentials"},
+		"auth token":            {get("/", map[string]string{"X-Auth-Token": "k"}), "credentials"},
+		"host":                  {get("/", map[string]string{"Host": "internal"}), "forwarding"},
+		"original url":          {get("/", map[string]string{"X-Original-URL": "/admin"}), "path override"},
+		"rewrite url":           {get("/", map[string]string{"X-Rewrite-URL": "/admin"}), "path override"},
+		"upgrade":               {get("/", map[string]string{"Upgrade": "websocket"}), "upgrade"},
+		"forwarded for":         {get("/", map[string]string{"X-Forwarded-For": "127.0.0.1"}), "forwarding"},
+		"expect":                {get("/", map[string]string{"Expect": "100-continue"}), "body"},
+		"method query":          {get("/x?_method=DELETE", nil), "method override"},
 	} {
 		why := tt.p.Unsafe()
 		switch {
