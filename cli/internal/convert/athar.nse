@@ -676,7 +676,8 @@ local function run_extract(rule, f)
           local ok, cap = regex_search(rule.re[x.r], s, 2 * (g + 1))
           if ok then
             local a, b = cap[2 * g + 1], cap[2 * g + 2]
-            got = (a and a >= 0) and sub(s, a, b - 1) or ""
+            -- a group that took no part in the match has no value
+            if a and a >= 0 then got = sub(s, a, b - 1) end
           end
         elseif x.j then
           got = json_value(s, x.j)

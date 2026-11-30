@@ -426,3 +426,22 @@ func TestRunTestsValuesAsWritten(t *testing.T) {
 		}
 	}
 }
+
+// An optional group that took no part in the match extracts nothing, and the
+// next value of a list field is tried.
+func TestExtractSkipsUnsetGroup(t *testing.T) {
+	c := compile(t, "sel:\n  http.title|exists: true\ncondition: sel",
+		"extract:",
+		"  version:",
+		"    field: http.headers.server",
+		`    regex: '^nginx(?:/(?P<version>[\d.]+))?'`,
+	)
+	res := c.Eval(baseline(Fields{"http.title": "x", "http.headers.server": "nginx"}))
+	if v, ok := res.Extracted["version"]; ok {
+		t.Errorf("extracted %q from an unset group", v)
+	}
+	res = c.Eval(baseline(Fields{"http.title": "x", "http.headers.server": []any{"nginx", "nginx/1.25.3"}}))
+	if res.Extracted["version"] != "1.25.3" {
+		t.Errorf("extracted %v, want version 1.25.3", res.Extracted)
+	}
+}

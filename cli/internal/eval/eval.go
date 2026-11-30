@@ -372,11 +372,13 @@ func (c *Compiled) runExtract(f Fields) map[string]string {
 
 func (x extractor) apply(s string) (string, bool) {
 	if x.re != nil {
-		m := x.re.FindStringSubmatch(s)
-		if m == nil {
+		m := x.re.FindStringSubmatchIndex(s)
+		// A group that took no part in the match (an optional group) has
+		// no value; it is not the empty string.
+		if m == nil || m[2*x.group] < 0 {
 			return "", false
 		}
-		return m[x.group], true
+		return s[m[2*x.group]:m[2*x.group+1]], true
 	}
 	var doc any
 	if err := json.Unmarshal([]byte(s), &doc); err != nil {

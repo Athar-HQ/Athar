@@ -1173,3 +1173,41 @@ extract:
 	}
 	return rules
 }
+
+// TestNSEUnsetGroupExtractsNothing: an optional group that took no part in
+// the match has no value in either scanner (it used to be "" in both).
+func TestNSEUnsetGroupExtractsNothing(t *testing.T) {
+	bin := nmapBin(t)
+	const id = "30000000-0000-4000-8000-000000000004"
+	rules := []*rule.Rule{parse(t, "unset_group.yml", `
+title: Acme server
+id: `+id+`
+target: {protocol: http}
+detection:
+  selection_server:
+    http.headers.server|startswith: 'acme'
+  condition: selection_server
+extract:
+  version: {field: http.headers.server, regex: '^acme(?:/(?P<version>[\d.]+))?'}
+confidence: low
+`)}
+	bare := rawServer(t, map[string]string{"/": httpResponse("HTTP/1.1 200 OK\r\nServer: acme\r\n", "")}, nil, "")
+	versioned := rawServer(t, map[string]string{"/": httpResponse("HTTP/1.1 200 OK\r\nServer: acme/2.1\r\n", "")}, nil, "")
+	want := map[int]map[string]string{bare: nil, versioned: {"version": "2.1"}}
+	ports := []int{bare, versioned}
+	for name, got := range map[string]map[int]map[string]nseMatch{
+		"athar scan": scanRecords(t, rules, ports),
+		"athar.nse":  runNSE(t, bin, rules, ports),
+	} {
+		for port, w := range want {
+			m, ok := got[port][id]
+			if !ok {
+				t.Errorf("%s, port %d: no match", name, port)
+				continue
+			}
+			if len(m.extracted) != len(w) || (w != nil && !reflect.DeepEqual(m.extracted, w)) {
+				t.Errorf("%s, port %d: extracted %v, want %v", name, port, m.extracted, w)
+			}
+		}
+	}
+}

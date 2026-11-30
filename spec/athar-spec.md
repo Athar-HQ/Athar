@@ -216,7 +216,7 @@ extract:
 
 For the title `ARTEX — 自主渗透测试控制台` the record gets `brand: ARTEX`, and for `NKW: 자율 침투 테스트 콘솔` it gets `brand: NKW`. A console whose title is only the suffix, `自主渗透测试控制台`, still matches; its record has no brand.
 
-Each `extract` entry is named after the value it produces and gives the `field` to read plus either an RE2 `regex` or a `jsonpath` for JSON bodies. The value is the regex group named like the entry (`(?P<brand>…)` for `brand`), else the first group, else the whole match. This is the same idea as Recog's `param` elements.
+Each `extract` entry is named after the value it produces and gives the `field` to read plus either an RE2 `regex` or a `jsonpath` for JSON bodies. The value is the regex group named like the entry (`(?P<brand>…)` for `brand`), else the first group, else the whole match. A group that took no part in the match, such as an optional `(?:/(?P<version>[\d.]+))?`, gives no value, and the next value of a list field is tried. This is the same idea as Recog's `param` elements.
 
 **`category`** comes from a controlled list: `c2`, `offensive-tool`, `phishing-kit`, `malware-panel`, `remote-access`, `ai-infrastructure`, `network-appliance`, `ics`, `iot`, `cms`, `web-server`, `database`. The tag `category.<category>` repeats it.
 
