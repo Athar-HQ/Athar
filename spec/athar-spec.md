@@ -268,6 +268,8 @@ A rule needs both kinds:
 - A **`match`** test is a response the rule must recognise. Without one, nothing shows that the rule matches anything.
 - A **`no_match`** test is a near miss the rule must reject, such as a similar title on an unrelated page. It catches rules that are too loose.
 
+A test may list `x-<engine>.` fields for the converters, but its result must not depend on them: the scanner never fills them, so `athar verify` fails a test whose result changes when they are left out.
+
 When someone later edits a selection, the tests show at once whether the rule stopped matching the real service or started matching the near miss.
 
 A `match` test can also check what `extract` reads. This test passes only if the rule matches the title and `extract` finds the brand `NKW` in it:

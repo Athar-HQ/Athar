@@ -78,6 +78,14 @@ func (c *Compiled) RunTests() []TestResult {
 			continue
 		}
 		res := c.Eval(resp)
+		if scanned := withoutEngineFields(resp); scanned != nil && c.Eval(scanned).Match != res.Match {
+			// The scanner never fills x-<engine>. fields (spec section 5), so
+			// this outcome is one a scan can't reproduce.
+			tr.Passed = false
+			tr.Detail = "the outcome depends on x-<engine>. fields, which a scan never fills"
+			out = append(out, tr)
+			continue
+		}
 		switch {
 		case t.Expect == "match" && !res.Match:
 			tr.Passed = false
@@ -145,4 +153,35 @@ func list(s []string) string {
 		return "none"
 	}
 	return strings.Join(s, ", ")
+}
+
+// withoutEngineFields returns resp without its x-<engine>. fields, or nil if
+// it has none.
+func withoutEngineFields(resp Responses) Responses {
+	var out Responses
+	for id, f := range resp {
+		var g Fields
+		for name := range f {
+			if fields.EngineSpecific(name) {
+				g = make(Fields, len(f))
+				break
+			}
+		}
+		if g == nil {
+			continue
+		}
+		for k, v := range f {
+			if !fields.EngineSpecific(k) {
+				g[k] = v
+			}
+		}
+		if out == nil {
+			out = make(Responses, len(resp))
+			for k, v := range resp {
+				out[k] = v
+			}
+		}
+		out[id] = g
+	}
+	return out
 }

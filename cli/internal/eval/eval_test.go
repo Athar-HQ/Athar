@@ -464,3 +464,30 @@ func TestTypedFieldValues(t *testing.T) {
 		}
 	}
 }
+
+// A test may carry x-<engine>. fields for the converters, but its outcome
+// must not depend on them: a scan never fills them.
+func TestRunTestsEngineFields(t *testing.T) {
+	c := compile(t, "sel_app:\n  x-fofa.app: NKW\nsel_title:\n  http.title|contains: Console\ncondition: sel_app or sel_title",
+		"tests:",
+		"  - name: title alone",
+		"    expect: match",
+		"    response: { http.title: 'NKW Console', x-fofa.app: NKW }",
+		"  - name: app alone",
+		"    expect: match",
+		"    response: { http.title: 'Login', x-fofa.app: NKW }",
+		"  - name: neither",
+		"    expect: no_match",
+		"    response: { http.title: 'Login', x-fofa.app: Other }",
+	)
+	res := c.RunTests()
+	want := []bool{true, false, true}
+	for i, r := range res {
+		if r.Passed != want[i] {
+			t.Errorf("test %q: passed = %v, want %v (%s)", r.Name, r.Passed, want[i], r.Detail)
+		}
+	}
+	if !strings.Contains(res[1].Detail, "x-<engine>. fields") {
+		t.Errorf("detail = %q", res[1].Detail)
+	}
+}
