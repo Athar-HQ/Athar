@@ -65,6 +65,10 @@ A single tag such as `v0.1.0` versions the spec, the rules and the CLI together,
 
 Every rule in this repository is licensed under the [Detection Rule License (DRL) 1.1](../LICENSE.Detection.Rules.md), decided on 2026-11-25. It is the licence of the Sigma rules, so people who already use Sigma know its terms. It allows any use, commercial included, and asks for one thing in return: credit. Whoever shares a rule keeps its `author`, a link and the licence, and messages based on a rule's matches name its author. Rules already carry an `author` field, so nothing in the format changes.
 
+### CLI, spec and docs under the MIT License
+
+Everything outside `rules/` (the CLI, the spec and the docs) is under the [MIT License](../LICENSE), decided on 2026-11-30. It is short, widely known and allows any use; `athar.nse` already carried it.
+
 ### Baseline follows redirects on the same service
 
 Decided on 2026-11-26, not built yet. Today the baseline probe follows no redirect, so a service that redirects from `/` shows only the redirect. Two cases made the decision: RedAmon answers `GET /` with a redirect to `/login`, and 1 of 15 live ARTEX hosts (2026-11-26) served a page with a meta refresh to `/function/tasks/` in place of the console. The baseline will follow a few redirects that stay on the same service and match the page they lead to. Still to settle when it is built: how many redirects, whether a meta refresh counts as one, and how conversions are labelled, since engines differ (urlscan.io follows redirects; for the others it is unknown). Until then a rule matches the redirect itself (`http.headers.location`, or the refresh target in the body) or another signal such as the favicon.
@@ -75,7 +79,7 @@ Decided on 2026-11-26, not built yet. Today the baseline probe follows no redire
 - **Undocumented hashes.** FOFA `body_hash` and `header_hash`, ZoomEye `http.body_hash` and Modat `http.body_mmh3` need their algorithms identified before they can map to taxonomy fields.
 - **Body size limit.** `http.body` holds the first 1 MiB for now; the limit still has to be agreed.
 - **Variant inheritance.** Variants repeat their family's selections today. An `extends: <id>` key would remove the duplication, but every converter would need to resolve it.
-- **Licensing.** Rules are under DRL 1.1 (decided above). The licence for the CLI, the spec and the docs is still to be chosen. JA4+ fields stay optional because of the FoxIO licence, and [JARM and HASSH are reportedly patented](https://hdm.io/posts/20230927111137909613461915/), which needs checking. Nothing may be copied from `nmap-service-probes`.
+- **Licensing.** Rules are under DRL 1.1, everything else under MIT (both decided above). JA4+ fields stay optional because of the FoxIO licence, and [JARM and HASSH are reportedly patented](https://hdm.io/posts/20230927111137909613461915/), which needs checking. Nothing may be copied from `nmap-service-probes`.
 - **Active probing policy.** Scanning infrastructure you don't own carries legal and ethical limits. Proposal: baseline probe only by default, custom probes opt-in, safe methods only, rate limits in the reference scanner.
 - **Format versioning.** A top-level `format: 1` key would let converters reject rules written for a newer spec.
 - **Pivoting on engine results.** An `athar hunt` command would search an engine with an existing rule, report field values that no rule in the family covers yet, check that they are specific to the product and draft variant rules for review. Proposal in [hunt.md](hunt.md).
