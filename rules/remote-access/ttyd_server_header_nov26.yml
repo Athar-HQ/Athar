@@ -1,16 +1,13 @@
-title: Remote Access - ttyd server header
+title: Remote Access - ttyd Web Terminal Server Header
 id: 51534934-be83-432e-a3ee-7062c6c4a9f4
 status: experimental
 description: |
-  ttyd, an open-source tool that shares a terminal over the web: it runs a
-  command, usually a shell, and serves its terminal to whoever opens the
-  page. Its Server header names the tool, its version and commit, and the
-  libwebsockets build, as in "ttyd/1.7.7-40e79c7 (libwebsockets/4.3.3-unknown)".
-  The rule matches the "ttyd/" prefix and reads the version. The default
-  page title is "ttyd - Terminal", but the operator can change it. ttyd has
-  no authentication unless a credential is set, and recent versions are
-  read-only unless started with --writable; an exposed writable instance is
-  an unauthenticated shell.
+  Detects ttyd, an open-source tool that shares a terminal in the browser, by
+  its Server header, which starts with "ttyd/" followed by the version, as in
+  "ttyd/1.7.7-40e79c7 (libwebsockets/4.3.3-unknown)". The rule also reads the
+  version. The header does not depend on the page, so instances with a
+  changed title still match. ttyd has no authentication unless a credential
+  is set, so an exposed writable instance is an open shell.
 references:
   - https://github.com/tsl0922/ttyd
 author: Ialle Teixeira
@@ -38,6 +35,7 @@ extract:
 confidence: high
 falsepositives:
   - Legitimate use by administrators who share a terminal on purpose
+  - Honeypots that return many products' Server banners
 tests:
   # Status, Server header and title as received on 2026-11-29 from the ttyd
   # 1.7.7 release started on localhost. The page is one 730 KB line with the

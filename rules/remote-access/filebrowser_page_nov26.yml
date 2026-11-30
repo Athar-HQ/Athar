@@ -1,15 +1,12 @@
-title: Remote Access - File Browser
+title: Remote Access - File Browser Default Web Interface
 id: d03866f0-9879-4bf5-a45f-f81096d78c65
 status: experimental
 description: |
-  File Browser, an open-source web file manager: it serves a directory of
-  the host with upload, edit, share and, when enabled, command execution.
-  Its page is titled "File Browser" unless the operator sets another name,
-  and sets up its client with an inline script that begins
-  "window.FileBrowser = {". The rule requires both. An instance with a
-  renamed interface keeps the script but not the title, and does not match.
-  The default administrator password of older releases was "admin", so
-  exposed instances are often open.
+  Detects File Browser's web interface by matching the default "File Browser"
+  page title and the inline configuration marker "window.FileBrowser = {".
+  Instances with a customised page title do not match. A match identifies the
+  application; it does not establish unauthenticated access or a
+  vulnerability.
 references:
   - https://github.com/filebrowser/filebrowser
 author: Ialle Teixeira

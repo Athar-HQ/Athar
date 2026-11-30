@@ -1,14 +1,13 @@
-title: Remote Access - MeshCentral generated certificate
+title: Remote Access - MeshCentral Generated Root CA Certificate
 id: c157ffbd-7b51-4147-82c3-3ea6e622ea14
 status: experimental
 description: |
-  MeshCentral, the open-source remote management server, creates its own
-  certificates at first start when the operator supplies none: a root CA
-  whose common name is "MeshCentralRoot-" followed by six hex digits, and a
-  web certificate signed by it. The rule matches the issuer's common name by
-  that prefix. It finds the server whatever its pages are titled, which
-  matters because the title is a setting operators change. A server with a
-  certificate from a public CA does not match.
+  Detects MeshCentral remote management servers by the default certificate
+  issuer "MeshCentralRoot-" followed by six hex digits, the root CA
+  MeshCentral creates at first start. It matches the web interface and the
+  Intel AMT (MPS) port 4433, including servers with a customised page title.
+  Servers using a certificate from a public CA, or a renamed root, do not
+  match.
 references:
   - https://github.com/Ylianst/MeshCentral
 author: Ialle Teixeira

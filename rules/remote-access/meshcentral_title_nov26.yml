@@ -1,15 +1,12 @@
-title: Remote Access - MeshCentral login page
+title: Remote Access - MeshCentral Default Page Title
 id: 5950b1df-1dee-47d4-a07b-0b88f860d7fc
 status: experimental
 description: |
-  MeshCentral, an open-source remote management server: agents installed on
-  computers connect to it, and operators get remote desktop, terminal and
-  file access through its website. It is a legitimate administration tool
-  that intruders also deploy as their own remote access channel, with the
-  agent as the implant. The login page is titled "MeshCentral - Login". The
-  rule matches titles that start with "MeshCentral - ", which covers the
-  other pages too. The title is a configuration setting, so a server that
-  renamed it does not match.
+  Detects the MeshCentral remote management web interface by its default page
+  title, which starts with "MeshCentral - ", as in "MeshCentral - Login".
+  MeshCentral is a legitimate administration tool that intruders also deploy
+  as their own remote access channel. Servers with a customised title do not
+  match; the MeshCentral certificate rule covers those.
 references:
   - https://github.com/Ylianst/MeshCentral
 author: Ialle Teixeira

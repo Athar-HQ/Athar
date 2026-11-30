@@ -1,15 +1,11 @@
-title: Remote Access - websockify
+title: Remote Access - websockify (noVNC) Server Header
 id: d9caadcd-4f31-4d5e-9cbd-0501d45205f0
 status: experimental
 description: |
-  websockify, the WebSocket-to-TCP proxy of the noVNC project. It is the
-  usual way to put a VNC server behind a browser: it relays WebSocket
-  connections to the VNC port and serves the noVNC client's files from the
-  same port. Its Server header names it and the interpreter, as in
-  "WebSockify Python/3.12.10". The rule matches the "WebSockify" prefix.
-  When started on the noVNC directory without an index page, GET / is a
-  directory listing and the client is at /vnc.html. Whether the desktop
-  behind it asks for a password depends on the VNC server alone.
+  Detects websockify, the WebSocket-to-TCP proxy noVNC uses to reach VNC
+  desktops from a browser, by its Server header, which starts with
+  "WebSockify", as in "WebSockify Python/3.12.10". Whether the desktop behind
+  it asks for a password depends on the VNC server.
 references:
   - https://github.com/novnc/websockify
   - https://github.com/novnc/noVNC
@@ -34,6 +30,7 @@ identifies:
 confidence: high
 falsepositives:
   - websockify in front of a service other than VNC
+  - Honeypots that return many products' Server banners
 tests:
   # Captured on 2026-11-29 from websockify 0.13.0 (PyPI) started on
   # localhost with --web on the noVNC 1.7.0 source directory. The headers are
