@@ -323,7 +323,7 @@ func compileExtract(name string, x rule.Extract) (extractor, error) {
 	case x.Regex != "" && x.JSONPath != "":
 		return e, fmt.Errorf("use either regex or jsonpath, not both")
 	case x.Regex != "":
-		re, err := regexp.Compile(x.Regex)
+		re, err := rule.CompileRegex(x.Regex)
 		if err != nil {
 			return e, err
 		}

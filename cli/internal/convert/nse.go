@@ -231,6 +231,9 @@ func (n *nse) regex(pat string) (int, error) {
 	if i, ok := n.progIdx[pat]; ok {
 		return i, nil
 	}
+	if err := rule.CheckRegex(pat); err != nil {
+		return 0, err
+	}
 	re, err := syntax.Parse(pat, syntax.Perl)
 	if err != nil {
 		return 0, err

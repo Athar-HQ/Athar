@@ -445,10 +445,17 @@ local function add_thread(q, insts, pc, pos, cap, ctx)
   end
 end
 
+-- A search may advance at most this many threads per byte of input (plus a
+-- constant). Rules that athar verify accepts stay far below it; a costly
+-- expression raises an error instead of running into Nmap's time limit, and
+-- the caller skips that one rule.
+local REGEX_STEPS_PER_BYTE, REGEX_STEPS_BASE = 16, 65536
+
 -- Searches s; ncap is how many group positions to track (0 for yes or no).
 -- Returns whether it matched and the positions (1-based, end exclusive).
 local function regex_search(prog, s, ncap)
   local insts, start, anchored = prog.i, prog.s, prog.a
+  local budget = REGEX_STEPS_PER_BYTE * #s + REGEX_STEPS_BASE
   local runq, nextq = new_queue(), new_queue()
   local matched, mcap = false, nil
   local pos = 1
@@ -469,6 +476,8 @@ local function regex_search(prog, s, ncap)
     end
     local nctx = context(r, r1)
     local npos = pos + w
+    budget = budget - runq.n
+    if budget < 0 then error("regular expression too costly for this response", 0) end
     for j = 1, runq.n do
       local cap = runq.cap[j]
       if cap then
@@ -1813,9 +1822,16 @@ action = function(host, port)
         end
       end
       local ctx = {resp = resp, rule = r, canon = {}}
-      if eval_node(r.condition, ctx) then
-        table.sort(probes, bytewise_less)
-        hits[#hits + 1] = {rule = r, extracted = run_extract(r, svc.fields), probes = probes}
+      -- One rule that fails, such as a too costly regular expression, must
+      -- not cost the matches of the other rules on this port.
+      local ok, err = pcall(function()
+        if eval_node(r.condition, ctx) then
+          table.sort(probes, bytewise_less)
+          hits[#hits + 1] = {rule = r, extracted = run_extract(r, svc.fields), probes = probes}
+        end
+      end)
+      if not ok then
+        stdnse.debug1("rule %s skipped: %s", tostring(r.id or r.title), tostring(err))
       end
     end
   end

@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	"github.com/Athar-HQ/Athar/cli/internal/rule"
 )
 
 // Modifiers from spec section 6. Operators are mutually exclusive; flags combine
@@ -202,7 +204,7 @@ func compileValue(op, val string, cased, hexv bool) (valueMatcher, error) {
 	case "re":
 		// As in Sigma, the expression is used as written: case-sensitive
 		// unless it sets (?i) itself.
-		re, err := regexp.Compile(val)
+		re, err := rule.CompileRegex(val)
 		if err != nil {
 			return nil, err
 		}
