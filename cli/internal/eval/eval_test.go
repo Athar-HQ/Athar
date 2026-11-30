@@ -242,6 +242,10 @@ func TestCompileErrors(t *testing.T) {
 		{"sel:\n  http.title: []\ncondition: sel", "", "empty value list"},
 		{"sel:\n  - http.title: x\n  - plain\ncondition: sel", "", "can't also contain plain values"},
 		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.title\n", "needs a regex or a jsonpath"},
+		{"sel:\n  tls.cert.self_signed: yes\ncondition: sel", "", "holds true or false, got \"yes\""},
+		{"sel:\n  tls.cert.self_signed: [true, 'no']\ncondition: sel", "", "holds true or false"},
+		{"sel:\n  http.status_code: 2xx\ncondition: sel", "", "holds an integer, got \"2xx\""},
+		{"sel:\n  http.favicon.mmh3: 1.5\ncondition: sel", "", "holds an integer"},
 		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: $.a[0]\n", "key \"a[0]\""},
 		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: '$.a|env'\n", "key \"a|env\""},
 		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: '$.a..b'\n", "key \"\""},
@@ -443,5 +447,20 @@ func TestExtractSkipsUnsetGroup(t *testing.T) {
 	res = c.Eval(baseline(Fields{"http.title": "x", "http.headers.server": []any{"nginx", "nginx/1.25.3"}}))
 	if res.Extracted["version"] != "1.25.3" {
 		t.Errorf("extracted %v, want version 1.25.3", res.Extracted)
+	}
+}
+
+// Values a typed field can hold still compile, quoted or not.
+func TestTypedFieldValues(t *testing.T) {
+	for _, d := range []string{
+		"sel:\n  tls.cert.self_signed: false\ncondition: sel",
+		"sel:\n  http.status_code: [200, '404']\ncondition: sel",
+		"sel:\n  http.favicon.mmh3: -576220750\ncondition: sel",
+		"sel:\n  http.status_code|startswith: 2\ncondition: sel",
+		"sel:\n  x-fofa.status_code: 2xx\ncondition: sel",
+	} {
+		if _, _, err := compileErr(d); err != nil {
+			t.Errorf("%q: %v", d, err)
+		}
 	}
 }
