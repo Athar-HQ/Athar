@@ -1517,3 +1517,26 @@ func TestNativeEnginesAreBackends(t *testing.T) {
 		t.Errorf("rule.NativeEngines %v, convert.Engines %v", rule.NativeEngines, Engines)
 	}
 }
+
+// U+2028 and U+2029 end a line for JavaScript and some web forms, so a
+// search-engine query drops them like other line breaks.
+func TestQueryDropsUnicodeLineSeparators(t *testing.T) {
+	for _, sep := range []string{" ", " "} {
+		r := ruleFrom(t, "sel:\n  http.title|contains: \"a"+sep+"b\"\ncondition: sel\n")
+		for _, engine := range Engines {
+			if engine == "nuclei" || engine == "nse" {
+				continue
+			}
+			res, err := Convert(r, engine)
+			if err != nil {
+				continue
+			}
+			if strings.Contains(res.Query, sep) {
+				t.Errorf("%s: %U written into the query %q", engine, []rune(sep)[0], res.Query)
+			}
+			if res.Query != "" && !hasNote(res.Notes, "line breaks") {
+				t.Errorf("%s: no note about the dropped term: %q", engine, res.Notes)
+			}
+		}
+	}
+}
