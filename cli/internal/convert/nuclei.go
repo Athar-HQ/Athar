@@ -33,14 +33,28 @@ func ref(name string) string { return refStart + name + refEnd }
 
 var refRe = regexp.MustCompile("\x00([^\x01]*)\x01")
 
+// nucleiBodyTextNote explains why title and body matches are approximate.
+// The scanner reads the title and the body text from the first 1 MiB of the
+// body, decoded from the declared charset; Nuclei reads up to its own,
+// larger limit and decodes fewer charsets.
+const nucleiBodyTextNote = "nuclei reads more of the body than the scanner's 1 MiB and decodes fewer charsets"
+
+// bodyText labels a rendered title or body match approximate.
+func bodyText(s string, f Fidelity, note string, ok bool) (string, Fidelity, string, bool) {
+	if ok && f != Unsupported {
+		f, note = Approximate, nucleiBodyTextNote
+	}
+	return s, f, note, ok
+}
+
 // nuclei turns a rule into a Nuclei template. The rule's condition becomes
 // one DSL matcher, so any boolean structure carries over; the fields the
 // evaluator reads are rebuilt from what Nuclei exposes:
 //
 //   - http.title: an internal extractor computes it as the scanner does,
 //     from the first <title>, entity-decoded and whitespace-collapsed.
-//     Nuclei decodes fewer charsets than the scanner, so the title and body
-//     of some pages that are not UTF-8 differ.
+//     Nuclei decodes fewer charsets than the scanner and reads more of the
+//     body, so title and body matches are approximate (nucleiBodyTextNote).
 //   - http.headers.<name>: read from the header block, one value per line.
 //   - certificate fields: an ssl block runs before the http block, whose
 //     matcher reads them as ssl_*.
@@ -148,9 +162,9 @@ func (n *nuclei) render(t term, probe string) (string, Fidelity, string, bool) {
 	switch f := t.field; {
 	case f == "http.title":
 		// The extractor puts = before the title, see titleDSL.
-		return n.optional(t, hasTitle(at("body")), "trim_prefix("+at("title")+`, "=")`, false, false)
+		return bodyText(n.optional(t, hasTitle(at("body")), "trim_prefix("+at("title")+`, "=")`, false, false))
 	case f == "http.body":
-		return n.match(t, at("body"), false)
+		return bodyText(n.match(t, at("body"), false))
 	case f == "http.headers_raw":
 		s, fid, note, ok := n.match(t, at("header"), false)
 		if ok && (t.cased || strings.ContainsAny(t.value, ":\r\n")) {
