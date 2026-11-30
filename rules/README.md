@@ -9,10 +9,16 @@ One folder per category, using the controlled category list from the spec:
 ```text
 rules/
 ├── ai-infrastructure/
+│   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
+│   ├── gradio_config_nov26.yml                     Gradio application, with version
 │   ├── jupyter_redirect_nov26.yml                  Jupyter server redirect
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
+│   ├── optuna_dashboard_nov26.yml                  Optuna Dashboard, redirect and probed title
+│   ├── phoenix_version_header_nov26.yml            Arize Phoenix version header
+│   ├── qdrant_root_nov26.yml                       Qdrant root document, with version
+│   ├── streamlit_page_nov26.yml                    Streamlit application shell
 │   └── tensorboard_page_nov26.yml                  TensorBoard page
 ├── c2/
 │   ├── adaptixc2_page_nov26.yml                    AdaptixC2 page
@@ -60,6 +66,8 @@ rules/
 │   ├── voidlink_basic_auth_nov26.yml               VoidLink C2 Basic auth realm
 │   ├── vshell_favicon_nov26.yml                    Vshell C2 favicon
 │   └── vshell_title_nov26.yml                      Vshell C2 management platform
+├── cms/
+│   └── wagtail_welcome_page_nov26.yml              Wagtail default welcome page
 ├── database/
 │   ├── etcd_version_nov26.yml                      etcd, 404 and probed version document
 │   ├── h2_console_nov26.yml                        H2 database web console
@@ -132,11 +140,13 @@ rules/
 │   ├── aof_vulnhunter_favicon_nov26.yml            VulnHunter favicon
 │   ├── aof_vulnhunter_title_nov26.yml              VulnHunter title and body
 │   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title
+│   ├── 3proxy_admin_title_nov26.yml                3proxy web administration page title
 │   ├── burp_collaborator_server_nov26.yml          Burp Collaborator server header
 │   ├── chisel_server_nov26.yml                     Chisel server, health and version endpoints
 │   ├── frp_not_found_page_nov26.yml                frp server not-found page
 │   ├── goshs_server_header_nov26.yml               goshs server header, with version
 │   ├── gowitness_title_nov26.yml                   gowitness report server title
+│   ├── hetty_title_nov26.yml                       Hetty web interface title
 │   ├── interactsh_body_nov26.yml                   Interactsh server landing page
 │   ├── ligolo_ng_cert_nov26.yml                    Ligolo-ng certificate organisation
 │   ├── mitmproxy_server_header_nov26.yml           mitmproxy server header, with version
@@ -163,8 +173,21 @@ rules/
 │   ├── gophish_redirect_nov26.yml                  Gophish admin login redirect
 │   └── modlishka_cert_nov26.yml                    Modlishka generated certificate
 ├── remote-access/
+│   ├── filebrowser_page_nov26.yml                  File Browser title and client configuration
 │   ├── gotty_server_header_nov26.yml               GoTTY server header
+│   ├── meshcentral_cert_nov26.yml                  MeshCentral generated root certificate
+│   ├── meshcentral_title_nov26.yml                 MeshCentral login page title
+│   ├── ttyd_server_header_nov26.yml                ttyd Server header, with version
+│   ├── websockify_server_header_nov26.yml          websockify Server header, the usual host of noVNC
 │   └── webssh_page_nov26.yml                       WebSSH client page
+├── web-server/
+│   ├── caddy_server_header_nov26.yml               Caddy Server header
+│   ├── dufs_assets_nov26.yml                       Dufs versioned asset path, with version
+│   ├── miniserve_page_nov26.yml                    miniserve internal asset path
+│   ├── nginx_default_page_nov26.yml                nginx default welcome page
+│   ├── python_http_server_nov26.yml                Python http.server Server header, with Python version
+│   ├── tomcat_default_page_nov26.yml               Apache Tomcat default page, with version
+│   └── traefik_default_cert_nov26.yml              Traefik default certificate
 └── …
 ```
 
