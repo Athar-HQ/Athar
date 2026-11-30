@@ -1,16 +1,13 @@
-title: AI Infrastructure - Optuna Dashboard
+title: AI Infrastructure - Optuna Dashboard Page
 id: 973984ab-82bd-4288-a8c0-8ffcf959926f
 status: experimental
 description: |
-  Optuna Dashboard, the web interface of Optuna, the open-source
-  hyperparameter optimisation framework. It shows every study in the storage
-  it is pointed at, with trials, parameters and results, and has no
-  authentication. GET / shows no page: the server answers 302 to /dashboard.
-  That redirect is far too common to identify anything, so the rule declares
-  a custom probe for /dashboard and requires its title, "Optuna Dashboard",
-  together with the redirect. It is therefore active-only: athar scan needs
-  -probes, and search-engine queries only carry the redirect and return a
-  large superset.
+  Detects Optuna Dashboard, the web interface of the Optuna hyperparameter
+  optimisation framework, by the redirect of GET / to /dashboard together
+  with the title "Optuna Dashboard" of that page, fetched by a custom probe.
+  The rule is active-only: athar scan needs -probes, and search-engine
+  queries carry only the redirect and return a large superset. The dashboard
+  has no authentication, so a match shows every study in its storage.
 references:
   - https://github.com/optuna/optuna-dashboard
 author: Ialle Teixeira

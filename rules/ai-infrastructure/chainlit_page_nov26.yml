@@ -1,15 +1,12 @@
-title: AI Infrastructure - Chainlit application
+title: AI Infrastructure - Chainlit Application Default Open Graph URL
 id: 38376ff6-7448-46a2-90b0-4aa8b51a411f
 status: experimental
 description: |
-  A conversational application built with Chainlit, an open-source Python
-  framework for LLM chat interfaces and agents. Its page is a shell for a
-  JavaScript application. The title is the assistant's name, "Assistant"
-  unless the author changes it, so it identifies nothing. The Open Graph
-  tags do: by default og:url points to the project,
-  https://github.com/Chainlit/chainlit, and og:image to the Chainlit banner.
-  The rule matches the og:url tag. An application whose author set a custom
-  URL there does not match.
+  Detects chat applications built with Chainlit, an open-source Python
+  framework for LLM chat interfaces and agents, by the default Open Graph tag
+  og:url, which points to https://github.com/Chainlit/chainlit. The page title
+  is the assistant's name and identifies nothing. Applications whose author
+  set a custom og:url do not match.
 references:
   - https://github.com/Chainlit/chainlit
   - https://docs.chainlit.io/

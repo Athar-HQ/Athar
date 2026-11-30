@@ -1,15 +1,12 @@
-title: AI Infrastructure - Arize Phoenix
+title: AI Infrastructure - Arize Phoenix Version Header
 id: a66dcd74-d979-40ec-87ea-e7c25d386481
 status: experimental
 description: |
-  Arize Phoenix, an open-source observability and evaluation platform for
-  LLM applications: it collects the traces of prompts, completions and tool
-  calls. Its server adds a header of its own to its responses,
-  x-phoenix-server-version, with the running version. The rule matches the
-  presence of that header and reads the version from it. The page title,
-  "Phoenix", is too common to use alone. Phoenix has no authentication
-  unless the operator enables it, so an exposed server shows every recorded
-  prompt and response.
+  Detects Arize Phoenix, an open-source observability platform for LLM
+  applications, by its own response header x-phoenix-server-version. The
+  rule also reads the version from that header. Phoenix has no
+  authentication unless the operator enables it, so an exposed server shows
+  the recorded prompts and responses.
 references:
   - https://github.com/Arize-ai/phoenix
 author: Ialle Teixeira

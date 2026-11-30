@@ -1,15 +1,13 @@
-title: AI Infrastructure - Gradio application
+title: AI Infrastructure - Gradio Application Config Script
 id: 753ad791-8772-480f-9970-145c2bda7daa
 status: experimental
 description: |
-  A web application built with Gradio, the open-source Python library most
-  machine-learning demos and many model front ends are built with, the
-  Stable Diffusion and text-generation web interfaces among them. Whatever
-  the application does, its page sets up the client with an inline script
-  that begins "window.gradio_config = {" and lists the library version
-  first. The rule matches that assignment and reads the version. The page
-  has no fixed title: the author chooses it. A match says the service is a
-  Gradio application, not which one.
+  Detects web applications built with Gradio, the open-source Python library
+  behind most machine-learning demos and many model front ends, by the inline
+  script "window.gradio_config = {" that every Gradio page uses to set up its
+  client. The rule also reads the Gradio version from that script. The page
+  title is chosen by the author, so a match says the service is a Gradio
+  application, not which one.
 references:
   - https://github.com/gradio-app/gradio
   - https://www.gradio.app/docs

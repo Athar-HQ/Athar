@@ -1,15 +1,13 @@
-title: AI Infrastructure - Streamlit application
+title: AI Infrastructure - Streamlit Application Shell Page
 id: 2f1fc95f-b979-424a-b3a4-fe0acf38525f
 status: experimental
 description: |
-  A web application built with Streamlit, the open-source Python framework
-  for data and machine-learning applications and many LLM chat front ends.
-  Every application serves the same static shell before its own content
-  loads over a WebSocket: the title is "Streamlit", and the file opens with
-  the licence comment of Streamlit Inc. The rule requires both, because the
-  bare title also heads pages about the framework. The application's own
-  title is set by script after loading, so the baseline probe never sees it.
-  A match says the service is a Streamlit application, not which one.
+  Detects web applications built with Streamlit, the open-source Python
+  framework for data and machine-learning applications, by the static shell
+  every application serves first: the title "Streamlit" together with the
+  licence comment of Streamlit Inc. The rule requires both, because the bare
+  title also heads pages about the framework. A match says the service is a
+  Streamlit application, not which one.
 references:
   - https://github.com/streamlit/streamlit
   - https://docs.streamlit.io/
