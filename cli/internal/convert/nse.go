@@ -100,6 +100,7 @@ func (n *nse) render(t term) (string, Fidelity, string, bool) {
 		return "", 0, fmt.Sprintf("%s: %s", describe(t), why), false
 	}
 	var kv []string
+	fid, notes := Exact, ""
 	if t.probe != "default" {
 		kv = append(kv, "p = "+luaString(t.probe))
 	}
@@ -121,10 +122,11 @@ func (n *nse) render(t term) (string, Fidelity, string, bool) {
 		}
 		kv = append(kv, `m = "num"`, "o = "+luaString(t.op), "x = "+luaNumber(f))
 	case "re":
-		i, err := n.regex(t.raw)
+		i, note, err := n.regex(t.raw)
 		if err != nil {
 			return no(err.Error())
 		}
+		fid, notes = wider(fid, notes, note)
 		kv = append(kv, `m = "re"`, "r = "+strconv.Itoa(i))
 	case "eq", "contains", "startswith", "endswith":
 		switch {
@@ -136,10 +138,11 @@ func (n *nse) render(t term) (string, Fidelity, string, bool) {
 			kv = append(kv, "m = "+luaString(t.op), "v = "+luaString(string(b)), "c = true")
 		case t.wild || strings.ContainsRune(t.value, utf8.RuneError):
 			// The same regular expression the evaluator builds.
-			i, err := n.regex(valuePattern(t.raw, t.op, t.cased))
+			i, note, err := n.regex(valuePattern(t.raw, t.op, t.cased))
 			if err != nil {
 				return no(err.Error())
 			}
+			fid, notes = wider(fid, notes, note)
 			kv = append(kv, `m = "re"`, "r = "+strconv.Itoa(i))
 		case t.cased:
 			kv = append(kv, "m = "+luaString(t.op), "v = "+luaString(t.value), "c = true")
@@ -152,7 +155,15 @@ func (n *nse) render(t term) (string, Fidelity, string, bool) {
 	if t.negated {
 		kv = append(kv, "n = true")
 	}
-	return "{" + strings.Join(kv, ", ") + "}", Exact, "", true
+	return "{" + strings.Join(kv, ", ") + "}", fid, notes, true
+}
+
+// wider makes a term approximate when regex returned a note.
+func wider(fid Fidelity, notes, note string) (Fidelity, string) {
+	if note == "" {
+		return fid, notes
+	}
+	return Approximate, note
 }
 
 // valuePattern is the regular expression the evaluator compiles for a
@@ -227,21 +238,159 @@ const (
 
 // regex compiles a regular expression as Go's regexp package does and
 // stores its program. It returns the program's 1-based index.
-func (n *nse) regex(pat string) (int, error) {
-	if i, ok := n.progIdx[pat]; ok {
-		return i, nil
-	}
+//
+// The note is empty, or says that the script may give up on the expression
+// for a long response where athar scan doesn't (regexWidth).
+func (n *nse) regex(pat string) (int, string, error) {
 	if err := rule.CheckRegex(pat); err != nil {
-		return 0, err
+		return 0, "", err
 	}
+	prog, err := compileRegex(pat)
+	if err != nil {
+		return 0, "", err
+	}
+	var note string
+	if w := regexWidth(prog); w > nseRegexStepsPerByte {
+		note = fmt.Sprintf("athar.nse may give up on the regular expression %q, and miss what athar scan matches, when a response is longer than %d bytes: it can follow %d paths at once, and the script allows %d a byte",
+			pat, nseRegexStepsBase/(w-nseRegexStepsPerByte), w, nseRegexStepsPerByte)
+	}
+	if i, ok := n.progIdx[pat]; ok {
+		return i, note, nil
+	}
+	src, err := luaProgram(prog)
+	if err != nil {
+		return 0, "", err
+	}
+	n.progs = append(n.progs, src)
+	n.progIdx[pat] = len(n.progs)
+	return len(n.progs), note, nil
+}
+
+// athar.nse's regex_search may advance this many threads a byte of input,
+// plus a constant, before it gives up (REGEX_STEPS_PER_BYTE and
+// REGEX_STEPS_BASE in the script).
+const (
+	nseRegexStepsPerByte = 16
+	nseRegexStepsBase    = 65536
+)
+
+func compileRegex(pat string) (*syntax.Prog, error) {
 	re, err := syntax.Parse(pat, syntax.Perl)
 	if err != nil {
-		return 0, err
+		return nil, err
 	}
-	prog, err := syntax.Compile(re.Simplify())
-	if err != nil {
-		return 0, err
+	return syntax.Compile(re.Simplify())
+}
+
+// regexWidth is the most threads regex_search can hold at one position of
+// any input for prog, counted as the script counts them: every instruction
+// a thread passed on the way to one that reads a rune. It runs the search
+// on sets of instructions instead of on text, one representative rune for
+// each set of runes that every instruction treats alike, and assumes that
+// every empty-width assertion holds. When that takes too long it returns
+// the number of instructions, which bounds the threads too.
+func regexWidth(prog *syntax.Prog) int {
+	insts := prog.Inst
+	reps := map[rune]bool{0: true, '\n': true, '\n' + 1: true}
+	for _, in := range insts {
+		if in.Op == syntax.InstRune || in.Op == syntax.InstRune1 {
+			rs := runeRanges(in)
+			for k := 0; k+1 < len(rs); k += 2 {
+				reps[rs[k]] = true
+				if rs[k+1] < unicode.MaxRune {
+					reps[rs[k+1]+1] = true
+				}
+			}
+		}
 	}
+	matches := func(in syntax.Inst, r rune) bool {
+		switch in.Op {
+		case syntax.InstRuneAny:
+			return true
+		case syntax.InstRuneAnyNotNL:
+			return r != '\n'
+		}
+		rs := runeRanges(in)
+		for k := 0; k+1 < len(rs); k += 2 {
+			if rs[k] <= r && r <= rs[k+1] {
+				return true
+			}
+		}
+		return false
+	}
+	reads := func(op syntax.InstOp) bool {
+		switch op {
+		case syntax.InstRune, syntax.InstRune1, syntax.InstRuneAny, syntax.InstRuneAnyNotNL:
+			return true
+		}
+		return false
+	}
+	work := 0
+	// closure adds pc and every instruction reached from it without reading
+	// a rune to seen, as add_thread does.
+	var closure func(pc uint32, seen map[uint32]bool)
+	closure = func(pc uint32, seen map[uint32]bool) {
+		for !seen[pc] {
+			work++
+			seen[pc] = true
+			in := insts[pc]
+			switch in.Op {
+			case syntax.InstAlt, syntax.InstAltMatch:
+				closure(in.Out, seen)
+				pc = in.Arg
+			case syntax.InstCapture, syntax.InstEmptyWidth, syntax.InstNop:
+				pc = in.Out
+			default:
+				return
+			}
+		}
+	}
+	anchored := prog.StartCond()&syntax.EmptyBeginText != 0
+	type state struct {
+		key   string
+		first bool
+		pcs   []uint32 // instructions that read the last rune
+	}
+	seen := map[string]bool{}
+	queue := []state{{first: true}}
+	width := 0
+	const maxWork = 1 << 22
+	for len(queue) > 0 {
+		st := queue[0]
+		queue = queue[1:]
+		q := map[uint32]bool{}
+		if st.first || !anchored {
+			closure(uint32(prog.Start), q)
+		}
+		for _, pc := range st.pcs {
+			closure(insts[pc].Out, q)
+		}
+		width = max(width, len(q))
+		for r := range reps {
+			var next []uint32
+			for pc := range q {
+				work++
+				if reads(insts[pc].Op) && matches(insts[pc], r) {
+					next = append(next, pc)
+				}
+			}
+			sort.Slice(next, func(i, j int) bool { return next[i] < next[j] })
+			key := fmt.Sprint(next)
+			if !seen[key] {
+				seen[key] = true
+				queue = append(queue, state{key: key, pcs: next})
+			}
+		}
+		if work > maxWork {
+			return len(insts)
+		}
+	}
+	return width
+}
+
+// luaProgram writes a program Go's regexp package compiled as a Lua table
+// for athar.nse's regex_search.
+func luaProgram(prog *syntax.Prog) (string, error) {
 	var b strings.Builder
 	fmt.Fprintf(&b, "{s = %d, ", prog.Start+1)
 	if prog.StartCond()&syntax.EmptyBeginText != 0 {
@@ -277,13 +426,11 @@ func (n *nse) regex(pat string) (int, error) {
 		case syntax.InstRuneAnyNotNL:
 			fmt.Fprintf(&b, "{%d, %d}", luaAnyNotNL, out)
 		default:
-			return 0, fmt.Errorf("regexp instruction %v is not converted", in.Op)
+			return "", fmt.Errorf("regexp instruction %v is not converted", in.Op)
 		}
 	}
 	b.WriteString("}}")
-	n.progs = append(n.progs, b.String())
-	n.progIdx[pat] = len(n.progs)
-	return len(n.progs), nil
+	return b.String(), nil
 }
 
 // runeRanges returns the sorted rune ranges an instruction matches. A single
@@ -593,10 +740,13 @@ func (n *nse) extract(r *rule.Rule) ([]string, []string) {
 			if g < 0 {
 				g = min(1, re.NumSubexp())
 			}
-			i, err := n.regex(x.Regex)
+			i, note, err := n.regex(x.Regex)
 			if err != nil {
 				notes = append(notes, fmt.Sprintf("extract %s: %v", name, err))
 				continue
+			}
+			if note != "" {
+				notes = append(notes, fmt.Sprintf("extract %s: %s", name, note))
 			}
 			kv = append(kv, "r = "+strconv.Itoa(i), "g = "+strconv.Itoa(g))
 		case x.JSONPath != "":

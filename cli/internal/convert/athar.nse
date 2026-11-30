@@ -450,9 +450,10 @@ local function add_thread(q, insts, pc, pos, cap, ctx)
 end
 
 -- A search may advance at most this many threads per byte of input (plus a
--- constant). Rules that athar verify accepts stay far below it; a costly
--- expression raises an error instead of running into Nmap's time limit, and
--- the caller skips that one rule.
+-- constant). A costly expression raises an error instead of running into
+-- Nmap's time limit, and the caller skips that one rule, or that one
+-- extracted value. Rules that athar verify accepts can still exceed it on a
+-- long response; athar convert labels those approximate, with a note.
 local REGEX_STEPS_PER_BYTE, REGEX_STEPS_BASE = 16, 65536
 
 -- Searches s; ncap is how many group positions to track (0 for yes or no).
@@ -677,8 +678,9 @@ local function run_extract(rule, f)
         local s, got = to_string(e), nil
         if x.r then
           local g = x.g or 0
-          local ok, cap = regex_search(rule.re[x.r], s, 2 * (g + 1))
-          if ok then
+          -- A costly expression loses this value, not the rule's match.
+          local done, ok, cap = pcall(regex_search, rule.re[x.r], s, 2 * (g + 1))
+          if done and ok then
             local a, b = cap[2 * g + 1], cap[2 * g + 2]
             -- a group that took no part in the match has no value
             if a and a >= 0 then got = sub(s, a, b - 1) end
