@@ -242,7 +242,10 @@ func TestCompileErrors(t *testing.T) {
 		{"sel:\n  http.title: []\ncondition: sel", "", "empty value list"},
 		{"sel:\n  - http.title: x\n  - plain\ncondition: sel", "", "can't also contain plain values"},
 		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.title\n", "needs a regex or a jsonpath"},
-		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: $.a[0]\n", "only dotted paths"},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: $.a[0]\n", "key \"a[0]\""},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: '$.a|env'\n", "key \"a|env\""},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: '$.a..b'\n", "key \"\""},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: 'a.b'\n", "only dotted paths"},
 	}
 	for _, tt := range tests {
 		_, _, err := compileErr(tt.det, tt.extra)

@@ -335,11 +335,11 @@ func compileExtract(name string, x rule.Extract) (extractor, error) {
 			e.group = min(1, re.NumSubexp())
 		}
 	case x.JSONPath != "":
-		rest, ok := strings.CutPrefix(x.JSONPath, "$.")
-		if !ok || rest == "" || strings.ContainsAny(rest, "[]*") {
-			return e, fmt.Errorf("jsonpath %q: only dotted paths like $.a.b are supported for now", x.JSONPath)
+		keys, err := rule.JSONPathKeys(x.JSONPath)
+		if err != nil {
+			return e, err
 		}
-		e.path = strings.Split(rest, ".")
+		e.path = keys
 	default:
 		return e, fmt.Errorf("needs a regex or a jsonpath")
 	}

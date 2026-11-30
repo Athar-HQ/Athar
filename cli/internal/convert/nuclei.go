@@ -1113,7 +1113,11 @@ func nucleiExtractors(r *rule.Rule, multi bool, index map[string]int, titles map
 				e.Group = min(1, re.NumSubexp())
 			}
 		case x.JSONPath != "":
-			e.Type, e.JSON = "json", []string{strings.TrimPrefix(x.JSONPath, "$")}
+			keys, err := rule.JSONPathKeys(x.JSONPath)
+			if err != nil {
+				continue
+			}
+			e.Type, e.JSON = "json", []string{"." + strings.Join(keys, ".")}
 		default:
 			continue
 		}

@@ -600,8 +600,12 @@ func (n *nse) extract(r *rule.Rule) ([]string, []string) {
 			}
 			kv = append(kv, "r = "+strconv.Itoa(i), "g = "+strconv.Itoa(g))
 		case x.JSONPath != "":
+			keys, err := rule.JSONPathKeys(x.JSONPath)
+			if err != nil {
+				continue
+			}
 			var segs []string
-			for _, s := range strings.Split(strings.TrimPrefix(x.JSONPath, "$."), ".") {
+			for _, s := range keys {
 				segs = append(segs, luaString(s))
 			}
 			kv = append(kv, "j = {"+strings.Join(segs, ", ")+"}")
