@@ -240,7 +240,9 @@ func rawHeaders(raw []byte) map[string][]any {
 	return headers
 }
 
-var titleRe = regexp.MustCompile(`(?is)<title[^>]*>(.*?)</title>`)
+// titleRe finds the first <title> element. The tag name must end at the
+// whitespace, / or > that ends it in HTML, so <titlefoo> is not a title.
+var titleRe = regexp.MustCompile(`(?is)<title(?:[\s/][^>]*)?>(.*?)</title>`)
 
 // title returns the HTML title, entity-decoded and whitespace-collapsed.
 func title(body []byte) (string, bool) {

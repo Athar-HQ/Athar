@@ -720,7 +720,7 @@ func wildcardRegexp(s string, wild bool) string {
 
 // hasTitle is the DSL test for a <title> element.
 func hasTitle(body string) string {
-	return `regex("(?is)<title[^>]*>.*?</title>", ` + body + `)`
+	return `regex("(?is)<title(?:[\\s/][^>]*)?>.*?</title>", ` + body + `)`
 }
 
 // titleDSL computes http.title as the scanner does: the first <title>,
@@ -729,7 +729,7 @@ func hasTitle(body string) string {
 // which would leave the name undefined.
 func titleDSL(body string) string {
 	return hasTitle(body) + ` ? "=" + trim_space(replace_regex(html_unescape(replace_regex(` + body +
-		`, "(?is)^.*?<title[^>]*>(.*?)</title>.*$", "$1")), "[\\t\\n\\v\\f\\r \\x{85}\\x{A0}\\p{Z}]+", " ")) : "="`
+		`, "(?is)^.*?<title(?:[\\s/][^>]*)?>(.*?)</title>.*$", "$1")), "[\\t\\n\\v\\f\\r \\x{85}\\x{A0}\\p{Z}]+", " ")) : "="`
 }
 
 // ---- template ----

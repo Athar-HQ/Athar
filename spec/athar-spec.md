@@ -117,7 +117,7 @@ The taxonomy is what makes a rule portable. Fields describe one service (IP and 
 | `service.protocol` | string | Detected application protocol: `http`, `ssh`, `ftp`, … |
 | `service.banner` | bytes | First bytes received (TCP probes), raw. |
 | `http.status_code` | int | Response status. |
-| `http.title` | string | HTML `<title>`, entity-decoded, whitespace-collapsed. |
+| `http.title` | string | Text of the first HTML `<title>` element, entity-decoded, whitespace-collapsed. The tag name ends at whitespace, `/` or `>`: `<titlefoo>` is not a title. |
 | `http.body` | string | Decoded body, first 1 MiB (limit to be agreed). |
 | `http.body.mmh3` | int | MurmurHash3 of the complete body after transfer and content decoding, not of the truncated `http.body`; Shodan `http.html_hash` style. Absent where `http.body.sha256` is. |
 | `http.body.sha256` | hex | SHA-256 of the complete body after transfer and content decoding, not of the truncated `http.body`. Absent if the body was cut short before its end or is longer than the scanner hashes (16 MiB in `athar scan`). |

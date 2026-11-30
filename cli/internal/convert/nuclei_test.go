@@ -109,7 +109,7 @@ condition: selection and not filter
 // An absent field fails every comparison in the scanner, also one that
 // holds for an empty value, and exists tells the two apart.
 func TestNucleiAbsentFields(t *testing.T) {
-	hasTitle := `regex("(?is)<title[^>]*>.*?</title>", body)`
+	hasTitle := `regex("(?is)<title(?:[\\s/][^>]*)?>.*?</title>", body)`
 	for _, c := range []struct{ detection, want string }{
 		{"selection:\n  http.title|re: '^$'\ncondition: selection",
 			`(` + hasTitle + ` && regex("^$", trim_prefix(title, "=")))`},

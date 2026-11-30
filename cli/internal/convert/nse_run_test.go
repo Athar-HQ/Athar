@@ -1211,3 +1211,30 @@ confidence: low
 		}
 	}
 }
+
+// TestNSETitleNeedsTagEnd: <titlefoo> is not a <title> element, so all three
+// tools take the title from the real element after it.
+func TestNSETitleNeedsTagEnd(t *testing.T) {
+	bin := nmapBin(t)
+	const id = "30000000-0000-4000-8000-000000000005"
+	rules := []*rule.Rule{parse(t, "title_tag_end.yml", `
+title: Real panel
+id: `+id+`
+target: {protocol: http}
+detection:
+  selection_title:
+    http.title: 'Real'
+  condition: selection_title
+confidence: low
+`)}
+	page := "<html><head><titlefoo>Fake</titlefoo><title data-x=\"1\">Real</title></head></html>"
+	port := rawServer(t, map[string]string{"/": httpResponse("HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n", page)}, nil, "")
+	for name, got := range map[string]map[int]map[string]nseMatch{
+		"athar scan": scanRecords(t, rules, []int{port}),
+		"athar.nse":  runNSE(t, bin, rules, []int{port}),
+	} {
+		if _, ok := got[port][id]; !ok {
+			t.Errorf("%s: title rule did not match %q", name, page)
+		}
+	}
+}

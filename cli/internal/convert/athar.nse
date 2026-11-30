@@ -350,7 +350,11 @@ end
 -- The first <title>, entity-decoded and whitespace-collapsed, or nil.
 local function html_title(body)
   local lb = lower(body)
+  -- The tag name ends at whitespace, / or >, so <titlefoo> is not a title.
   local a = find(lb, "<title", 1, true)
+  while a and not find(lb, "^[\t\n\f\r />]", a + 6) do
+    a = find(lb, "<title", a + 6, true)
+  end
   if not a then return nil end
   local b = find(lb, ">", a + 6, true)
   if not b then return nil end
