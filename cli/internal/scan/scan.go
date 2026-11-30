@@ -495,25 +495,40 @@ func dedup(sorted []string) []string {
 	return out
 }
 
-// hostLimiter caps parallel checks per host.
+// hostLimiter caps parallel checks per host. A host's entry is removed once
+// nothing holds or waits for it, so the map stays as small as the number of
+// hosts in flight, not the number scanned.
 type hostLimiter struct {
 	mu sync.Mutex
 	n  int
-	m  map[string]chan struct{}
+	m  map[string]*hostSlot
+}
+
+type hostSlot struct {
+	ch    chan struct{}
+	users int // holders and waiters, guarded by hostLimiter.mu
 }
 
 func newHostLimiter(n int) *hostLimiter {
-	return &hostLimiter{n: n, m: map[string]chan struct{}{}}
+	return &hostLimiter{n: n, m: map[string]*hostSlot{}}
 }
 
 func (h *hostLimiter) acquire(host string) (release func()) {
 	h.mu.Lock()
-	ch := h.m[host]
-	if ch == nil {
-		ch = make(chan struct{}, h.n)
-		h.m[host] = ch
+	s := h.m[host]
+	if s == nil {
+		s = &hostSlot{ch: make(chan struct{}, h.n)}
+		h.m[host] = s
 	}
+	s.users++
 	h.mu.Unlock()
-	ch <- struct{}{}
-	return func() { <-ch }
+	s.ch <- struct{}{}
+	return func() {
+		<-s.ch
+		h.mu.Lock()
+		if s.users--; s.users == 0 {
+			delete(h.m, host)
+		}
+		h.mu.Unlock()
+	}
 }

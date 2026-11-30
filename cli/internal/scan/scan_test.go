@@ -710,3 +710,33 @@ confidence: low
 		}
 	}
 }
+
+// The per-host limiter forgets a host once nothing holds or waits for it,
+// and still caps parallel checks while something does.
+func TestHostLimiterPrunes(t *testing.T) {
+	h := newHostLimiter(2)
+	var wg sync.WaitGroup
+	var cur, peak atomic.Int32
+	for i := 0; i < 200; i++ {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			release := h.acquire(fmt.Sprintf("192.0.2.%d", i%4))
+			if i%4 == 0 {
+				n := cur.Add(1)
+				for p := peak.Load(); n > p && !peak.CompareAndSwap(p, n); p = peak.Load() {
+				}
+				time.Sleep(time.Millisecond)
+				cur.Add(-1)
+			}
+			release()
+		}(i)
+	}
+	wg.Wait()
+	if p := peak.Load(); p > 2 {
+		t.Errorf("%d parallel checks on one host, want at most 2", p)
+	}
+	if len(h.m) != 0 {
+		t.Errorf("%d hosts left in the limiter, want 0", len(h.m))
+	}
+}
