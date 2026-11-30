@@ -10,7 +10,7 @@ The reference implementation of the Athar rule format: one Go binary that verifi
 
 Release binaries, `go install` and the `verify` flags are described in the [main README](../README.md#cli).
 
-Not supported yet: tests for custom probes, and `jsonpath` beyond dotted paths such as `$.build.version`.
+Not supported yet: `jsonpath` beyond dotted paths such as `$.build.version`, whose keys are letters, digits and `_`. Tests for custom probes are supported (spec section 9).
 
 ## Develop
 
@@ -140,7 +140,7 @@ Defaults that keep scanning polite and safe:
 
 Exit codes: `0` scan completed (with or without matches), `2` usage error, invalid rules, no target that resolves, or interrupted.
 
-Speed is set by `-rate`. Most addresses on the internet don't answer at all, so each check waits for the connect timeout, and `-c` must cover rate × timeout (200 × 1.5 s = 300) for the scan to reach its rate. With the defaults and the 106 built-in ports, a /24 takes a little over 2 minutes and a /16 about 10 hours. To sweep large ranges or all ports, find open ports with a fast port scanner you are allowed to run at that rate, and pass them as `host:port` lines; `-iL` reads all lines before the scan starts:
+Speed is set by `-rate`. Most addresses on the internet don't answer at all, so each check waits for the connect timeout, and `-c` must cover rate × timeout (200 × 1.5 s = 300) for the scan to reach its rate. With the defaults and the 106 built-in ports, a /24 takes a little over 2 minutes and a /16 about 10 hours. These estimates assume hosts that answer or stay silent: a service that accepts the connection and then sends nothing holds a slot until the `-timeout` read limit for every check, so ranges full of such services take longer. To sweep large ranges or all ports, find open ports with a fast port scanner you are allowed to run at that rate, and pass them as `host:port` lines; `-iL` reads all lines before the scan starts:
 
 ```bash
 naabu -host 10.0.0.0/16 -top-ports 1000 -silent | athar scan -r rules/ -iL -
