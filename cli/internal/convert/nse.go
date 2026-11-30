@@ -115,8 +115,8 @@ func (n *nse) render(t term) (string, Fidelity, string, bool) {
 	case "exists", "null":
 		kv = append(kv, `m = "exists"`, "x = "+strconv.FormatBool(t.op == "exists" && t.value == "true"))
 	case "gt", "gte", "lt", "lte":
-		f, err := strconv.ParseFloat(t.value, 64)
-		if err != nil || t.wild {
+		f, ok := rule.ParseNumber(t.value)
+		if !ok || t.wild {
 			return no("not a number")
 		}
 		kv = append(kv, `m = "num"`, "o = "+luaString(t.op), "x = "+luaNumber(f))

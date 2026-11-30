@@ -580,14 +580,15 @@ func (n *nuclei) match(t term, x string, list bool) (string, Fidelity, string, b
 }
 
 func (n *nuclei) number(t term, x string) (string, Fidelity, string, bool) {
-	if _, err := strconv.ParseFloat(t.value, 64); err != nil || t.wild {
+	f, ok := rule.ParseNumber(t.value)
+	if !ok || t.wild {
 		return "", 0, fmt.Sprintf("%s: not a number", describe(t)), false
 	}
 	op := map[string]string{"eq": "==", "gt": ">", "gte": ">=", "lt": "<", "lte": "<="}[t.op]
 	if op == "" {
 		return "", 0, fmt.Sprintf("%s: %s is not converted for nuclei", describe(t), t.op), false
 	}
-	s := x + " " + op + " " + t.value
+	s := x + " " + op + " " + strconv.FormatFloat(f, 'f', -1, 64)
 	if t.negated {
 		s = "!(" + s + ")"
 	}

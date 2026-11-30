@@ -95,8 +95,8 @@ type numberMatcher struct {
 }
 
 func (m numberMatcher) match(v any) bool {
-	f, err := strconv.ParseFloat(toString(v), 64)
-	if err != nil {
+	f, ok := rule.ParseNumber(toString(v))
+	if !ok {
 		return false
 	}
 	switch m.op {
@@ -190,9 +190,9 @@ func compileField(key string, value any) (*fieldMatcher, error) {
 func compileValue(op, val string, cased, hexv bool) (valueMatcher, error) {
 	switch op {
 	case "gt", "gte", "lt", "lte":
-		f, err := strconv.ParseFloat(val, 64)
-		if err != nil {
-			return nil, fmt.Errorf("%s needs a number, got %q", op, val)
+		f, ok := rule.ParseNumber(val)
+		if !ok {
+			return nil, fmt.Errorf("%s needs a finite decimal number, got %q", op, val)
 		}
 		return numberMatcher{op, f}, nil
 	case "cidr":
