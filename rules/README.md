@@ -66,6 +66,8 @@ rules/
 │   ├── voidlink_basic_auth_nov26.yml               VoidLink C2 Basic auth realm
 │   ├── vshell_favicon_nov26.yml                    Vshell C2 favicon
 │   └── vshell_title_nov26.yml                      Vshell C2 management platform
+├── cms/
+│   └── wagtail_welcome_page_nov26.yml              Wagtail default welcome page
 ├── malware-panel/
 │   ├── hookbot_favicon_nov26.yml                   HookBot panel favicon
 │   ├── hookbot_title_nov26.yml                     HookBot panel
