@@ -140,6 +140,11 @@ func Check(r *Rule) []Problem {
 	if len(r.Detection) == 0 {
 		p = append(p, errorf("missing detection"))
 	}
+	p = append(p, checkWildcards(r.Detection)...)
+
+	if d := strings.TrimSpace(r.Description); d != "" && !strings.HasPrefix(d, "Detects ") {
+		p = append(p, warnf(`description should start with "Detects " and say what the rule matches`))
+	}
 
 	id := r.Identifies
 	if id.Product == "" && id.Family == "" {
@@ -269,4 +274,46 @@ func sortedKeys[V any](m map[string]V) []string {
 	}
 	sort.Strings(k)
 	return k
+}
+
+// urlQuestionMark finds an unescaped ? in a value that reads like a path or a
+// URL with a query string.
+var urlQuestionMark = regexp.MustCompile(`^(?:https?://|/)[^\s?\\]*(?:\\.[^\s?\\]*)*\?`)
+
+// checkWildcards warns about a ? that is almost certainly meant literally. In
+// a Sigma value an unescaped ? is the one-character wildcard, so
+// "/login?next=%2F" also matches "/loginXnext=%2F". Regular expressions are
+// left alone: there ? is the author's choice.
+func checkWildcards(detection map[string]any) []Problem {
+	var p []Problem
+	for _, name := range sortedKeys(detection) {
+		var maps []map[string]any
+		switch sel := detection[name].(type) {
+		case map[string]any:
+			maps = append(maps, sel)
+		case []any:
+			for _, e := range sel {
+				if m, ok := e.(map[string]any); ok {
+					maps = append(maps, m)
+				}
+			}
+		}
+		for _, m := range maps {
+			for _, key := range sortedKeys(m) {
+				if _, mods, _ := strings.Cut(key, "|"); strings.Contains("|"+mods+"|", "|re|") {
+					continue
+				}
+				values, ok := m[key].([]any)
+				if !ok {
+					values = []any{m[key]}
+				}
+				for _, v := range values {
+					if s, ok := v.(string); ok && urlQuestionMark.MatchString(s) {
+						p = append(p, warnf(`%s: %s: %q has an unescaped ?, which matches any one character; write \? for a literal question mark`, name, key, s))
+					}
+				}
+			}
+		}
+	}
+	return p
 }
