@@ -215,8 +215,23 @@ condition: sel and api
 			t.Errorf("%s: got %+v", engine, res)
 		}
 	}
-	if res, _ := Convert(r, "modat"); res.Query != `http.title=~"^AR(TEX|GOS)"` || res.Fidelity != Approximate {
+	if res, _ := Convert(r, "modat"); res.Query != `http.title==~"^AR(TEX|GOS)"` || res.Fidelity != Approximate {
 		t.Errorf("modat: got %+v", res)
+	}
+	// A rule regex is case-sensitive unless it starts with (?i). Modat's =~
+	// ignores case, so a negated case-sensitive regex needs ==~; with (?i)
+	// the flag becomes =~.
+	for _, c := range []struct{ det, want string }{
+		{"sel:\n  http.title|contains: Console\nfilter:\n  http.title|re: '^ARTEX'\ncondition: sel and not filter\n",
+			`http.title~"Console" and not http.title==~"^ARTEX"`},
+		{"sel:\n  http.title|re: '(?i)^ARTEX'\ncondition: sel\n", `http.title=~"^ARTEX"`},
+		{"sel:\n  http.title|contains: Console\nfilter:\n  http.headers.server|re: '^Acme'\ncondition: sel and not filter\n",
+			`http.title~"Console" and not http.headers: (key = "Server" and value ==~ "^Acme")`},
+		{"sel:\n  http.headers.server|re: '(?i)^acme'\ncondition: sel\n", `http.headers: (key = "Server" and value =~ "^acme")`},
+	} {
+		if res, _ := Convert(ruleFrom(t, c.det), "modat"); res.Query != c.want {
+			t.Errorf("modat %q:\n got %s\nwant %s", c.det, res.Query, c.want)
+		}
 	}
 
 	// An OR on Shodan is dropped, leaving the rest.
@@ -252,16 +267,16 @@ condition: sel
 			"modat": {`http.headers: (key = "Www-Authenticate" and value =~ "^Basic realm=[\"]ARTEX[\"]")`, Exact},
 		}},
 		{`http.headers.www-authenticate|re: '^Basic realm="[^"]+", a\"b$'`, map[string]want{
-			"modat": {`http.headers: (key = "Www-Authenticate" and value =~ "^Basic realm=[\"][^\"]+[\"], a[\"]b$")`, Approximate},
+			"modat": {`http.headers: (key = "Www-Authenticate" and value ==~ "^Basic realm=[\"][^\"]+[\"], a[\"]b$")`, Approximate},
 		}},
 		// Censys: the regex escapes the quote, the string doubles the backslash.
 		{`http.title|re: 'foo\"bar'`, map[string]want{
 			"censys": {`host.services.endpoints.http.html_title =~ "foo\\\"bar" or web.endpoints.http.html_title =~ "foo\\\"bar"`, Approximate},
-			"modat":  {`http.title=~"foo[\"]bar"`, Approximate},
+			"modat":  {`http.title==~"foo[\"]bar"`, Approximate},
 		}},
 		{`http.title|re: '^\d+ "x"$'`, map[string]want{
 			"censys": {`host.services.endpoints.http.html_title =~ "^\\d+ \\\"x\\\"$" or web.endpoints.http.html_title =~ "^\\d+ \\\"x\\\"$"`, Approximate},
-			"modat":  {`http.title=~"^\d+ [\"]x[\"]$"`, Approximate},
+			"modat":  {`http.title==~"^\d+ [\"]x[\"]$"`, Approximate},
 		}},
 		// Only regex operators are escaped: no \= or \-.
 		{`tls.cert.subject.cn|startswith: 'a=b-c,d.e@f'`, map[string]want{
