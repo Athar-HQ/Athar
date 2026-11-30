@@ -46,6 +46,7 @@ type Stats struct {
 	Open, Matches int64
 	Elapsed       time.Duration
 	Interrupted   bool
+	WriteErr      error // the first error writing a record; later records are still tried
 }
 
 // unsupported are taxonomy fields the scanner does not collect yet. tls.alpn
@@ -278,6 +279,7 @@ func (s *Scanner) Run(ctx context.Context, targets []probe.Target, w output.Sink
 	}()
 
 	var open, matches atomic.Int64
+	var writeErr atomic.Pointer[error]
 	var wg sync.WaitGroup
 	for range max(1, s.opts.Concurrency) {
 		wg.Add(1)
@@ -296,7 +298,9 @@ func (s *Scanner) Run(ctx context.Context, targets []probe.Target, w output.Sink
 				open.Add(1)
 				s.logOpen(svc)
 				for _, rec := range s.Evaluate(svc) {
-					if err := w.Write(rec); err == nil {
+					if err := w.Write(rec); err != nil {
+						writeErr.CompareAndSwap(nil, &err)
+					} else {
 						matches.Add(1)
 					}
 				}
@@ -308,6 +312,9 @@ func (s *Scanner) Run(ctx context.Context, targets []probe.Target, w output.Sink
 	st.Open, st.Matches = open.Load(), matches.Load()
 	st.Elapsed = time.Since(start)
 	st.Interrupted = ctx.Err() != nil
+	if p := writeErr.Load(); p != nil {
+		st.WriteErr = *p
+	}
 	return st
 }
 
