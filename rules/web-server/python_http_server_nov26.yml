@@ -1,14 +1,13 @@
-title: Web Server - Python http.server
+title: Web Server - Python http.server Server Header
 id: b79a4a6c-5a7f-407e-84fa-c7c649af2923
 status: experimental
 description: |
-  Python's built-in web server, started with "python -m http.server" to
-  share a directory. It is meant for development, and on the internet it is
-  usually a directory someone exposed by accident or a host where files are
-  being staged. Its Server header names the handler and the interpreter, as
-  in "SimpleHTTP/0.6 Python/3.12.10". The rule matches the "SimpleHTTP/"
-  prefix and reads the Python version. Modules built on it, such as
-  uploadserver, send the same header and match too.
+  Detects Python's built-in web server, started with "python -m http.server",
+  by its Server header, which starts with "SimpleHTTP/", as in
+  "SimpleHTTP/0.6 Python/3.12.10". The rule also reads the Python version.
+  On the internet it is usually a directory exposed by accident or a host
+  where files are being staged. Modules built on it, such as uploadserver,
+  match too.
 references:
   - https://docs.python.org/3/library/http.server.html
 author: Ialle Teixeira

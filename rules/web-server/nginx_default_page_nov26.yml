@@ -1,14 +1,11 @@
-title: Web Server - nginx default page
+title: Web Server - nginx Default Welcome Page
 id: c32b2d0d-c6c8-4fa7-b1b0-ada5fa177136
 status: experimental
 description: |
-  The welcome page a fresh nginx serves until someone configures a site:
-  title and heading "Welcome to nginx!", followed by a note that the server
-  is installed and working. The rule requires the title and the heading, and
-  reads the version from the Server header when the server sends one. It
-  does not try to find every nginx, which the Server header of any response
-  would do far too broadly; it finds the ones that were installed and never
-  configured, a sign of a host set up in a hurry or forgotten.
+  Detects nginx servers that still serve the default welcome page, by the
+  title and heading "Welcome to nginx!". The rule also reads the version from
+  the Server header when it is sent. It finds nginx installations that were
+  never configured, not every nginx.
 references:
   - https://nginx.org/en/docs/beginners_guide.html
 author: Ialle Teixeira

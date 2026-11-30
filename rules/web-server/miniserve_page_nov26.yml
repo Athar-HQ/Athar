@@ -1,14 +1,11 @@
-title: Web Server - miniserve
+title: Web Server - miniserve Directory Listing Assets
 id: 70ef9995-4933-4ded-95d6-0ac02a2dc6f4
 status: experimental
 description: |
-  miniserve, an open-source command-line tool that serves a directory over
-  HTTP, with optional uploads, archives and authentication. Its directory
-  listing loads its icon, stylesheet and script from a path of its own,
-  /__miniserve_internal/. The rule matches that path in the body. The page
-  title is the host and port the request named, so it differs on every
-  server. A miniserve that serves a single file, or an index file with
-  --index, shows no listing and does not match.
+  Detects miniserve, an open-source tool that serves a directory over HTTP, by
+  the path of its own assets, "/__miniserve_internal/", in its directory
+  listing. A miniserve that serves a single file or an index file shows no
+  listing and does not match.
 references:
   - https://github.com/svenstaro/miniserve
 author: Ialle Teixeira

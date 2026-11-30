@@ -1,17 +1,12 @@
-title: Web Server - Traefik default certificate
+title: Web Server - Traefik Default Self-Signed Certificate
 id: 41aff832-f713-4893-9313-170c1f17239e
 status: experimental
 description: |
-  Traefik, the open-source reverse proxy and ingress controller. When a TLS
-  client asks an entry point for a name Traefik has no certificate for,
-  which is what a request by IP address does, it presents a self-signed
-  certificate it generates at start-up, with the common name "TRAEFIK
-  DEFAULT CERT" as subject and issuer and a DNS name that ends in
-  ".traefik.default". The rule requires that common name on both sides. It
-  matches every entry point, the API and dashboard port included, because
-  Traefik answers a TLS handshake there too, and it does not depend on what
-  the proxy routes to. A Traefik whose default certificate was replaced does
-  not match.
+  Detects the Traefik reverse proxy by the self-signed certificate it presents
+  when it has no certificate for the requested name, as with a request by IP
+  address: subject and issuer common name "TRAEFIK DEFAULT CERT". It matches
+  every entry point, the API and dashboard port included. A Traefik whose
+  default certificate was replaced does not match.
 references:
   - https://github.com/traefik/traefik
   - https://doc.traefik.io/traefik/https/tls/#default-certificate

@@ -1,12 +1,11 @@
-title: Web Server - Dufs
+title: Web Server - Dufs Versioned Assets Path
 id: a3488ab6-9569-4e03-89bd-b7cf697813de
 status: experimental
 description: |
-  Dufs, an open-source file server that supports static serving, uploads,
-  search and WebDAV. Its page loads its icon, stylesheet and script from a
-  path that carries the running version, such as /__dufs_v0.47.0__/. The
-  rule matches the "/__dufs_v" prefix in the body and reads the version. A
-  server started with --allow-all lets anyone upload and delete files.
+  Detects Dufs, an open-source file server with uploads, search and WebDAV, by
+  the versioned path of its page assets, such as "/__dufs_v0.47.0__/". The
+  rule matches the "/__dufs_v" prefix and reads the version. A server started
+  with --allow-all lets anyone upload and delete files.
 references:
   - https://github.com/sigoden/dufs
 author: Ialle Teixeira

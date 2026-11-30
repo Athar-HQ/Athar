@@ -1,14 +1,12 @@
-title: Web Server - Apache Tomcat default page
+title: Web Server - Apache Tomcat Default ROOT Page
 id: 89b505e5-1ac3-47fe-b847-466addb83094
 status: experimental
 description: |
-  The page Apache Tomcat serves while its ROOT web application is still the
-  one it shipped with: the title is "Apache Tomcat/" and the exact version,
-  and the page links to the manager applications and the documentation. The
-  rule matches the title prefix and reads the version. A default ROOT often
-  means the manager application is deployed too, which is a common way into
-  the host when its password is weak. A Tomcat whose ROOT application was
-  replaced does not match.
+  Detects Apache Tomcat servers that still serve the default ROOT
+  application, by its title, "Apache Tomcat/" followed by the exact version.
+  The rule also reads the version. A default ROOT often means the manager
+  application is deployed too. A Tomcat whose ROOT application was replaced
+  does not match.
 references:
   - https://tomcat.apache.org/
 author: Ialle Teixeira

@@ -1,13 +1,11 @@
-title: Web Server - Caddy
+title: Web Server - Caddy Server Header
 id: 4e011f9f-136a-4f76-94cf-1c36716d587d
 status: experimental
 description: |
-  Caddy, an open-source web server and reverse proxy with automatic HTTPS.
-  It names itself, without a version, in the Server header of the responses
-  it produces itself: static files, redirects and the empty 404 of its file
-  server. The rule matches the header "Server: Caddy". As a reverse proxy
-  Caddy adds its name in a Via header instead and passes the upstream's
-  Server header on, so a proxied application does not match.
+  Detects the Caddy web server by the header "Server: Caddy", which it sends,
+  without a version, on the responses it produces itself: static files,
+  redirects and its file server's 404. As a reverse proxy Caddy passes the
+  upstream's Server header on, so a proxied application does not match.
 references:
   - https://github.com/caddyserver/caddy
   - https://caddyserver.com/docs/
