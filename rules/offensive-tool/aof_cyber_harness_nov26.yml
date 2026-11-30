@@ -2,10 +2,10 @@ title: Agentic Offensive Framework - cyber-harness
 id: 27cf0803-0182-4cc3-9bac-dc726b33304f
 status: experimental
 description: |
-  Web workbench of cyber-harness, an open-source agent runtime for security
-  testing and code auditing. Matches the full HTML title "Cyber" and the
-  "cyber-theme" local storage key in the workbench's inline theme script.
-  Both signals come from web/frontend/index.html.
+  Detects the web workbench of cyber-harness, an open-source agent runtime for
+  security testing and code auditing, by the full HTML title "Cyber" together
+  with the string "cyber-theme" in the body, the local storage key of its
+  inline theme script. Both signals come from web/frontend/index.html.
 references:
   - https://github.com/chainreactors/cyber-harness/blob/011c2302afb3a9ae5fb7e156b15ad000576e7d81/web/frontend/index.html#L7-L12
   - https://github.com/chainreactors/cyber-harness/blob/011c2302afb3a9ae5fb7e156b15ad000576e7d81/cmd/cyber-harness/main.go#L33

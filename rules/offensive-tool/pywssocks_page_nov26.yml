@@ -2,9 +2,9 @@ title: Offensive Tool - Pywssocks server page
 id: 5bc6045c-b661-4356-acd1-eaa9107153a0
 status: experimental
 description: |
-  Pywssocks, a SOCKS5 proxy over WebSocket (forward and reverse), answers
-  its root with a page that names it and says "is running but API is not
-  enabled. Please check the documentation.".
+  Detects Pywssocks, a SOCKS5 proxy over WebSocket (forward and reverse), by a
+  body that contains both "Pywssocks" and "is running but API is not enabled.
+  Please check the documentation.", the page it serves at its root.
 references:
   - https://github.com/linksocks/pywssocks
   - https://pywssocks.zetx.tech

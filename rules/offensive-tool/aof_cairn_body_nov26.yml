@@ -5,11 +5,10 @@ related:
     type: similar
 status: experimental
 description: |
-  Upstream Cairn serves a single-page console whose body tag carries the
-  Alpine.js attribute x-data="cairnApp()"
-  (cairn/src/cairn/server/static/index.html in the project). The page title
-  is "Cairn". The customised fork that CL-STA-1238 used has its own rules;
-  this one finds upstream installs and forks that kept the attribute.
+  Detects upstream Cairn consoles by the Alpine.js attribute
+  x-data="cairnApp()" on the body tag of its single-page console. The page
+  title is "Cairn". The customised fork that CL-STA-1238 used has its own
+  rules; this one finds upstream installs and forks that kept the attribute.
 references:
   - https://github.com/oritera/Cairn
   - https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/

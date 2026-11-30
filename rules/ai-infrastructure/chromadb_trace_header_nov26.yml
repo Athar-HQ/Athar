@@ -2,11 +2,10 @@ title: AI Infrastructure - Chroma server trace header
 id: dd2e00c3-b429-45bf-b507-9a47563f08ff
 status: experimental
 description: |
-  HTTP server of Chroma, the open-source vector database behind many
-  retrieval-augmented generation applications. The server has no page at
-  "/": the baseline request gets an empty 404. What identifies it is a
-  response header of its own, chroma-trace-id, which the server adds to every
-  answer, the 404 included. The rule matches the presence of that header.
+  Detects the HTTP server of Chroma, the open-source vector database behind
+  many retrieval-augmented generation applications, by the presence of the
+  response header chroma-trace-id. The server has no page at "/" and answers
+  with an empty 404, but adds that header to every answer, the 404 included.
   Chroma has no authentication unless the operator configures it, so an
   exposed server usually lets anyone list, read and delete collections
   through /api/v2.

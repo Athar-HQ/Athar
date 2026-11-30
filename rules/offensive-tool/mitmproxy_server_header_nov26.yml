@@ -2,16 +2,14 @@ title: Offensive Tool - mitmproxy server header
 id: 71132ab7-4614-4527-9384-ca508a64187b
 status: experimental
 description: |
-  mitmproxy, an open-source intercepting proxy for HTTP, HTTPS and WebSocket
-  traffic. Both of its listeners name the tool and its version in the Server
-  header, as in "mitmproxy 12.3.1". The proxy listener sends it with the
-  error page a plain GET / gets, 502 Bad Gateway with "Request destination
-  unknown", because such a request names no upstream. The web interface of
-  mitmweb sends it with every response, including the 403 page that asks for
-  the token. The rule matches the header on either listener and reads the
-  version. An exposed proxy listener relays traffic for whoever finds it, and
-  an exposed web interface shows the intercepted flows to whoever has the
-  token.
+  Detects mitmproxy, an open-source intercepting proxy for HTTP, HTTPS and
+  WebSocket traffic, by a Server header that starts with "mitmproxy " followed
+  by the version, as in "mitmproxy 12.3.1". The rule also reads the version.
+  The proxy listener sends the header with the 502 "Request destination
+  unknown" page that a plain GET / gets, and the mitmweb interface sends it
+  with every response, including the 403 page that asks for the token. An
+  exposed proxy relays traffic for whoever finds it, and an exposed web
+  interface shows intercepted flows to whoever has the token.
 references:
   - https://github.com/mitmproxy/mitmproxy
   - https://docs.mitmproxy.org/stable/

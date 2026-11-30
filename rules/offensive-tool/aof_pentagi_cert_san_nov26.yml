@@ -5,11 +5,11 @@ related:
     type: similar
 status: experimental
 description: |
-  The DNS name pentagi.local in the self-signed certificate PentAGI creates in
-  scripts/entrypoint.sh (subjectAltName=DNS:pentagi.local). Complements the
-  issuer rule for the same certificate. Censys, Modat and Hunt.io index
-  certificate names; on FOFA, Shodan, ZoomEye and urlscan.io this rule is for
-  the scanner and for stored data.
+  Detects PentAGI by the DNS name "pentagi.local" in the subject alternative
+  names of the self-signed certificate that its scripts/entrypoint.sh creates.
+  It complements the issuer rule for the same certificate. Censys, Modat and
+  Hunt.io index certificate names; on FOFA, Shodan, ZoomEye and urlscan.io the
+  rule serves the scanner and stored data only.
 references:
   - https://github.com/vxcontrol/pentagi
 author: Gameel Ali (@MalGamy12)

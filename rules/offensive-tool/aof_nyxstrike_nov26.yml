@@ -2,10 +2,11 @@ title: Agentic Offensive Framework - NyxStrike
 id: c33efba5-f814-49a8-831a-4fd732c68a7a
 status: experimental
 description: |
-  Web dashboard of NyxStrike, an agentic penetration testing framework.
-  Matches the full HTML title "NyxStrike" set in frontend/dashboard/index.html
-  and served on GET / when the dashboard is accessible. Token-protected
-  deployments can hide the title from the baseline probe.
+  Detects the web dashboard of NyxStrike, an agentic penetration testing
+  framework, by the full HTML title "NyxStrike" set in
+  frontend/dashboard/index.html and served on GET / when the dashboard is
+  accessible. Token-protected deployments can hide the title from the baseline
+  probe.
 references:
   - https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/frontend/dashboard/index.html#L7
   - https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/backend/server_api/ui_blueprint/routes.py#L13-L15

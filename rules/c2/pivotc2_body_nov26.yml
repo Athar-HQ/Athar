@@ -2,9 +2,9 @@ title: C2 - Pivot-C2 response body marker
 id: 86b90645-a9f3-4656-a568-f9d4a65911b2
 status: experimental
 description: |
-  A listener whose body contains the fixed string "VxwFClQDHQQGFwROTWV". The
-  string is opaque, so the rule is only medium confidence and has no test on
-  a real page.
+  Detects a Pivot-C2 listener by a response body containing the case-sensitive
+  string "VxwFClQDHQQGFwROTWV". The string is opaque, so the rule is only
+  medium confidence and has no test on a real page.
 references:
   - Internal Research
 author: Shared by trusted source

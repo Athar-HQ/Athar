@@ -5,20 +5,15 @@ related:
     type: similar
 status: experimental
 description: |
-  REST API server of sqlmap, the open-source SQL injection tool
-  (sqlmapapi.py -s), which lets a client start and steer scans remotely.
-  Current versions require a username and password, and a request without
-  them is answered 401 by lib/utils/api.py with an unusual set of headers:
-  security_headers replaces the Server header with the literal word
-  "Server", sets Pragma "no-cache" and Expires "0", and declares a JSON
-  content type for an empty body. There is no WWW-Authenticate header,
-  although the status is 401. The rule requires the status, the literal
-  Server value, the content type, the Expires value and the missing
-  challenge together. No single one identifies the tool, so the confidence
-  is medium. Search engines can't test for a missing header, so their
-  queries drop that part. Versions from before 2026-06-10 run without
-  credentials and answer 404 instead; the rule sqlmap_api_open_nov26.yml
-  covers them.
+  Detects the REST API server of sqlmap (sqlmapapi.py -s) by a 401 response
+  with the literal Server header "Server", the content type "application/json;
+  charset=UTF-8" and Expires "0", all required together, and no
+  WWW-Authenticate header. Current versions send these headers from
+  security_headers in lib/utils/api.py when a request lacks the required
+  credentials. No single signal identifies the tool, so the confidence is
+  medium; search engines can't test for a missing header, so their queries
+  drop that part. Versions from before 2026-06-10 answer 404 instead;
+  sqlmap_api_open_nov26.yml covers them.
 references:
   - https://github.com/sqlmapproject/sqlmap
   - https://github.com/sqlmapproject/sqlmap/blob/master/lib/utils/api.py

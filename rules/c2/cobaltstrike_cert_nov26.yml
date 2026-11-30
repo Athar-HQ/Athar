@@ -2,12 +2,15 @@ title: C2 - Cobalt Strike default certificates
 id: 079e9b98-a01e-4f47-a59f-b22e414d2aa2
 status: experimental
 description: |
-  Certificates seen on Cobalt Strike team servers and redirectors: the
-  "Major Cobalt Strike" default, the Pwn3rs variant and the forged Google
-  Spider and Microsoft Windows identities. The original query's Cloudflare
-  Origin look-alike also needs a banner hash, which has no taxonomy field,
-  so it is left out. Certificate fingerprints are in their own rule. The
-  original queries are kept under native.
+  Detects Cobalt Strike team servers and redirectors by default or forged TLS
+  certificates. Any one of four pairs is enough: subject and issuer common
+  name "Major Cobalt Strike", or both "Pwn3rs Striked", or a subject DN
+  containing "CN=Google Spider" with an issuer DN containing "O=Alphabet Inc",
+  or a subject DN containing "CN=Microsoft Windows" with an issuer DN
+  containing "OU=MOPR". The original query's Cloudflare Origin look-alike also
+  needs a banner hash, which has no taxonomy field, so it is left out.
+  Certificate fingerprints are in their own rule, and the original queries are
+  kept under native.
 references:
   - https://attack.mitre.org/software/S0154/
   - https://github.com/frknaykc/Awesome-Malicious-Infra-Hunting-Queries

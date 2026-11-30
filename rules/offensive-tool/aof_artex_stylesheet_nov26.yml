@@ -7,14 +7,12 @@ related:
     type: similar
 status: experimental
 description: |
-  Paths of the console's Next.js stylesheets, one per build seen on
-  urlscan.io up to 2026-11-25. The landing page names its stylesheet near the
-  top of the HTML, so the rule does not depend on the title and also finds
-  rebrands that changed it (VaptX, ARTIFEX, HACK DOG, Cybrion, ArkanaAI).
-  File names come from the build; a new build adds new names. Linked as
-  similar rather than variant-of because it does not repeat the family title.
-  The ARTEX frontend files rule checks the same files by SHA-256, which
-  urlscan.io can search; keep the two lists in step.
+  Detects the ARTEX family console by the path of any one of its Next.js
+  stylesheets (under /_next/static/) in the landing page body, one path per
+  build seen on urlscan.io. It does not depend on the title, so it also finds
+  rebrands that changed it. A new build adds new file names. The ARTEX
+  frontend files rule checks the same files by SHA-256; keep the two lists in
+  step.
 references:
   - https://urlscan.io/search/#hash%3Aff75f55ed6baeb22cee166fd7281a5f3b9243678b9b04ae41c8a84ae39cc02f5
 author: Gameel Ali (@MalGamy12)

@@ -2,8 +2,8 @@ title: C2 - Vshell management panel
 id: 2030c78a-f142-42cb-92ba-f190b797296f
 status: experimental
 description: |
-  Vshell, a Chinese-language C2 framework, serves a management panel whose
-  body contains "VShell 管理平台" (VShell management platform). The favicon of
+  Detects the management panel of Vshell, a Chinese-language C2 framework, by
+  a body containing "VShell 管理平台" (VShell management platform). The favicon of
   the panel is covered by a separate rule.
 references:
   - https://censys.com/blog/vshell

@@ -7,13 +7,12 @@ related:
     type: similar
 status: experimental
 description: |
-  The auto-generated TLS certificate of the customized Cairn fork that
-  CL-STA-1238 used (see the Cairn rule), by its subject organisation, "Cairn
-  Platform". Shodan, ZoomEye and urlscan.io have no field for the subject
-  organisation, so there this rule is for the scanner and for stored data;
-  the original Shodan and Modat queries are kept under native. The common
-  name rule covers the same certificate on every engine that indexes
-  certificates.
+  Detects consoles of the customised Cairn fork that CL-STA-1238 used by the
+  subject organisation "Cairn Platform" of its auto-generated TLS certificate.
+  Shodan, ZoomEye and urlscan.io have no field for the subject organisation,
+  so there the rule is for the scanner and stored data; the original Shodan
+  and Modat queries are kept under native. The common name rule covers the
+  same certificate on every engine that indexes certificates.
 references:
   - https://definitely-not-c2.com/Autonomous_AI_Hunting/
   - https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/

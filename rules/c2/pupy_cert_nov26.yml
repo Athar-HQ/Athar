@@ -2,10 +2,11 @@ title: C2 - Pupy RAT certificate pattern
 id: 469e302d-b154-4a09-ba37-56cd34fe254e
 status: experimental
 description: |
-  Pupy RAT servers present a self-signed certificate whose organisation is ten
-  letters and whose organisational unit is "CONTROL". The rule matches that
-  shape. The engine label product="Pupy RAT" used by the original query is
-  dropped. The original queries are kept under native.
+  Detects Pupy RAT servers by the shape of their self-signed certificate: a
+  subject and issuer organisation of exactly ten letters (regex
+  "^[a-zA-Z]{10}$") together with a subject DN containing "OU=CONTROL". The
+  engine label product="Pupy RAT" of the original query is dropped, and the
+  original queries are kept under native.
 references:
   - https://github.com/n1nj4sec/pupy
 author: Shared by trusted source

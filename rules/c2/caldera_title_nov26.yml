@@ -2,15 +2,13 @@ title: C2 - MITRE Caldera web interface
 id: 2e53604b-3cd7-497c-9ac5-b7fccc0d25c4
 status: experimental
 description: |
-  Web interface of MITRE Caldera, an open-source adversary emulation
-  platform: a server that deploys agents to hosts and runs ATT&CK techniques
-  on them, with its own C2 channels over HTTP, TCP, WebSocket and DNS. In
-  version 5 the interface is a single-page application supplied by the Magma
-  plugin, and GET / serves its shell, titled "Magma | Caldera", without a
-  session. The rule matches that title. Releases before 5 have another
-  interface and are not covered. The sample configuration that
-  --insecure loads has well-known default credentials, so an exposed server
-  is often open to anyone, agents included.
+  Detects the web interface of MITRE Caldera, an open-source adversary
+  emulation platform with its own C2 channels over HTTP, TCP, WebSocket and
+  DNS, by the exact title "Magma | Caldera". In version 5, GET / serves the
+  shell of the Magma single-page application with that title without a
+  session. Releases before 5 have another interface and are not covered. The
+  sample configuration that --insecure loads has well-known default
+  credentials, so an exposed server is often open to anyone, agents included.
 references:
   - https://github.com/mitre/caldera
   - https://github.com/mitre/magma

@@ -2,10 +2,11 @@ title: C2 - AdaptixC2 landing page
 id: e792dfb1-23de-443f-9a4d-d18f32853fc8
 status: experimental
 description: |
-  AdaptixC2, an extensible post-exploitation framework. The rule matches the
-  SHA-256 of the landing page given in the original query. The original
-  query also searched the header-block hash, the banner hash and the engine
-  label product="AdaptixC2", which have no taxonomy field. The original
+  Detects the landing page of AdaptixC2, an extensible post-exploitation
+  framework, by the SHA-256 of the page body,
+  "af98111ef3078ab381b276c64d8c1bcd9e6a9bd1534ea10c57b716763fe86941". The
+  original query also searched the header-block hash, the banner hash and the
+  engine label product="AdaptixC2", which have no taxonomy field. The original
   queries are kept under native.
 references:
   - https://github.com/Adaptix-Framework/AdaptixC2

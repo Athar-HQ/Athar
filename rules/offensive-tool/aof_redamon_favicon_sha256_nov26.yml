@@ -7,9 +7,11 @@ related:
     type: similar
 status: experimental
 description: |
-  The same icons as the RedAmon favicon rule, by their SHA-256, for engines
-  that store that hash instead of MurmurHash3 (Censys, Modat). Computed from
-  webapp/public/favicon.ico and favicon.png in the project repository.
+  Detects the RedAmon console by the SHA-256 of either icon it ships in
+  webapp/public, favicon.ico or favicon.png, the same icons as the MurmurHash3
+  favicon rule. It is for engines that store this hash instead of MurmurHash3
+  (Censys, Modat). The hashes are computed from the files in the project
+  repository.
 references:
   - https://github.com/samugit83/redamon
 author: Gameel Ali (@MalGamy12)

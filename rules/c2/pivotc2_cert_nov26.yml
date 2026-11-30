@@ -2,9 +2,9 @@ title: C2 - Pivot-C2 certificate
 id: 2473b9c2-3978-4406-bd71-e03a64e24f65
 status: experimental
 description: |
-  Pivot-C2 listeners present a certificate whose subject and issuer common
-  names are both "pivot-c2". The original query's second alternative, a body
-  fragment, is covered by a separate rule.
+  Detects Pivot-C2 listeners by a certificate whose subject and issuer common
+  names are both "pivot-c2", required together. The original query's second
+  alternative, a body fragment, is covered by a separate rule.
 references:
   - Internal Research
 author: Shared by trusted source

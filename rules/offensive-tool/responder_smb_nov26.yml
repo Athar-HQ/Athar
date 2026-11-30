@@ -2,10 +2,10 @@ title: Offensive Tool - Responder SMB server GUID
 id: 874727b4-b3b9-4ad2-99eb-4e77e7bc53e8
 status: experimental
 description: |
-  Responder, an LLMNR, NBT-NS and mDNS poisoner, answers SMB negotiation
-  with the fixed server GUID "AAAAAAAAAAAAAAAAAAAAAO6Fq/fq9gxPkoGSR23rdqk"
-  in its banner. The GUID is as given in the original query. The original
-  queries are kept under native.
+  Detects Responder, an LLMNR, NBT-NS and mDNS poisoner, by the fixed SMB
+  server GUID "AAAAAAAAAAAAAAAAAAAAAO6Fq/fq9gxPkoGSR23rdqk" in the service
+  banner, which it sends in SMB negotiation. The GUID is as given in the
+  original query. The original queries are kept under native.
 references:
   - https://github.com/lgandx/Responder
 author: Shared by trusted source

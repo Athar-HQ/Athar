@@ -2,10 +2,11 @@ title: C2 - SMOKEDHAM page hashes
 id: 9f1b7ca5-10a5-4598-b1e2-d28f99cff76c
 status: experimental
 description: |
-  SHA-256 values of landing pages served by SMOKEDHAM infrastructure, from the
-  original query. A third hash from that query (4c7e05b0...) is left out: on
-  urlscan.io it is the default Windows IIS7 page, which any IIS server can
-  serve. The original queries are kept under native.
+  Detects SMOKEDHAM infrastructure by the SHA-256 of the landing page body,
+  matching either of two hashes from the original query. A third hash from
+  that query (4c7e05b0...) is left out: on urlscan.io it is the default
+  Windows IIS7 page, which any IIS server can serve. The original queries are
+  kept under native.
 references:
   - https://attack.mitre.org/software/S0649/
 author: Shared by trusted source

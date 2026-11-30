@@ -2,9 +2,9 @@ title: C2 - Space X 1337 C2 login title
 id: 7a64aedc-42ca-4618-b618-71c637fb3bf3
 status: experimental
 description: |
-  Login page of the Space X 1337 C2, titled "SPACE X 1337 Login". The
-  original query's second alternative, a banner hash, has no taxonomy field
-  and is dropped.
+  Detects the login page of the Space X 1337 C2 by a title containing "SPACE X
+  1337 Login". The original query's second alternative, a banner hash, has no
+  taxonomy field and is dropped.
 references:
   - Internal Research
 author: Shared by trusted source

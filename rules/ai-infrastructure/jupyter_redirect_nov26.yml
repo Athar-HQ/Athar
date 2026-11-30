@@ -2,15 +2,14 @@ title: AI Infrastructure - Jupyter server redirect
 id: 4b0269ae-d2b5-4122-ab32-36039dfbc366
 status: experimental
 description: |
-  Jupyter Notebook or JupyterLab server, the interactive computing
-  environment most machine-learning work is done in. GET / shows no page:
-  the server answers 302 and sends the browser to its default interface,
-  "/tree?" for Notebook and "/lab?" for JupyterLab. The trailing question
-  mark, an empty query string, is how jupyter_server builds that redirect.
-  The baseline probe follows no redirect, so the rule matches the redirect
-  itself together with the Tornado Server header. Both are generic on their
-  own, hence the medium confidence. A server reachable without its token
-  gives whoever finds it a shell on the host.
+  Detects a Jupyter Notebook or JupyterLab server by the 302 answer to GET /
+  with the Location "/tree?" (Notebook) or "/lab?" (JupyterLab), together
+  with a Server header that starts with "TornadoServer/". The trailing
+  question mark, an empty query string, is how jupyter_server builds that
+  redirect; the baseline probe follows no redirect, so the rule matches the
+  redirect itself. Each signal is generic on its own, hence the medium
+  confidence. A server reachable without its token gives whoever finds it a
+  shell on the host.
 references:
   - https://github.com/jupyter-server/jupyter_server
   - https://github.com/jupyter/notebook

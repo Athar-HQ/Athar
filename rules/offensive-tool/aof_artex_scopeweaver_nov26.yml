@@ -5,17 +5,12 @@ related:
     type: variant-of
 status: experimental
 description: |
-  The ScopeWeaver-branded deployment of the ARTEX family. ScopeWeaver is a
-  public fork of ARTEX that adds English and Korean localisation; Censys
-  tracks it under its own threat label. Its console title is the family's,
-  'ScopeWeaver — Autonomous Penetration Testing Console' in English (the
-  default) or 'ScopeWeaver — 자율 침투 테스트 콘솔' in Korean, so the rule is
-  the family title plus the ScopeWeaver brand at the start of the title.
-  The fork ships ARTEX's favicon and stylesheets unchanged (favicon
-  MurmurHash3 -576220750), so they do not tell it apart: the ARTEX rule,
-  which accepts that favicon on its own, also matches ScopeWeaver consoles.
-  The meta description 'Console for an LLM-driven autonomous penetration
-  testing system' is the English form of the family's.
+  Detects the ScopeWeaver deployment of the ARTEX family, a public fork that
+  adds English and Korean localisation, by the family title suffix together
+  with a title that starts with "ScopeWeaver". Censys tracks the fork under
+  its own threat label. The fork ships ARTEX's favicon and stylesheets
+  unchanged, so they do not tell it apart, and the ARTEX rule, which accepts
+  that favicon on its own, also matches ScopeWeaver consoles.
 references:
   - https://x.com/ex_raritas/status/2125745259925962999
   - https://github.com/cskwork/scopeweaver

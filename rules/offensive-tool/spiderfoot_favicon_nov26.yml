@@ -7,13 +7,13 @@ related:
     type: similar
 status: experimental
 description: |
-  Web interface of SpiderFoot, an open-source OSINT automation tool. Matched
-  by the MurmurHash3 of its icon, spiderfoot/static/img/spiderfoot-icon.png,
-  which the header template links with rel="icon". Computed from the file in
-  the repository, which has not changed since July 2021. Finds interfaces
-  whose title was changed. The icon is only linked from the pages, not served
-  at /favicon.ico, so an interface that asks for a password shows no icon to
-  the baseline probe.
+  Detects the web interface of SpiderFoot, an open-source OSINT automation
+  tool, by the MurmurHash3 -2111417757 of its icon,
+  spiderfoot/static/img/spiderfoot-icon.png, which the header template links
+  with rel="icon". The hash is computed from the file in the repository, which
+  has not changed since July 2021. It finds interfaces whose title was
+  changed. The icon is not served at /favicon.ico, so an interface that asks
+  for a password shows no icon to the baseline probe.
 references:
   - https://github.com/smicallef/spiderfoot
   - https://github.com/smicallef/spiderfoot/blob/master/spiderfoot/static/img/spiderfoot-icon.png

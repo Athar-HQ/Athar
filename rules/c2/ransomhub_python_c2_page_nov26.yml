@@ -2,10 +2,11 @@ title: C2 - RansomHub Python C2 page
 id: 8a6691b3-8977-4da1-9266-c68752d6e99f
 status: experimental
 description: |
-  Two page hashes from the original query for the Python-based RansomHub C2.
-  One is the body of the Pyramid 401 reply (see the Pyramid rules). The
-  original query also required a banner of hex 0000, which has no taxonomy
-  field and is dropped. The original queries are kept under native.
+  Detects the Python-based RansomHub C2 by the SHA-256 of the page body,
+  matching either of two hashes from the original query. One is the body of
+  the Pyramid 401 reply (see the Pyramid rules). The original query also
+  required a banner of hex 0000, which has no taxonomy field and is dropped;
+  the original queries are kept under native.
 references:
   - https://hunt.io/blog/tracking-pyramid-c2-identifying-post-exploitation-servers
 author: Shared by trusted source

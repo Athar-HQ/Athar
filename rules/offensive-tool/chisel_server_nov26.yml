@@ -2,16 +2,15 @@ title: Offensive Tool - Chisel server
 id: 5c65a633-f0b8-4e94-a925-1f2660befb88
 status: experimental
 description: |
-  Server of Chisel, an open-source TCP/UDP tunnel over HTTP and WebSocket
-  that intruders use to pivot into networks. A request that is not a tunnel
-  upgrade is answered by handleClientHandler in server/server_handler.go:
-  "/health" returns "OK", "/version" returns the build version, and anything
-  else, GET / included, returns 404 with the plain text "Not found". That
-  baseline answer is far too common to identify anything, so the rule
-  declares two custom probes and requires all three answers together. It is
-  therefore active-only: athar scan needs -probes, and search-engine queries
-  only carry the 404 and return a large superset. A server started with
-  --backend sends other requests to that backend and does not match.
+  Detects a server of Chisel, an open-source TCP/UDP tunnel over HTTP and
+  WebSocket that intruders use to pivot, by three answers required together:
+  GET / returns 404 with the body "Not found", the /health probe returns 200
+  with "OK", and the /version probe returns 200 with a bare version number.
+  These come from handleClientHandler in server/server_handler.go; the 404
+  alone is far too common to identify anything. The rule is active-only: athar
+  scan needs -probes, and search-engine queries only carry the 404 and return
+  a large superset. A server started with --backend sends such requests to
+  that backend and does not match.
 references:
   - https://github.com/jpillora/chisel
   - https://github.com/jpillora/chisel/blob/master/server/server_handler.go

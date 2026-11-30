@@ -2,14 +2,13 @@ title: Offensive Tool - pwndrop default redirect
 id: 5e7c04ae-f5fb-4c84-b6d4-0470c5df9288
 status: experimental
 description: |
-  pwndrop, an open-source self-hosted file hosting service made for red
-  teams: it serves payloads over HTTP and WebDAV at links the operator
-  chooses and hides everything else. A request for any other path, GET /
-  included, is answered 302 to the configured redirect URL. Its default,
-  written to the database on first start (RedirectUrl in storage/db.go), is
-  the video https://www.youtube.com/watch?v=oHg5SJYRHA0. The rule matches a
-  302 to exactly that address. Operators are meant to change it, and other
-  sites redirect to the same video as a joke, hence the medium confidence.
+  Detects pwndrop, an open-source self-hosted file hosting service for red
+  teams, by a 302 redirect to exactly
+  https://www.youtube.com/watch?v=oHg5SJYRHA0, its default redirect URL
+  (RedirectUrl in storage/db.go). pwndrop serves payloads at links the
+  operator chooses and redirects every other path, GET / included. Operators
+  are meant to change the URL, and other sites redirect to the same video as a
+  joke, hence the medium confidence.
 references:
   - https://github.com/kgretzky/pwndrop
   - https://github.com/kgretzky/pwndrop/blob/master/storage/db.go

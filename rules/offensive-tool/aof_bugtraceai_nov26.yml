@@ -2,10 +2,10 @@ title: Agentic Offensive Framework - BugTraceAI-WEB
 id: a99b91dd-d927-4bd5-bfc0-e264b24ae837
 status: experimental
 description: |
-  Web workspace of BugTraceAI, an open-source penetration testing suite.
-  The dashboard monitors agentic scans and lets analysts review findings
-  and reports. Matches the full HTML title "BugTraceAI" set in index.html
-  and served on GET /.
+  Detects the web workspace of BugTraceAI, an open-source penetration testing
+  suite whose dashboard monitors agentic scans and reviews findings and
+  reports, by the full HTML title "BugTraceAI" set in index.html and served on
+  GET /.
 references:
   - https://github.com/BugTraceAI/BugTraceAI-WEB/blob/1b406437de327125557902d5c9b7797d1cd670c4/index.html#L9
   - https://github.com/BugTraceAI/BugTraceAI-WEB/blob/1b406437de327125557902d5c9b7797d1cd670c4/nginx.conf#L150-L154

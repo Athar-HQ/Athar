@@ -2,9 +2,10 @@ title: Agentic Offensive Framework - VulnHunter body mention
 id: b94594e4-c88d-4788-9a3d-7f3e7ddf3dc6
 status: experimental
 description: |
-  Page that mentions "VulnHunter" in its body but not in its title. This is
-  the broader half of the original query and is low confidence, since the body
-  of an unrelated page can name the tool.
+  Detects pages that mention "VulnHunter" in the body but not in the title.
+  This is the broader half of the original VulnHunter query, and its
+  confidence is low, since blog posts, repositories, documentation and other
+  unrelated pages can name the tool.
 references:
   - https://github.com/Clouditera/VulnHunter
 author: Shared by trusted source

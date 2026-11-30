@@ -2,15 +2,13 @@ title: Offensive Tool - updog file server page
 id: 8092b056-c47a-4ec6-84af-e7b719b70d2e
 status: experimental
 description: |
-  updog, an open-source replacement for Python's SimpleHTTPServer that adds
-  uploads, a password and ad hoc TLS. It is a staple of penetration testing
-  cheat sheets for moving tools and loot between hosts. Its one page is a
-  directory listing whose title is "updog - " followed by the served
-  directory, and whose header shows the logo /static/images/updog.png. The
-  rule requires both: the title prefix alone would also match unrelated
-  pages. The Server header is Werkzeug's and says nothing. A server started
-  with --password shows no listing until the password is given, and does not
-  match.
+  Detects updog, an open-source replacement for Python's SimpleHTTPServer with
+  uploads, a password and ad hoc TLS, by a title that starts with "updog - "
+  together with the logo path "/static/images/updog.png" in the body. The
+  title prefix alone would also match unrelated pages. updog is a staple of
+  penetration testing cheat sheets for moving tools and loot between hosts. A
+  server started with --password shows no listing until the password is given,
+  and does not match.
 references:
   - https://github.com/sc0tfree/updog
 author: Ialle Teixeira

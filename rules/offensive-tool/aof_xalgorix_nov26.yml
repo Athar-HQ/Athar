@@ -2,9 +2,10 @@ title: Agentic Offensive Framework - Xalgorix
 id: 42c558cf-015b-488a-ba49-c726ee7e029d
 status: experimental
 description: |
-  Web dashboard for monitoring scans and reviewing findings and reports in
-  Xalgorix, an AI-driven penetration testing tool. Matches the full HTML
-  title "Xalgorix — Security Scanner" set in webui/index.html.
+  Detects the web dashboard of Xalgorix, an AI-driven penetration testing
+  tool, by the exact HTML title "Xalgorix — Security Scanner" set in
+  webui/index.html. The dashboard is used to monitor scans and review findings
+  and reports.
 references:
   - https://github.com/xalgorix/xalgorix/blob/2ffe90cb33a770e88658ea18498c65a50b8a5928/webui/index.html#L9
   - https://github.com/xalgorix/xalgorix/blob/2ffe90cb33a770e88658ea18498c65a50b8a5928/README.md#L248

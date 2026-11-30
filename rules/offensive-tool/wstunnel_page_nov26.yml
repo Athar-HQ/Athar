@@ -2,12 +2,14 @@ title: Offensive Tool - wstunnel default page and certificate
 id: b8af1036-a19e-43ba-a3db-f4e35a51ece9
 status: experimental
 description: |
-  wstunnel, a WebSocket and HTTP/2 tunnelling server, ships a default
-  self-signed certificate with country FR, state and locality Paris and the
-  organisation "Internet Widgits Pty Ltd". The rule requires the SHA-256 of
-  its landing page as well. The original query excluded Squid, TorGuard and
-  OpenVPN lookalikes by engine label, which are not taxonomy fields. The
-  original queries are kept under native.
+  Detects wstunnel, a WebSocket and HTTP/2 tunnelling server, by its default
+  self-signed certificate together with the SHA-256 of its landing page. The
+  certificate subject DN must contain "C=FR", "ST=Paris", "L=Paris" and
+  "O=Internet Widgits Pty Ltd". Certificates whose subject DN contains
+  "sfastvpn.com" or whose issuer DN contains "TorGuard VPN Server CA 2" are
+  excluded. The original query also excluded Squid, TorGuard and OpenVPN
+  lookalikes by engine labels, which are not taxonomy fields. The original
+  queries are kept under native.
 references:
   - https://github.com/erebe/wstunnel
 author: Shared by trusted source

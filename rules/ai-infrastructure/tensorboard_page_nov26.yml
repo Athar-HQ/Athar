@@ -2,13 +2,12 @@ title: AI Infrastructure - TensorBoard
 id: 23a2e482-3547-464a-8dd3-2b38d681ddc0
 status: experimental
 description: |
-  TensorBoard, the visualisation dashboard of TensorFlow, also used with
-  PyTorch and other frameworks to follow training runs. Its page is one
-  large HTML file that begins with a meta tag only TensorBoard writes,
-  name="tb-relative-root", and is titled "TensorBoard". The rule requires
-  both. TensorBoard has no authentication of its own, so an exposed instance
-  shows the training data, metrics and hyperparameters of every run in its
-  log directory.
+  Detects TensorBoard, the visualisation dashboard of TensorFlow also used
+  with PyTorch and other frameworks, by the title "TensorBoard" together with
+  the body string '<meta name="tb-relative-root"', a meta tag only
+  TensorBoard writes. Both are required. TensorBoard has no authentication of
+  its own, so an exposed instance shows the training data, metrics and
+  hyperparameters of every run in its log directory.
 references:
   - https://github.com/tensorflow/tensorboard
 author: Ialle Teixeira

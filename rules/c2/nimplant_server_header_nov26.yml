@@ -2,17 +2,14 @@ title: C2 - NimPlant listener server header
 id: 9f314d0a-9263-4cb9-b046-7f59b3369036
 status: experimental
 description: |
-  Listener of NimPlant, an open-source C2 framework with implants written in
-  Nim. The listener is a Flask application that overwrites the Server header
-  of every response with "NimPlant C2 Server" (change_server in
-  server/util/listener.py). The string is stored compressed and hex-encoded
-  in the source, as B_IDENT, so a search of the code for the text does not
-  find it. The listener has no route for "/", so the baseline request gets
-  the catch-all answer, a 404 with the JSON body {"status":"Not found"}, and
-  that header. The rule matches the header alone: it is on every response,
-  whatever paths the operator configured, and the body is too generic to add
-  anything. A listener behind a redirector that sets its own Server header
-  does not match.
+  Detects the listener of NimPlant, an open-source C2 framework with implants
+  written in Nim, by the exact Server header "NimPlant C2 Server". The Flask
+  listener sets it on every response (change_server in
+  server/util/listener.py), whatever paths the operator configured; the string
+  is stored compressed and hex-encoded as B_IDENT, so a text search of the
+  source does not find it. The 404 JSON body {"status":"Not found"} that GET /
+  gets is too generic to add anything. A listener behind a redirector that
+  sets its own Server header does not match.
 references:
   - https://github.com/chvancooten/NimPlant
   - https://github.com/chvancooten/NimPlant/blob/main/server/util/listener.py

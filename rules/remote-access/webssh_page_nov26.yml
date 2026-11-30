@@ -2,14 +2,12 @@ title: Remote Access - WebSSH client page
 id: b4f61d83-9dcf-46d8-8ff8-961d77f0e095
 status: experimental
 description: |
-  WebSSH, an open-source web application that works as an SSH client: the
-  visitor enters a host, a user name and a password or key, and the server
-  opens the SSH connection and relays the terminal to the browser. Its one
-  page is titled "WebSSH" and loads the terminal stylesheet
-  static/css/xterm.min.css. The rule requires both, because the bare title
-  is shared by other products of that name. An exposed instance lets anyone
-  open SSH connections from the server's address, into the network behind it
-  as well.
+  Detects WebSSH, an open-source web application that works as an SSH client
+  in the browser, by the title "WebSSH" together with the body string
+  "static/css/xterm.min.css". Both are required, because the bare title is
+  shared by other products of that name. An exposed instance lets anyone open
+  SSH connections from the server's address, into the network behind it as
+  well.
 references:
   - https://github.com/huashengdun/webssh
   - https://pypi.org/project/webssh/

@@ -2,9 +2,10 @@ title: C2 - Pyramid C2 default authentication headers
 id: 173a8891-f798-4d0a-a9a7-844fc11b2ee0
 status: experimental
 description: |
-  Pyramid, a Python post-exploitation server used by a RansomHub affiliate,
-  answers with 401, a Python BaseHTTP server header and the Basic realm
-  "Demo Realm". The rule needs both headers.
+  Detects Pyramid, a Python post-exploitation server used by a RansomHub
+  affiliate, by a Server header starting with "BaseHTTP/" together with the
+  header WWW-Authenticate: Basic realm="Demo Realm", which it sends with a 401
+  reply. Both headers are required.
 references:
   - https://hunt.io/blog/tracking-pyramid-c2-identifying-post-exploitation-servers
 author: Shared by trusted source

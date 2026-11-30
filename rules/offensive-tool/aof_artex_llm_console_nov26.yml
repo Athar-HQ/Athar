@@ -5,15 +5,12 @@ related:
     type: similar
 status: experimental
 description: |
-  Web console that describes itself as an "LLM-driven autonomous penetration
-  testing system console" (LLM 驱动的自主渗透测试系统控制台) in the meta description
-  of the landing page. The wording is close to the ARTEX family title suffix
-  (自主渗透测试控制台) but adds 系统 ("system"), so the family rule does not match it.
-  The phrase belongs to the ARTEX family: on 2026-11-26 athar scan found it on
-  all 14 consoles with the family title in a sample of 15 ARTEX hosts, and the
-  OPX rebrand keeps it under a different title. So the rule also finds rebrands
-  that changed the title. Linked to the family as similar rather than variant-of
-  because it does not repeat the family title.
+  Detects ARTEX family consoles by the phrase "LLM 驱动的自主渗透测试系统控制台"
+  ("LLM-driven autonomous penetration testing system console") in the page
+  body, where it is the meta description. It adds 系统 ("system") to the family
+  title suffix, so the family rule does not match it. The phrase belongs to
+  the ARTEX family and the OPX rebrand keeps it under a different title, so
+  the rule also finds rebrands that changed the title.
 references:
   - https://en.fofa.info/result?qbase64=IkxMTSDpqbHliqjnmoToh6rkuLvmuJfpgI%2FmtYvor5Xns7vnu5%2FmjqfliLblj7Ai
 author: Gameel Ali (@MalGamy12)
