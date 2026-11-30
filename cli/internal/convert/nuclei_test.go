@@ -652,3 +652,24 @@ func TestNucleiHeadersNetHTTPRewrites(t *testing.T) {
 		t.Errorf("server: fidelity %s, notes %q", res.Fidelity, res.Notes)
 	}
 }
+
+// fingerprint_hash is searched, so only a whole hash may be converted: a
+// prefix would match unrelated certificates.
+func TestNucleiCertificateHashMustBeWhole(t *testing.T) {
+	sha256 := strings.Repeat("ab", 32)
+	for _, c := range []struct {
+		field, value string
+		ok           bool
+	}{
+		{"tls.cert.sha256", sha256, true},
+		{"tls.cert.sha256", "ab", false},
+		{"tls.cert.sha256", strings.Repeat("zz", 32), false},
+		{"tls.cert.sha1", strings.Repeat("cd", 20), true},
+		{"tls.cert.sha1", sha256, false},
+	} {
+		res := nucleiFor(t, "selection:\n  "+c.field+": '"+c.value+"'\ncondition: selection\n")
+		if c.ok != (res.Template != "") {
+			t.Errorf("%s: %s: fidelity %s, notes %q", c.field, c.value, res.Fidelity, res.Notes)
+		}
+	}
+}

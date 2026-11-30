@@ -233,6 +233,12 @@ func (n *nuclei) render(t term, probe string) (string, Fidelity, string, bool) {
 		if t.op != "eq" || t.wild {
 			return no("only equality is converted for certificate hashes")
 		}
+		// fingerprint_hash holds several hashes, so the template searches it.
+		// Only a whole hash may be searched: a shorter value would match any
+		// certificate whose hash contains it.
+		if want := map[string]int{"tls.cert.sha256": 64, "tls.cert.sha1": 40}[f]; !fullHex(t.value, want) {
+			return no(fmt.Sprintf("%s is converted only for a whole hash of %d hex digits", f, want))
+		}
 		s := "contains(to_string(" + ref("ssl/fingerprint_hash") + "), " + dslQuote(strings.ToLower(t.value)) + ")"
 		if t.negated {
 			s = "!" + s
@@ -240,6 +246,15 @@ func (n *nuclei) render(t term, probe string) (string, Fidelity, string, bool) {
 		return s, Exact, "", true
 	}
 	return no("no nuclei equivalent")
+}
+
+// fullHex reports whether s is n hex digits.
+func fullHex(s string, n int) bool {
+	if len(s) != n {
+		return false
+	}
+	_, err := hex.DecodeString(s)
+	return err == nil
 }
 
 // unbracket turns a list that Nuclei prints as [a b] into "a b".
