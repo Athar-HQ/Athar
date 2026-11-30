@@ -1,15 +1,12 @@
-title: IoT - go2rtc
+title: IoT - go2rtc Web Interface Title
 id: 8c9403a7-9f9b-4e3d-ac4f-a58b20846982
 status: experimental
 description: |
-  go2rtc, an open-source camera streaming application that turns RTSP,
-  ONVIF and many vendor protocols into WebRTC, HLS and MJPEG. It runs
-  beside home automation systems and network video recorders. Its web
-  interface, titled "go2rtc", lists the configured streams and plays them.
-  The rule matches that title. The interface and its API have no
-  authentication unless the operator sets one, so an exposed instance shows
-  the cameras behind it and lets anyone add stream sources, including ones
-  that run a command on the host.
+  Detects go2rtc, an open-source camera streaming application, by the title
+  "go2rtc" of its web interface. The interface and API have no authentication
+  unless the operator sets one, so an exposed instance shows its cameras and
+  lets anyone add stream sources, including ones that run a command on the
+  host.
 references:
   - https://github.com/AlexxIT/go2rtc
 author: Ialle Teixeira

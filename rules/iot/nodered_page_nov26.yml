@@ -1,14 +1,11 @@
-title: IoT - Node-RED editor
+title: IoT - Node-RED Flow Editor Page
 id: 01a11152-09ba-4d4f-a8f9-c00233a4363d
 status: experimental
 description: |
-  Flow editor of Node-RED, the open-source low-code tool that wires devices,
-  APIs and services together and runs in countless home automation and
-  industrial gateways. The editor is served at "/" with the title "Node-RED"
-  and the licence comment of the OpenJS Foundation in its head. The rule
-  requires both. The editor has no authentication unless adminAuth is
-  configured, and anyone who reaches it can deploy a flow with an exec or
-  function node, which runs commands on the host.
+  Detects the Node-RED flow editor by its title "Node-RED" together with the
+  licence comment of the OpenJS Foundation in its head. The editor has no
+  authentication unless adminAuth is configured, and anyone who reaches it can
+  deploy a flow that runs commands on the host.
 references:
   - https://github.com/node-red/node-red
   - https://nodered.org/docs/user-guide/runtime/securing-node-red

@@ -1,15 +1,13 @@
-title: IoT - OctoPrint
+title: IoT - OctoPrint Interface Version Attribute
 id: 1c0b5b18-b7a2-492f-bb75-e59e01f28417
 status: experimental
 description: |
-  OctoPrint, the open-source web interface that controls and monitors 3D
-  printers, usually on a Raspberry Pi beside the printer. Its page writes
-  the running version into the root element, as in
-  <html data-octoprint-version="2.0.2">. The rule matches that attribute and
-  reads the version. The title is "OctoPrint" until the operator names the
-  instance. An instance reachable from the internet lets anyone with an
-  account, or anyone at all where access control was disabled, heat and move
-  the printer and read the webcam.
+  Detects the OctoPrint 3D printer interface by the attribute
+  data-octoprint-version on its root element, as in
+  <html data-octoprint-version="2.0.2">. The rule also reads the version.
+  Anonymous visitors see that page only when access control is disabled, so
+  the rule finds open instances; instances that ask for a login are found by
+  the OctoPrint login page rule.
 references:
   - https://github.com/OctoPrint/OctoPrint
   - https://octoprint.org/blog/2018/09/03/safe-remote-access/

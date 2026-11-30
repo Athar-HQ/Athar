@@ -1,15 +1,12 @@
-title: IoT - MediaMTX
+title: IoT - MediaMTX Server Header
 id: c344d0d3-efde-4ca1-a066-6b2a620503c5
 status: experimental
 description: |
-  MediaMTX, an open-source media server and proxy for live video: it
-  receives and republishes streams over RTSP, RTMP, HLS, WebRTC and SRT, and
-  is a common bridge in front of IP cameras. Its HTTP listeners, HLS,
-  WebRTC and the API, name the product in the Server header. The baseline
-  request to the HLS port names no stream and gets a plain 404 with
-  "Server: mediamtx". The rule matches that header. Streams are readable
-  without credentials unless the operator configures authentication, so an
-  exposed server often shows the cameras it relays.
+  Detects MediaMTX, an open-source live video server often placed in front of
+  IP cameras, by the header "Server: mediamtx" on its HTTP listeners (HLS,
+  WebRTC and API). Streams are readable without credentials unless
+  authentication is configured, so an exposed server often shows the cameras
+  it relays.
 references:
   - https://github.com/bluenviron/mediamtx
 author: Ialle Teixeira
