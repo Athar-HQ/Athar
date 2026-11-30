@@ -163,6 +163,14 @@ rules/
 ├── remote-access/
 │   ├── gotty_server_header_nov26.yml               GoTTY server header
 │   └── webssh_page_nov26.yml                       WebSSH client page
+├── web-server/
+│   ├── caddy_server_header_nov26.yml               Caddy Server header
+│   ├── dufs_assets_nov26.yml                       Dufs versioned asset path, with version
+│   ├── miniserve_page_nov26.yml                    miniserve internal asset path
+│   ├── nginx_default_page_nov26.yml                nginx default welcome page
+│   ├── python_http_server_nov26.yml                Python http.server Server header, with Python version
+│   ├── tomcat_default_page_nov26.yml               Apache Tomcat default page, with version
+│   └── traefik_default_cert_nov26.yml              Traefik default certificate
 └── …
 ```
 
