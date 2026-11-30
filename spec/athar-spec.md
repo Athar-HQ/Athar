@@ -40,7 +40,7 @@ Fields marked *Sigma* behave exactly as in the [Sigma specification](https://git
 | `related` | no | *Sigma*, plus one new type: `variant-of` links a variant rule to its family rule (section 8). |
 | `status` | yes | *Sigma.* `experimental`, `test`, `stable`, `deprecated`, `unsupported`. |
 | `description` | no | *Sigma.* What it is and why the fingerprint works. |
-| `references`, `author`, `date`, `modified` | no | *Sigma.* |
+| `references`, `author`, `date`, `modified` | no | *Sigma.* Dates are `YYYY-MM-DD`; `modified` is not before `date`. |
 | `tags` | no | *Sigma* namespaces, e.g. `attack.t1588.002`, plus `category.*` (section 7) and plain tags such as `aof`. |
 | `target` | yes | Protocol stack and hints (section 3). |
 | `probes` | no | Extra requests beyond the baseline (section 4). Omitted means baseline only, which keeps the rule fully convertible. |
@@ -336,7 +336,7 @@ tests:
         http.body.sha256: ff75f55ed6baeb22cee166fd7281a5f3b9243678b9b04ae41c8a84ae39cc02f5
 ```
 
-**`native`** keeps the original engine queries as provenance, keyed by engine name: `fofa`, `shodan`, `censys`, `zoomeye`, `modat`, `urlscan`, `huntio`. Converters never read it.
+**`native`** keeps the original engine queries as provenance, keyed by engine name: `fofa`, `shodan`, `censys`, `zoomeye`, `modat`, `urlscan`, `huntio`; `athar verify` warns about other keys. Converters never read it.
 
 ## 10. Conversion
 

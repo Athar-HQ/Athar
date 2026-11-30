@@ -61,6 +61,11 @@ func TestCheckProblems(t *testing.T) {
 		{"    expect: no_match", "    expect: match", Warning, "no_match"},
 		{"    response: { http.title: Other }", "    response: { http.title: Other }\n    probes: { css: { http.status_code: 200 } }", Error, `probe "css" is not declared`},
 		{"confidence: high", "confidence: high\nidentfies: {}", Warning, "unknown top-level key"},
+		{"confidence: high", "confidence: high\ndate: 2026/11/26", Error, `date "2026/11/26" is not a YYYY-MM-DD date`},
+		{"confidence: high", "confidence: high\ndate: 2026-02-30", Error, "not a YYYY-MM-DD date"},
+		{"confidence: high", "confidence: high\nmodified: yesterday", Error, `modified "yesterday"`},
+		{"confidence: high", "confidence: high\ndate: 2026-11-26\nmodified: 2026-11-25", Error, "modified 2026-11-25 is before date 2026-11-26"},
+		{"confidence: high", "confidence: high\nnative:\n  foffa: 'title=\"x\"'", Warning, `native key "foffa"`},
 	}
 	for _, tt := range tests {
 		src := strings.Replace(validRule, tt.replace, tt.with, 1)

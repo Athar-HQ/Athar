@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"time"
 )
 
 // Severity of a Problem.
@@ -47,6 +48,33 @@ var (
 		"ai-infrastructure", "network-appliance", "ics", "iot", "cms", "web-server", "database")
 	relatedTypes = set("derived", "obsolete", "merged", "renamed", "similar", "variant-of")
 )
+
+// NativeEngines are the engines whose queries native keeps (spec section 9),
+// the query backends of package convert.
+var NativeEngines = set("fofa", "shodan", "censys", "zoomeye", "modat", "urlscan", "huntio")
+
+// checkDates checks that date and modified are real YYYY-MM-DD dates and that
+// a rule is not modified before it was written.
+func checkDates(date, modified string) []Problem {
+	var p []Problem
+	parse := func(key, v string) (time.Time, bool) {
+		if v == "" {
+			return time.Time{}, false
+		}
+		t, err := time.Parse(time.DateOnly, v)
+		if err != nil {
+			p = append(p, errorf("%s %q is not a YYYY-MM-DD date", key, v))
+			return time.Time{}, false
+		}
+		return t, true
+	}
+	d, okD := parse("date", date)
+	m, okM := parse("modified", modified)
+	if okD && okM && m.Before(d) {
+		p = append(p, errorf("modified %s is before date %s", modified, date))
+	}
+	return p
+}
 
 // probeProtocols are the probes a scanner can send (spec section 4).
 var probeProtocols = set("http", "tcp")
@@ -99,6 +127,13 @@ func Check(r *Rule) []Problem {
 		}
 		if !relatedTypes[rel.Type] {
 			p = append(p, errorf("related type %q is not one of %s", rel.Type, keys(relatedTypes)))
+		}
+	}
+
+	p = append(p, checkDates(r.Date, r.Modified)...)
+	for k := range r.Native {
+		if !NativeEngines[k] {
+			p = append(p, warnf("native key %q is not one of %s", k, keys(NativeEngines)))
 		}
 	}
 

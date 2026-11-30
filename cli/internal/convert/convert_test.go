@@ -3,6 +3,7 @@ package convert
 import (
 	"encoding/json"
 	"os"
+	"reflect"
 	"regexp"
 	"strings"
 	"testing"
@@ -1487,4 +1488,17 @@ func TestHashesInLowercase(t *testing.T) {
 		"censys": {`host.services: (endpoints.http.favicons.hash_sha256 = "abcdef01" and jarm.fingerprint = "ABCDEF02") or (web.endpoints.http.favicons.hash_sha256 = "abcdef01" and web.jarm.fingerprint = "ABCDEF02")`, Exact},
 		"huntio": {huntioHead + `favicon.hash.sha256 == 'abcdef01' AND jarm.fingerprint == 'ABCDEF02')`, Exact},
 	})
+}
+
+// rule.NativeEngines, the keys native accepts, are the query backends.
+func TestNativeEnginesAreBackends(t *testing.T) {
+	if !reflect.DeepEqual(rule.NativeEngines, func() map[string]bool {
+		m := map[string]bool{}
+		for _, e := range Engines {
+			m[e] = true
+		}
+		return m
+	}()) {
+		t.Errorf("rule.NativeEngines %v, convert.Engines %v", rule.NativeEngines, Engines)
+	}
 }
