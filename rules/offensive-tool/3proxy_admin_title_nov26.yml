@@ -1,14 +1,11 @@
-title: Offensive Tool - 3proxy web administration
+title: Offensive Tool - 3proxy Web Administration Title
 id: da7d912c-a119-4919-8fa0-c841a1221f0f
 status: experimental
 description: |
-  Web administration service of 3proxy, a small open-source proxy server
-  for HTTP, SOCKS and port mapping. It is a legitimate tool, and one that
-  intruders and proxy botnets install on compromised hosts to relay their
-  traffic. The "admin" service serves a page titled "3proxy tiny proxy
-  server configuration page", with the counters and the running
-  configuration. The rule matches that title. The proxy services themselves
-  answer a plain GET / with an error and are not covered.
+  Detects the web administration service of 3proxy, a small proxy server that
+  intruders and proxy botnets often install on compromised hosts, by its
+  title "3proxy tiny proxy server configuration page". The proxy services
+  themselves answer GET / with an error and are not covered.
 references:
   - https://github.com/3proxy/3proxy
   - https://3proxy.org/

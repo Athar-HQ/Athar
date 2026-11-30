@@ -1,14 +1,11 @@
-title: Offensive Tool - Hetty
+title: Offensive Tool - Hetty Web Interface Title
 id: 258b707d-a3f4-4545-9abc-d2c2fc4d13eb
 status: experimental
 description: |
-  Hetty, an open-source HTTP toolkit for security research: an intercepting
-  proxy with request replay and scope management, meant as an alternative to
-  commercial tools. One port serves both the proxy and the web interface,
-  and a plain GET / gets the interface, titled "Hetty://". The rule matches
-  that title. The interface has no authentication, so an exposed instance
-  shows the intercepted traffic of its projects and relays requests for
-  whoever finds it.
+  Detects Hetty, an open-source intercepting HTTP proxy for security
+  research, by the title "Hetty://" of its web interface, which the proxy
+  port serves at GET /. The interface has no authentication, so an exposed
+  instance shows its intercepted traffic and relays requests for anyone.
 references:
   - https://github.com/dstotijn/hetty
 author: Ialle Teixeira
