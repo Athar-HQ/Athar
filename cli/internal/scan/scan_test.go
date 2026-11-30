@@ -16,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -670,5 +671,42 @@ func TestWriteErrorIsReported(t *testing.T) {
 	st := New(repoRules(t), opts()).Run(context.Background(), []probe.Target{tg}, output.NewJSON(failingWriter{}))
 	if st.Open != 1 || st.Matches != 0 || st.WriteErr == nil || !strings.Contains(st.WriteErr.Error(), "disk full") {
 		t.Errorf("stats = %+v", st)
+	}
+}
+
+// A custom probe is not sent to a service that no rule using it can match
+// because of target.tls: the request would only add traffic.
+func TestCustomProbeFollowsTLSConstraint(t *testing.T) {
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/probe" {
+			hits.Add(1)
+		}
+		w.Write([]byte("<title>x</title>"))
+	}))
+	defer srv.Close()
+	withProbes := opts()
+	withProbes.Probes = true
+	for mode, want := range map[string]int32{"required": 0, "auto": 1, "none": 1} {
+		hits.Store(0)
+		c := compileRule(t, `
+title: Probe
+id: 5b0e7c1d-2a3f-4d6e-8b9a-0c1d2e3f4a5b
+status: experimental
+target: { protocol: http, tls: `+mode+` }
+probes:
+  p: { protocol: http, request: { method: GET, path: /probe } }
+detection:
+  sel:
+    probe: p
+    http.status_code: 200
+  condition: sel
+identifies: { product: X, category: web-server }
+confidence: low
+`)
+		scanOne(t, New([]*eval.Compiled{c}, withProbes), srv.URL)
+		if got := hits.Load(); got != want {
+			t.Errorf("tls: %s: probe sent %d times, want %d", mode, got, want)
+		}
 	}
 }

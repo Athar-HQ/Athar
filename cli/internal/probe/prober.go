@@ -40,6 +40,10 @@ type Needs struct {
 type CustomProbe struct {
 	Key   string
 	Probe rule.Probe
+	// SkipTLS and SkipPlain are set when no rule that uses the probe can
+	// match a service with or without TLS (target.tls), so sending it there
+	// would only add traffic.
+	SkipTLS, SkipPlain bool
 }
 
 // ProbeKey returns a key that is equal for probes that send the same request.
@@ -102,6 +106,9 @@ func (p *Prober) Probe(ctx context.Context, host string, port int) *Service {
 	p.baseline(ctx, svc, conn)
 
 	for _, cp := range p.Custom {
+		if (svc.TLS && cp.SkipTLS) || (!svc.TLS && cp.SkipPlain) {
+			continue
+		}
 		if cf := p.custom(ctx, svc, cp.Probe); cf != nil {
 			svc.Custom[cp.Key] = cf
 		}

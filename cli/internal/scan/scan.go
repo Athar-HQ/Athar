@@ -88,7 +88,7 @@ func New(rules []*eval.Compiled, opts Options) *Scanner {
 	}
 	needs := probe.Needs{}
 	var customProbes []probe.CustomProbe
-	seenKey := map[string]bool{}
+	seenKey := map[string]int{} // index in customProbes
 	withProbes := 0
 
 	for _, c := range rules {
@@ -143,10 +143,16 @@ func New(rules []*eval.Compiled, opts Options) *Scanner {
 		for id, p := range r.Probes {
 			key := probe.ProbeKey(p)
 			s.custom[c][id] = key
-			if !seenKey[key] {
-				seenKey[key] = true
-				customProbes = append(customProbes, probe.CustomProbe{Key: key, Probe: p})
+			i, ok := seenKey[key]
+			if !ok {
+				i = len(customProbes)
+				seenKey[key] = i
+				customProbes = append(customProbes, probe.CustomProbe{Key: key, Probe: p, SkipTLS: true, SkipPlain: true})
 			}
+			// Evaluate skips a rule whose target.tls the service fails.
+			sent := &customProbes[i]
+			sent.SkipTLS = sent.SkipTLS && r.Target.TLS == "none"
+			sent.SkipPlain = sent.SkipPlain && r.Target.TLS == "required"
 		}
 	}
 	if withProbes > 0 && !opts.Probes {
