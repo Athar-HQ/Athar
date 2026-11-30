@@ -9,11 +9,16 @@ One folder per category, using the controlled category list from the spec:
 ```text
 rules/
 ├── ai-infrastructure/
+│   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
+│   ├── gradio_config_nov26.yml                     Gradio application, with version
 │   ├── jupyter_redirect_nov26.yml                  Jupyter server redirect
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
+│   ├── optuna_dashboard_nov26.yml                  Optuna Dashboard, redirect and probed title
+│   ├── phoenix_version_header_nov26.yml            Arize Phoenix version header
 │   ├── qdrant_root_nov26.yml                       Qdrant root document, with version
+│   ├── streamlit_page_nov26.yml                    Streamlit application shell
 │   └── tensorboard_page_nov26.yml                  TensorBoard page
 ├── c2/
 │   ├── adaptixc2_page_nov26.yml                    AdaptixC2 page
