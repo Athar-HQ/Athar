@@ -17,6 +17,7 @@ references:
   - https://github.com/smicallef/spiderfoot/blob/master/spiderfoot/static/img/spiderfoot-icon.png
 author: Ialle Teixeira
 date: 2026-11-28
+modified: 2026-11-30
 tags:
   - attack.reconnaissance
   - attack.resource_development
@@ -41,14 +42,15 @@ falsepositives:
 tests:
   # Hash computed from the icon in the repository; athar scan read the same
   # value on 2026-11-28 from SpiderFoot 4.0.0 started on localhost. The test
-  # responses are made up.
+  # responses are made up; the other icon is Gophish's favicon.ico, hashed
+  # from the file in its repository.
   - name: Interface with a changed title
     expect: match
     response:
       http.title: 'Recon'
       http.favicon.sha256: 'c03fe54509d4da64ca4e0b7d8ef61a88077be9c4a73149862eff2bf6315e9d89'
-  - name: Same title, other icon
+  - name: Same title with the icon of another tool
     expect: no_match
     response:
       http.title: 'SpiderFoot v4.0.0'
-      http.favicon.sha256: 'c03fe54509d4da64ca4e0b7d8ef61a88077be9c4a73149862eff2bf6315e9d80'
+      http.favicon.sha256: '6f383235d8dec5350c1233c04b035b116bbbd2b287c13deb298a123dc5e49d03'
