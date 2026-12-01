@@ -7,8 +7,9 @@ related:
     type: similar
 status: experimental
 description: |
-  Detects ARTEX consoles by their favicon MurmurHash3, -576220750, unless the
-  title starts with "ScopeWeaver". It finds deployments whose title no longer
+  Detects ARTEX consoles by their favicon MurmurHash3, -576220750 or
+  -1898746557 (the icon of newer builds, seen on ARTEX 0.3.16 on Shodan),
+  unless the title starts with "ScopeWeaver". It finds deployments whose title no longer
   carries the family suffix, which the family and ARTEX rules miss; because it
   uses one signal, confirm hits with those rules. The icon is the project's
   own, not a create-next-app default. The ScopeWeaver fork ships the same
@@ -17,7 +18,7 @@ references:
   - https://x.com/MalGamy12/status/2115089738403037207
 author: Gameel Ali (@MalGamy12)
 date: 2026-11-25
-modified: 2026-11-29
+modified: 2026-12-01
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -29,7 +30,9 @@ target:
   ports: [8787, 8790, 8443, 443, 80]   # most consoles listen on 8787 (Modat, 2026-11-25)
 detection:
   selection_icon:
-    http.favicon.mmh3: -576220750
+    http.favicon.mmh3:
+      - -576220750
+      - -1898746557
   filter_scopeweaver:
     http.title|startswith: 'ScopeWeaver'
   condition: selection_icon and not filter_scopeweaver
@@ -53,6 +56,11 @@ tests:
     response:
       http.title: 'Dashboard'
       http.favicon.mmh3: -576220750
+  - name: Newer ARTEX icon behind a changed title
+    expect: match
+    response:
+      http.title: 'Console'
+      http.favicon.mmh3: -1898746557
   - name: ScopeWeaver with the same icon
     expect: no_match
     response:
@@ -64,4 +72,5 @@ tests:
       http.title: 'GOOGTEX — 자율 침투 테스트 콘솔'
       http.favicon.mmh3: 1234567890
 native:
-  fofa: 'icon_hash="-576220750"'
+  fofa: 'icon_hash="-576220750" || icon_hash="-1898746557"'
+  shodan: 'http.favicon.hash:-576220750,-1898746557'
