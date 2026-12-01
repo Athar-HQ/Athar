@@ -37,7 +37,7 @@ rules/
 │   ├── hak5_cloud_c2_favicon_nov26.yml             Hak5 Cloud C2 favicon
 │   ├── hak5_cloud_c2_page_nov26.yml                Hak5 Cloud C2 page hashes
 │   ├── hak5_cloud_c2_title_nov26.yml               Hak5 Cloud C2 title
-│   ├── havoc_page_nov26.yml                        Havoc 404 page
+│   ├── havoc_page_nov26.yml                        Havoc X-Havoc response header
 │   ├── hypeagent_cert_nov26.yml                    HypeAgent C2 certificate
 │   ├── metasploit_cert_nov26.yml                   Metasploit self-signed CA certificate
 │   ├── mythic_cert_nov26.yml                       Mythic certificate organisation
