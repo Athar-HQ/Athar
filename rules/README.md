@@ -21,6 +21,7 @@ rules/
 │   ├── streamlit_page_nov26.yml                    Streamlit application shell
 │   └── tensorboard_page_nov26.yml                  TensorBoard page
 ├── c2/
+│   ├── adaptixc2_404_page_dec26.yml                AdaptixC2 default 404 page
 │   ├── adaptixc2_page_nov26.yml                    AdaptixC2 page
 │   ├── ares_server_header_dec26.yml                Ares RAT Server header
 │   ├── asyncrat_cert_nov26.yml                     AsyncRAT default server certificate
@@ -28,12 +29,15 @@ rules/
 │   ├── caldera_title_nov26.yml                     MITRE Caldera web interface title
 │   ├── chaos_rat_page_dec26.yml                    CHAOS RAT web page hash
 │   ├── cobaltstrike_cert_nov26.yml                 Cobalt Strike default certificates
+│   ├── cobaltstrike_cert_sha256_dec26.yml          Cobalt Strike certificate SHA-256 set (21)
 │   ├── cobaltstrike_cert_sha256_nov26.yml          Cobalt Strike certificate fingerprints
+│   ├── cobaltstrike_profile_certs_dec26.yml        Cobalt Strike malleable profile certificates
 │   ├── covenant_cert_nov26.yml                     Covenant default certificate
 │   ├── covenant_title_nov26.yml                    Covenant web console title
 │   ├── crimsonrat_banner_dec26.yml                 CrimsonRAT command banner
 │   ├── cyberc2_title_nov26.yml                     CyberC2 title
 │   ├── dcrat_cert_nov26.yml                        DcRat default server certificate
+│   ├── dcrat_qwqdanchun_issuer_dec26.yml           DcRat family certificate issuer (qwqdanchun)
 │   ├── deimos_page_nov26.yml                       DeimosC2 Go 404 page and example certificate
 │   ├── desredteam_favicon_nov26.yml                DesRedTeam favicon
 │   ├── desredteam_title_nov26.yml                  DesRedTeam and DesShell title
@@ -49,6 +53,7 @@ rules/
 │   ├── metasploit_cert_nov26.yml                   Metasploit self-signed CA certificate
 │   ├── moobot_page_dec26.yml                       Moobot page hash
 │   ├── mythic_cert_nov26.yml                       Mythic certificate organisation
+│   ├── mythic_favicon_dec26.yml                    Mythic favicon
 │   ├── netsupport_server_header_nov26.yml          NetSupport Gateway server header
 │   ├── nighthawk_response_nov26.yml                Nighthawk C2 default response
 │   ├── nimplant_server_header_nov26.yml            NimPlant listener server header
@@ -74,6 +79,7 @@ rules/
 │   ├── supershell_page_nov26.yml                   Supershell C2 page
 │   ├── tuoni_cert_nov26.yml                        Tuoni C2 certificate
 │   ├── viper_favicon_nov26.yml                     Viper C2 favicon
+│   ├── viper_hashes_dec26.yml                      Viper certificate, favicon and page hashes
 │   ├── viper_title_nov26.yml                       Viper C2 page
 │   ├── voidlink_basic_auth_nov26.yml               VoidLink C2 Basic auth realm
 │   ├── vshell_favicon_nov26.yml                    Vshell C2 favicon
@@ -163,6 +169,7 @@ rules/
 │   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title
 │   ├── 3proxy_admin_title_nov26.yml                3proxy web administration page title
 │   ├── burp_collaborator_server_nov26.yml          Burp Collaborator server header
+│   ├── chisel_cert_dec26.yml                       Chisel certificate names
 │   ├── chisel_server_nov26.yml                     Chisel server, health and version endpoints
 │   ├── frp_not_found_page_nov26.yml                frp server not-found page
 │   ├── goshs_server_header_nov26.yml               goshs server header, with version
@@ -171,7 +178,11 @@ rules/
 │   ├── hetty_title_nov26.yml                       Hetty web interface title
 │   ├── interactsh_body_nov26.yml                   Interactsh server landing page
 │   ├── ligolo_ng_cert_nov26.yml                    Ligolo-ng certificate organisation
+│   ├── metasploit_pro_setup_title_dec26.yml        Metasploit Pro setup page title
+│   ├── mitmproxy_ca_cert_dec26.yml                 mitmproxy CA certificate
+│   ├── mitmproxy_proxy_auth_dec26.yml              mitmproxy proxy authentication realm
 │   ├── mitmproxy_server_header_nov26.yml           mitmproxy server header, with version
+│   ├── mitmproxy_web_ui_dec26.yml                  mitmproxy web interface
 │   ├── nps_error_page_nov26.yml                    nps server error page
 │   ├── nps_web_redirect_nov26.yml                  nps web management redirect
 │   ├── pwndrop_redirect_nov26.yml                  pwndrop default redirect
@@ -190,6 +201,7 @@ rules/
 │   ├── 365stealer_body_nov26.yml                   365-Stealer panel
 │   ├── clickfix_captcha_page_dec26.yml             ClickFix fake CAPTCHA page
 │   ├── devilginx_title_nov26.yml                   Devilginx title
+│   ├── evilginx3_root_ca_dec26.yml                 Evilginx 3 root CA certificate
 │   ├── evilginx_cert_nov26.yml                     Evilginx API certificate organisation
 │   ├── evilginx_title_nov26.yml                    Evilginx and evilgophish title
 │   ├── fake_chrome_update_page_dec26.yml           Fake Chrome update page hash
