@@ -90,6 +90,7 @@ rules/
 │   ├── etcd_version_nov26.yml                      etcd, 404 and probed version document
 │   ├── h2_console_nov26.yml                        H2 database web console
 │   ├── meilisearch_dashboard_nov26.yml             Meilisearch mini-dashboard title
+│   ├── meilisearch_running_nov26.yml               Meilisearch production status document
 │   ├── pocketbase_health_nov26.yml                 PocketBase, JSON 404 and probed health document
 │   ├── rqlite_version_header_nov26.yml             rqlite version header
 │   ├── victoriametrics_root_nov26.yml              VictoriaMetrics single-node root page

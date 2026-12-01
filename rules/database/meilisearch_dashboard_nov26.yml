@@ -1,17 +1,23 @@
 title: Database - Meilisearch Mini-Dashboard Title
 id: ddd656b2-95f6-499d-b445-f75f26886393
+related:
+  - id: 17667883-7ec9-4d41-a65f-2a0baa1811ac   # Database - Meilisearch Production Status Document
+    type: similar
 status: experimental
 description: |
   Detects the Meilisearch search engine in its default "development"
   environment by the title "Mini-dashboard | Meilisearch" of the dashboard it
   serves at "/". A master key is optional in that mode, so a match is often
   an instance whose indexes anyone can read and change. In the "production"
-  environment the dashboard is off and the rule does not match.
+  environment the dashboard is off and the rule does not match; the
+  production status document has its own rule.
 references:
-  - https://github.com/meilisearch/meilisearch
+  - https://github.com/meilisearch/meilisearch/blob/9fb6a904009c42a950c911592d96b0689e6f0c0e/crates/meilisearch/src/main.rs#L153
+  - https://github.com/meilisearch/mini-dashboard/blob/a8efb7bd6650fbcac58a8536704a9467066b81ef/index.html#L15
   - https://www.meilisearch.com/docs/learn/security/basic_security
 author: Ialle Teixeira
 date: 2026-11-29
+modified: 2026-11-30
 tags:
   - category.database
 target:
@@ -28,7 +34,7 @@ identifies:
   category: database
 confidence: high
 falsepositives:
-  - Proxies in front of Meilisearch that pass the page on unchanged
+  - The mini-dashboard running on its own, without a Meilisearch server behind it, as its Docker image does
 tests:
   # Captured on 2026-11-29 from the Meilisearch 1.58.0 release started on
   # localhost in its default environment. The headers are as received,
@@ -65,3 +71,11 @@ tests:
     expect: no_match
     response:
       http.title: 'Mini-dashboard - Meilisearch Documentation'
+  # Fields of the response captured on 2026-11-30 from the same release
+  # started with --env production.
+  - name: Production root, which has no dashboard
+    expect: no_match
+    response:
+      http.status_code: 200
+      http.headers.content-type: 'application/json'
+      http.body: '{"status":"Meilisearch is running"}'
