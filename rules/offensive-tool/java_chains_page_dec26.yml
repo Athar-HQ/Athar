@@ -1,0 +1,38 @@
+title: Java Chains payload generation platform web interface
+id: 2b477e28-d38a-4ed5-beb6-d3ac071e4097
+status: experimental
+description: |
+  Web interface of Java Chains (vulhub/java-chains), a Java payload
+  generation platform. The landing page is a small SPA shell whose
+  title and inline bootstrap script are stable across versions.
+  The favicon is an SVG (/favicon.svg) and there is no classic
+  /favicon.ico, so favicon-hash queries are not usable.
+references:
+- https://github.com/vulhub/java-chains
+author: Wasik-mwl
+date: 2026-12-01
+tags:
+- category.offensive-tool
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+  - http.title|contains: 'Java Chains'
+  - http.body|contains: 'java-chains-frontend'
+  condition: selection
+identifies:
+  product: Java Chains
+  category: offensive-tool
+confidence: high
+tests:
+- name: java chains landing page
+  response:
+    http.title: 'Java Chains'
+    http.body: '<!doctype html> ... java-chains-frontend ... <div id="root"></div>'
+  expect: match
+- name: lookalike page
+  response:
+    http.title: 'ChainSmith Proxy Console'
+    http.body: 'console for the ChainSmith traffic tool'
+  expect: no_match
