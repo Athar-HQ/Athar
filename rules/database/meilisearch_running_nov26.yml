@@ -10,19 +10,21 @@ description: |
   {"status":"Meilisearch is running"}. The dashboard is only enabled in
   development (enable_dashboard in main.rs); in every other environment "/"
   is routes::running, which returns that document. A production instance
-  refuses to start without a master key, so a match is a server that asks
-  for an API key, unlike most matches of the mini-dashboard rule.
+  refuses to start without a master key, so a match is usually a server that
+  asks for an API key, unlike most matches of the mini-dashboard rule. Builds
+  without the mini-dashboard feature return the same document in
+  development too, where a master key is optional.
 references:
   - https://github.com/meilisearch/meilisearch/blob/9fb6a904009c42a950c911592d96b0689e6f0c0e/crates/meilisearch/src/main.rs#L153
   - https://github.com/meilisearch/meilisearch/blob/9fb6a904009c42a950c911592d96b0689e6f0c0e/crates/meilisearch/src/routes/mod.rs#L388
 author: Ialle Teixeira
 date: 2026-11-30
+modified: 2026-12-01
 tags:
   - category.database
 target:
   protocol: http
   tls: auto
-  ports: [7700]   # Meilisearch's default port
 detection:
   selection_status:
     http.body: '{"status":"Meilisearch is running"}'
