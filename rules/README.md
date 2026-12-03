@@ -22,40 +22,57 @@ rules/
 │   ├── streamlit_page_nov26.yml                        Streamlit Application Shell Page
 │   └── tensorboard_page_nov26.yml                      TensorBoard
 ├── c2/
+│   ├── adaptixc2_404_page_dec26.yml                    AdaptixC2 Default 404 Page
 │   ├── adaptixc2_page_nov26.yml                        AdaptixC2 landing page
+│   ├── ares_server_header_dec26.yml                    Ares RAT Server Header
 │   ├── asyncrat_cert_nov26.yml                         AsyncRAT default server certificate
+│   ├── beavertail_download_dec26.yml                   BeaverTail Payload Download Endpoint
 │   ├── caldera_title_nov26.yml                         MITRE Caldera web interface
+│   ├── chaos_rat_page_dec26.yml                        CHAOS RAT Web Page Hash
 │   ├── cobaltstrike_cert_nov26.yml                     Cobalt Strike default certificates
+│   ├── cobaltstrike_cert_sha256_dec26.yml              Cobalt Strike Certificate SHA-256 Set
 │   ├── cobaltstrike_cert_sha256_nov26.yml              Cobalt Strike certificate fingerprints
+│   ├── cobaltstrike_profile_certs_dec26.yml            Cobalt Strike Malleable Profile Certificates
 │   ├── covenant_cert_nov26.yml                         Covenant default certificate
 │   ├── covenant_title_nov26.yml                        Covenant web console title
+│   ├── crimsonrat_banner_dec26.yml                     CrimsonRAT Command Banner
 │   ├── cyberc2_title_nov26.yml                         CyberC2 panel title
 │   ├── dcrat_cert_nov26.yml                            DcRat default server certificate
+│   ├── dcrat_qwqdanchun_issuer_dec26.yml               DcRat Family Certificate Issuer
 │   ├── deimos_page_nov26.yml                           DeimosC2 Go 404 page and example certificate
 │   ├── desredteam_favicon_nov26.yml                    DesRedTeam favicon
 │   ├── desredteam_title_nov26.yml                      DesRedTeam and DesShell title
+│   ├── empire_page_dec26.yml                           Empire Listener Default Page Hash
+│   ├── fpspy_body_dec26.yml                            FPSpy Million OK Response
 │   ├── geacon_pro_cert_nov26.yml                       Geacon_Pro certificate
+│   ├── gh0st_banner_dec26.yml                          Gh0st RAT Server Banner
 │   ├── hak5_cloud_c2_favicon_nov26.yml                 Hak5 Cloud C2 favicon
 │   ├── hak5_cloud_c2_page_nov26.yml                    Hak5 Cloud C2 page hashes
 │   ├── hak5_cloud_c2_title_nov26.yml                   Hak5 Cloud C2 title
-│   ├── havoc_page_nov26.yml                            Havoc 404 page
+│   ├── havoc_page_nov26.yml                            Havoc X-Havoc Response Header
 │   ├── hypeagent_cert_nov26.yml                        HypeAgent C2 certificate
 │   ├── metasploit_cert_nov26.yml                       Metasploit self-signed CA certificate
+│   ├── moobot_page_dec26.yml                           Moobot Page Hash
 │   ├── mythic_cert_nov26.yml                           Mythic certificate organisation
+│   ├── mythic_favicon_dec26.yml                        Mythic Favicon
 │   ├── netsupport_server_header_nov26.yml              NetSupport Gateway server header
 │   ├── nighthawk_response_nov26.yml                    Nighthawk C2 default response
 │   ├── nimplant_server_header_nov26.yml                NimPlant listener server header
 │   ├── obsidianstrike_title_nov26.yml                  ObsidianStrike C2 panel title
 │   ├── oyster_page_nov26.yml                           Oyster backdoor page hash
+│   ├── pantegana_cert_dec26.yml                        Pantegana Default Certificate
 │   ├── pivotc2_body_nov26.yml                          Pivot-C2 response body marker
 │   ├── pivotc2_cert_nov26.yml                          Pivot-C2 certificate
 │   ├── poshc2_cert_nov26.yml                           PoshC2 default certificate issuer
 │   ├── pupy_cert_nov26.yml                             Pupy RAT certificate pattern
 │   ├── purerat_cert_nov26.yml                          PureRAT agent certificate
 │   ├── pyramid_headers_nov26.yml                       Pyramid C2 default authentication headers
+│   ├── quasar_cert_dec26.yml                           QuasarRAT Default Server CA Certificate
 │   ├── ransomhub_python_c2_page_nov26.yml              RansomHub Python C2 page
 │   ├── rogue_c2_body_nov26.yml                         Rogue C2 panel page
 │   ├── salt_typhoon_ssh_banner_nov26.yml               Salt Typhoon ClosedSSH banner
+│   ├── sectoprat_banner_dec26.yml                      SectopRAT Encryption Status Banner
+│   ├── sectoprat_http_dec26.yml                        SectopRAT HTTP 404 With Wildcard Host Header
 │   ├── sliver_cert_nov26.yml                           Sliver multiplayer certificate
 │   ├── smokedham_page_nov26.yml                        SMOKEDHAM page hashes
 │   ├── sovereign_title_nov26.yml                       Sovereign web console
@@ -63,6 +80,7 @@ rules/
 │   ├── supershell_page_nov26.yml                       Supershell C2 page
 │   ├── tuoni_cert_nov26.yml                            Tuoni C2 certificate
 │   ├── viper_favicon_nov26.yml                         Viper C2 favicon
+│   ├── viper_hashes_dec26.yml                          Viper C2 Certificate, Favicon and Page Hashes
 │   ├── viper_title_nov26.yml                           Viper C2 title and landing page
 │   ├── voidlink_basic_auth_nov26.yml                   VoidLink C2 Basic auth realm
 │   ├── vshell_favicon_nov26.yml                        Vshell C2 favicon
@@ -73,6 +91,7 @@ rules/
 │   ├── etcd_version_nov26.yml                          etcd Version Endpoint
 │   ├── h2_console_nov26.yml                            H2 Database Console Page
 │   ├── meilisearch_dashboard_nov26.yml                 Meilisearch Mini-Dashboard Title
+│   ├── meilisearch_running_nov26.yml                   Meilisearch Production Status Document
 │   ├── pocketbase_health_nov26.yml                     PocketBase Health Endpoint
 │   ├── rqlite_version_header_nov26.yml                 rqlite Version Header
 │   ├── victoriametrics_root_nov26.yml                  VictoriaMetrics Single-Node Root Page
@@ -84,12 +103,15 @@ rules/
 │   ├── octoprint_login_nov26.yml                       OctoPrint Login Page
 │   └── octoprint_version_nov26.yml                     OctoPrint Interface Version Attribute
 ├── malware-panel/
+│   ├── amatera_title_dec26.yml                         Amatera Stealer Panel Title
+│   ├── hades_panel_dec26.yml                           Hades Ransomware User Control Panel
 │   ├── hookbot_favicon_nov26.yml                       HookBot panel favicon
 │   ├── hookbot_title_nov26.yml                         HookBot panel title
 │   ├── matanbuchus_title_nov26.yml                     Matanbuchus panel login title
 │   ├── meduza_favicon_nov26.yml                        Meduza Stealer panel favicon
 │   ├── meduza_title_nov26.yml                          Meduza Stealer panel title
-│   └── stealc_v2_page_nov26.yml                        StealC v2 panel page hash
+│   ├── stealc_v2_page_nov26.yml                        StealC v2 panel page hash
+│   └── vpnbrute_panel_dec26.yml                        VPNBrute Panel Heading
 ├── offensive-tool/
 │   ├── 3proxy_admin_title_nov26.yml                    3proxy Web Administration Title
 │   ├── aof_ai_infra_guard_favicon_nov26.yml            AI-Infra-Guard favicon
@@ -107,6 +129,7 @@ rules/
 │   ├── aof_artex_opx_nov26.yml                         OPX
 │   ├── aof_artex_rebrands_nov26.yml                    ARTEX rebrands
 │   ├── aof_artex_redirect_stub_nov26.yml               ARTEX redirect page
+│   ├── aof_artex_restricted_401_dec26.yml              ARTEX (Basic auth, default realm)
 │   ├── aof_artex_scopeweaver_nov26.yml                 ScopeWeaver
 │   ├── aof_artex_stylesheet_nov26.yml                  ARTEX stylesheets
 │   ├── aof_autocve_favicon_nov26.yml                   AutoCVE favicon
@@ -149,14 +172,21 @@ rules/
 │   ├── aof_vulnhunter_title_nov26.yml                  VulnHunter title and body
 │   ├── aof_xalgorix_nov26.yml                          Xalgorix
 │   ├── burp_collaborator_server_nov26.yml              Burp Collaborator server header
+│   ├── chisel_cert_dec26.yml                           Chisel Example Certificate
 │   ├── chisel_server_nov26.yml                         Chisel server
 │   ├── frp_not_found_page_nov26.yml                    frp server not-found page
 │   ├── goshs_server_header_nov26.yml                   goshs server header
 │   ├── gowitness_title_nov26.yml                       gowitness report server
+│   ├── hashtopolis_title_dec26.yml                     Hashtopolis Web Interface Title
 │   ├── hetty_title_nov26.yml                           Hetty Web Interface Title
 │   ├── interactsh_body_nov26.yml                       Interactsh server landing page
+│   ├── java_chains_page_dec26.yml                      Java Chains Web Interface
 │   ├── ligolo_ng_cert_nov26.yml                        Ligolo-ng certificate organisation
+│   ├── metasploit_pro_setup_title_dec26.yml            Metasploit Pro Setup Page Title
+│   ├── mitmproxy_ca_cert_dec26.yml                     mitmproxy CA Certificate
+│   ├── mitmproxy_proxy_auth_dec26.yml                  mitmproxy Proxy Authentication Realm
 │   ├── mitmproxy_server_header_nov26.yml               mitmproxy server header
+│   ├── mitmproxy_web_ui_dec26.yml                      mitmproxy Web Interface
 │   ├── nps_error_page_nov26.yml                        nps server error page
 │   ├── nps_web_redirect_nov26.yml                      nps web management redirect
 │   ├── pwndrop_redirect_nov26.yml                      pwndrop default redirect
@@ -173,17 +203,23 @@ rules/
 │   └── wstunnel_page_nov26.yml                         wstunnel default page and certificate
 ├── phishing-kit/
 │   ├── 365stealer_body_nov26.yml                       365-Stealer management page
+│   ├── clickfix_captcha_page_dec26.yml                 ClickFix Fake CAPTCHA Page
 │   ├── devilginx_title_nov26.yml                       Devilginx title
+│   ├── evilginx3_root_ca_dec26.yml                     Evilginx 3 Root CA Certificate
 │   ├── evilginx_cert_nov26.yml                         Evilginx API certificate organisation
 │   ├── evilginx_title_nov26.yml                        Evilginx and evilgophish title
+│   ├── fake_chrome_update_page_dec26.yml               Fake Chrome Update Page Hash
 │   ├── gophish_cert_nov26.yml                          Gophish admin default certificate
 │   ├── gophish_redirect_nov26.yml                      Gophish admin login redirect
-│   └── modlishka_cert_nov26.yml                        Modlishka generated certificate
+│   ├── modlishka_cert_nov26.yml                        Modlishka generated certificate
+│   ├── odyssey_fake_homebrew_dec26.yml                 Odyssey Stealer Fake Homebrew Page
+│   └── quantum_route_redirect_title_dec26.yml          Quantum Route Redirect Admin Panel Title
 ├── remote-access/
 │   ├── filebrowser_page_nov26.yml                      File Browser Default Web Interface
 │   ├── gotty_server_header_nov26.yml                   GoTTY server header
 │   ├── meshcentral_cert_nov26.yml                      MeshCentral Generated Root CA Certificate
 │   ├── meshcentral_title_nov26.yml                     MeshCentral Default Page Title
+│   ├── shellinabox_title_dec26.yml                     Shell In A Box Web Terminal Title
 │   ├── ttyd_server_header_nov26.yml                    ttyd Web Terminal Server Header
 │   ├── websockify_server_header_nov26.yml              websockify (noVNC) Server Header
 │   └── webssh_page_nov26.yml                           WebSSH client page
