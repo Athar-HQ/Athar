@@ -12,6 +12,8 @@ references:
 author: "@Syndikalist"
 date: '2026-12-01'
 tags:
+  - attack.command_and_control
+  - attack.t1219
   - category.remote-access
 target:
   protocol: http

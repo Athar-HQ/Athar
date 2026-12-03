@@ -1,13 +1,18 @@
 title: Offensive Tool - HexStrike AI Tools API
 id: 62acc176-0530-4200-b102-cf4899c6ed64
 status: experimental
-description: Detects the HexStrike AI API health document using its product message and two inventory field names.
-  The actual tool inventory and its values are unnecessary for matching.
+description: |
+  Detects the HexStrike AI Tools API by its /health document: the product
+  message "HexStrike AI Tools API Server is operational" with the inventory
+  fields "total_tools_count" and "category_stats". The tool inventory and
+  its values are not needed for the match.
 references:
 - https://github.com/0x4m4/hexstrike-ai/blob/d689933ff579d839c676c82b231f8e98326c5f04/hexstrike_server.py#L9023-L9136
 author: "@Syndikalist"
-date: '2026-12-02'
+date: 2026-12-02
 tags:
+- attack.resource_development
+- attack.t1588.002
 - category.offensive-tool
 - aof
 target:

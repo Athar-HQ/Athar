@@ -12,11 +12,12 @@ references:
 author: "@Syndikalist"
 date: '2026-12-01'
 tags:
+  - attack.command_and_control
+  - attack.t1219
   - category.remote-access
 target:
   protocol: ssh
   tls: none
-  ports: [22]
 detection:
   selection_banner:
     service.banner|startswith: SSH-2.0-

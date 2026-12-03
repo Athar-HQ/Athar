@@ -8,7 +8,7 @@ description: |
 references:
   - https://censys.com/blog/mythic-c2/
   - https://github.com/its-a-feature/Mythic
-author: "Shared by trusted source, @Syndikalist (alternate certificate rule)"
+author: "Shared by trusted source, @Syndikalist"
 date: 2026-11-26
 modified: 2026-12-03
 tags:
