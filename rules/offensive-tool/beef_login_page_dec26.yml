@@ -1,7 +1,7 @@
-title: Offensive Tool - BeEF login page
+title: Offensive Tool - BeEF Login Page
 id: e7cb5302-316f-48ca-b809-61b43e762866
 related:
-  - id: d8b6e7ea-2fb0-42df-8fbb-b0332b9a2493   # Offensive Tool - BeEF web server imitation page
+  - id: d8b6e7ea-2fb0-42df-8fbb-b0332b9a2493   # Offensive Tool - BeEF Web Server Imitation Page
     type: similar
 status: experimental
 description: |
@@ -12,8 +12,10 @@ description: |
   active scans. A changed admin base path (default "/ui") is not covered.
 references:
   - https://github.com/beefproject/beef
+  - https://github.com/beefproject/beef/blob/3edbaec9f14e3a951cf7ca971292e494fa6d9991/extensions/admin_ui/controllers/authentication/index.html#L8-L12
 author: Hamed Khavari
 date: 2026-12-01
+modified: 2026-12-03
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -21,7 +23,6 @@ tags:
 target:
   protocol: http
   tls: auto
-  ports: [3000]   # BeEF's default port
 probes:
   beef_login:
     protocol: http

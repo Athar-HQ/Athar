@@ -170,6 +170,8 @@ rules/
 │   ├── aof_vulnhunter_title_nov26.yml              VulnHunter title and body
 │   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title
 │   ├── 3proxy_admin_title_nov26.yml                3proxy web administration page title
+│   ├── beef_imitation_page_dec26.yml               BeEF hook server imitation page (Apache or IIS)
+│   ├── beef_login_page_dec26.yml                   BeEF admin login page (active, -probes)
 │   ├── burp_collaborator_server_nov26.yml          Burp Collaborator server header
 │   ├── chisel_cert_dec26.yml                       Chisel certificate names
 │   ├── chisel_server_nov26.yml                     Chisel server, health and version endpoints

@@ -1,7 +1,7 @@
-title: Offensive Tool - BeEF web server imitation page
+title: Offensive Tool - BeEF Web Server Imitation Page
 id: d8b6e7ea-2fb0-42df-8fbb-b0332b9a2493
 related:
-  - id: e7cb5302-316f-48ca-b809-61b43e762866   # Offensive Tool - BeEF login page
+  - id: e7cb5302-316f-48ca-b809-61b43e762866   # Offensive Tool - BeEF Login Page
     type: similar
 status: experimental
 description: |
@@ -16,9 +16,10 @@ description: |
   imitation turned off are not covered.
 references:
   - https://github.com/beefproject/beef
-  - https://github.com/beefproject/beef/blob/master/core/main/router/router.rb
+  - https://github.com/beefproject/beef/blob/3edbaec9f14e3a951cf7ca971292e494fa6d9991/core/main/router/router.rb#L102-L272
 author: Hamed Khavari
 date: 2026-12-01
+modified: 2026-12-03
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -28,7 +29,6 @@ tags:
 target:
   protocol: http
   tls: auto
-  ports: [3000]   # BeEF's default port
 detection:
   selection_apache:
     http.title: 'Apache HTTP Server Test Page powered by CentOS'
