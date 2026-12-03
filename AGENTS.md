@@ -126,11 +126,11 @@ A product with rebrands gets a family rule plus variant rules (spec section 8): 
 
 ## Change this repository
 
-- Rules go to `rules/<category>/`, file names as in [rules/README.md](rules/README.md). Add the rule to the layout list there.
+- Rules go to `rules/<category>/`, file names as in [rules/README.md](rules/README.md). Then run `go run ./scripts/rules-layout`, which rewrites the layout list there from the rule files; don't edit the list by hand.
 - Go code is in `cli/` (module at the repository root, Go 1.25+). Before you finish, run what CI runs:
 
   ```bash
-  gofmt -l . && go vet ./... && go test ./... && go run ./cli/cmd/athar verify -strict rules
+  gofmt -l . && go vet ./... && go test ./... && go run ./cli/cmd/athar verify -strict rules && go run ./scripts/rules-layout -check
   ```
 
 - Behaviour changes go into the docs in the same change: [README.md](README.md), [cli/README.md](cli/README.md), and the spec if the rule format changes. The README's "A rule" example is tested against the rule it links to.
