@@ -22,7 +22,7 @@ detection:
   condition: selection_body
 identifies:
   product: Ollama
-  vendor: Ollama
+  family: ollama
   category: ai-infrastructure
 confidence: high
 falsepositives:

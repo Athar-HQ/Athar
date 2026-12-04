@@ -21,7 +21,7 @@ detection:
   condition: selection_title
 identifies:
   product: Flowise
-  vendor: FlowiseAI
+  family: flowise
   category: ai-infrastructure
 confidence: high
 falsepositives:

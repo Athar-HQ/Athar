@@ -23,6 +23,7 @@ detection:
   condition: selection_title
 identifies:
   product: ComfyUI
+  family: comfyui
   category: ai-infrastructure
 confidence: high
 falsepositives:

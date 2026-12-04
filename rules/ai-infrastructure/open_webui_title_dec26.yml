@@ -23,6 +23,7 @@ detection:
   condition: selection_title
 identifies:
   product: Open WebUI
+  family: open-webui
   category: ai-infrastructure
 confidence: high
 falsepositives:

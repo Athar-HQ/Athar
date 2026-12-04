@@ -23,6 +23,7 @@ detection:
   condition: selection_title
 identifies:
   product: Langflow
+  family: langflow
   category: ai-infrastructure
 confidence: high
 falsepositives:
