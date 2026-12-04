@@ -11,10 +11,15 @@ rules/
 ├── ai-infrastructure/
 │   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
+│   ├── comfyui_title_dec26.yml                    ComfyUI frontend title
+│   ├── flowise_title_dec26.yml                    Flowise console title
 │   ├── gradio_config_nov26.yml                     Gradio application, with version
 │   ├── jupyter_redirect_nov26.yml                  Jupyter server redirect
+│   ├── langflow_title_dec26.yml                   Langflow frontend title
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
+│   ├── ollama_body_dec26.yml                      Ollama root response body
+│   ├── open_webui_title_dec26.yml                 Open WebUI frontend title
 │   ├── optuna_dashboard_nov26.yml                  Optuna Dashboard, redirect and probed title
 │   ├── phoenix_version_header_nov26.yml            Arize Phoenix version header
 │   ├── qdrant_root_nov26.yml                       Qdrant root document, with version

@@ -1,0 +1,40 @@
+title: Langflow
+id: 2ec45079-5546-4c06-8e56-817f679e9b73
+status: experimental
+description: |
+  Langflow is a visual framework for building multi-agent and RAG
+  applications. Its server serves the frontend index at / with the
+  title "Langflow".
+references:
+  - https://github.com/langflow-ai/langflow/blob/9988cd26c369ba4522174c670e7a0edaaa9cf393/src/frontend/index.html#L19
+  - https://github.com/langflow-ai/langflow/blob/9988cd26c369ba4522174c670e7a0edaaa9cf393/src/backend/base/langflow/main.py#L1339-L1345
+author: Marco Pedrinazzi (@pedrinazziM)
+date: 2026-12-04
+tags:
+  - category.ai-infrastructure
+target:
+  protocol: http
+  tls: auto
+  ports:
+    - 7860
+detection:
+  selection_title:
+    http.title: 'Langflow'
+  condition: selection_title
+identifies:
+  product: Langflow
+  category: ai-infrastructure
+confidence: high
+falsepositives:
+  - Another page titled exactly "Langflow"
+tests:
+  # Title from the v1.13.5 frontend template.
+  - name: Langflow UI
+    response:
+      http.title: 'Langflow'
+    expect: match
+  # Title observed at https://docs.langflow.org/.
+  - name: Official Langflow documentation homepage
+    response:
+      http.title: 'What is Langflow? | Langflow Documentation'
+    expect: no_match
