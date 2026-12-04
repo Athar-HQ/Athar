@@ -52,6 +52,7 @@ rules/
 │   ├── desredteam_title_nov26.yml                  DesRedTeam and DesShell title
 │   ├── empire_page_dec26.yml                       Empire listener default page hash
 │   ├── fpspy_body_dec26.yml                        FPSpy "Million OK !!!!" response
+│   ├── fudgec2_login_page_dec26.yml                FudgeC2 web interface
 │   ├── geacon_pro_cert_nov26.yml                   Geacon_Pro certificate
 │   ├── gh0st_banner_dec26.yml                      Gh0st RAT banner flag
 │   ├── hak5_cloud_c2_favicon_nov26.yml             Hak5 Cloud C2 favicon
@@ -90,6 +91,7 @@ rules/
 │   ├── pyramid_headers_nov26.yml                   Pyramid C2 default authentication headers
 │   ├── quasar_cert_dec26.yml                       QuasarRAT default server CA certificate
 │   ├── ransomhub_python_c2_page_nov26.yml          RansomHub Python C2 page
+│   ├── realm_tavern_page_dec26.yml                 Realm Tavern web interface
 │   ├── redguard_redirect_dec26.yml                 RedGuard redirector
 │   ├── remcos_trails_certificates_dec26.yml            Remcos-associated TLS certificate reuse
 │   ├── rogue_c2_body_nov26.yml                     Rogue C2 page
@@ -100,6 +102,7 @@ rules/
 │   ├── smokedham_page_nov26.yml                    SMOKEDHAM page hashes
 │   ├── sovereign_title_nov26.yml                   Sovereign web console title
 │   ├── spacex1337_title_nov26.yml                  Space X 1337 C2 login title
+│   ├── starkiller_page_dec26.yml                   Starkiller web interface
 │   ├── stratum_c2_public_page_dec26.yml                Stratum C2 Web Interface
 │   ├── stratum_c2_stock_icon_dec26.yml                 Stratum C2 Favicon
 │   ├── supershell_page_nov26.yml                   Supershell C2 page
@@ -244,12 +247,14 @@ rules/
 │   ├── mitmproxy_proxy_auth_dec26.yml              mitmproxy proxy authentication realm
 │   ├── mitmproxy_server_header_nov26.yml           mitmproxy server header, with version
 │   ├── mitmproxy_web_ui_dec26.yml                  mitmproxy web interface
+│   ├── nettacker_page_dec26.yml                    OWASP Nettacker web interface
 │   ├── nps_error_page_nov26.yml                    nps server error page
 │   ├── nps_web_redirect_nov26.yml                  nps web management redirect
 │   ├── pwndrop_redirect_nov26.yml                  pwndrop default redirect
 │   ├── pywssocks_page_nov26.yml                    Pywssocks server page
 │   ├── responder_smb_nov26.yml                     Responder SMB server GUID
 │   ├── reverse_ssh_cert_nov26.yml                  reverse_ssh certificate
+│   ├── snitchdns_page_dec26.yml                    SnitchDNS web interface
 │   ├── spiderfoot_favicon_nov26.yml                SpiderFoot icon, MurmurHash3
 │   ├── spiderfoot_favicon_sha256_nov26.yml         SpiderFoot icon, SHA-256
 │   ├── spiderfoot_title_nov26.yml                  SpiderFoot web interface title, with version
