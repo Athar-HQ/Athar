@@ -2,14 +2,16 @@ title: Remote Access - MeshCentral Stock Favicon (SHA-256)
 id: 9cccfe04-d58a-4d2e-bb35-a147d474dd32
 status: experimental
 description: |
-  Detects the icon linked by the MeshCentral login template. A deployment can keep
+  Detects the stock MeshCentral ICO or its 303×303 PNG favicon. A deployment can keep
   the shipped icon after replacing the page title or TLS certificate.
 references:
   - https://github.com/Ylianst/MeshCentral/blob/0befd040264f236be88268323f70b3892cfa6510/views/login.handlebars
   - https://github.com/Ylianst/MeshCentral/blob/0befd040264f236be88268323f70b3892cfa6510/public/favicon.ico
+  - https://github.com/Ylianst/MeshCentral/blob/d9698175a7357480f0851d2b8ad283bb22b8bd07/public/favicon-303x303.png
   - https://github.com/magicsword-io/LOLRMM/blob/0c2d56639673a232ff9d2548e16c6d045d3a1217/yaml/meshcentral.yaml
 author: "@Syndikalist"
 date: '2026-12-01'
+modified: '2026-12-03'
 tags:
   - attack.command_and_control
   - attack.t1219
@@ -19,7 +21,9 @@ target:
   tls: auto
 detection:
   selection_icon:
-    http.favicon.sha256: 91b69e7787ad55eff43a285b843e555bd7ebfb364fcb50206cb32e981bcda074
+    http.favicon.sha256:
+      - 91b69e7787ad55eff43a285b843e555bd7ebfb364fcb50206cb32e981bcda074
+      - 1b7d9724b4636be4ab88c373af21d5278b9f951acabcc6678c15c9b9ad7bc394
   condition: selection_icon
 identifies:
   product: MeshCentral
@@ -34,6 +38,10 @@ tests:
   - name: Stock icon at /favicon.ico
     response:
       http.favicon.sha256: 91b69e7787ad55eff43a285b843e555bd7ebfb364fcb50206cb32e981bcda074
+    expect: match
+  - name: Stock 303x303 PNG icon
+    response:
+      http.favicon.sha256: 1b7d9724b4636be4ab88c373af21d5278b9f951acabcc6678c15c9b9ad7bc394
     expect: match
   - name: Another product’s stock icon
     response:
