@@ -2,14 +2,16 @@ title: Remote Access - MeshCentral Stock Favicon (MurmurHash3)
 id: 586e4707-5bec-4d45-b530-2ac18536ae89
 status: experimental
 description: |
-  Detects the icon linked by the MeshCentral login template. A deployment can keep
+  Detects the stock MeshCentral ICO or its 303×303 PNG favicon. A deployment can keep
   the shipped icon after replacing the page title or TLS certificate.
 references:
   - https://github.com/Ylianst/MeshCentral/blob/0befd040264f236be88268323f70b3892cfa6510/views/login.handlebars
   - https://github.com/Ylianst/MeshCentral/blob/0befd040264f236be88268323f70b3892cfa6510/public/favicon.ico
+  - https://github.com/Ylianst/MeshCentral/blob/d9698175a7357480f0851d2b8ad283bb22b8bd07/public/favicon-303x303.png
   - https://github.com/magicsword-io/LOLRMM/blob/0c2d56639673a232ff9d2548e16c6d045d3a1217/yaml/meshcentral.yaml
 author: "@Syndikalist"
 date: '2026-12-01'
+modified: '2026-12-03'
 tags:
   - attack.command_and_control
   - attack.t1219
@@ -19,7 +21,9 @@ target:
   tls: auto
 detection:
   selection_icon:
-    http.favicon.mmh3: -1101242862
+    http.favicon.mmh3:
+      - -1101242862
+      - -189846595
   condition: selection_icon
 identifies:
   product: MeshCentral
@@ -34,6 +38,10 @@ tests:
   - name: Stock icon at /favicon.ico
     response:
       http.favicon.mmh3: -1101242862
+    expect: match
+  - name: Stock 303x303 PNG icon
+    response:
+      http.favicon.mmh3: -189846595
     expect: match
   - name: Another product’s stock icon
     response:

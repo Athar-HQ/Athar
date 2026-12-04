@@ -12,6 +12,7 @@ rules/
 │   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
 │   ├── gradio_config_nov26.yml                     Gradio application, with version
+│   ├── hermes_agent_web_dec26.yml                  Hermes Agent web interface
 │   ├── jupyter_redirect_nov26.yml                  Jupyter server redirect
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
@@ -29,6 +30,7 @@ rules/
 │   ├── asyncrat_cert_nov26.yml                     AsyncRAT default server certificate
 │   ├── babysh4rk_public_page_dec26.yml                 BabySh4rk Web Console
 │   ├── beavertail_download_dec26.yml               BeaverTail /pdown payload download (active, -probes)
+│   ├── bitrat_subject_cn_dec26.yml                 BitRAT TLS subject common name
 │   ├── brute_ratel_c4_reported_cert_dec26.yml          Brute Ratel C4 historical listener certificate
 │   ├── c3_public_page_dec26.yml                        C3 WebController
 │   ├── caldera_title_nov26.yml                     MITRE Caldera web interface title
@@ -55,29 +57,40 @@ rules/
 │   ├── hak5_cloud_c2_favicon_nov26.yml             Hak5 Cloud C2 favicon
 │   ├── hak5_cloud_c2_page_nov26.yml                Hak5 Cloud C2 page hashes
 │   ├── hak5_cloud_c2_title_nov26.yml               Hak5 Cloud C2 title
+│   ├── hardhatc2_interface_dec26.yml               HardHatC2 web interface
 │   ├── havoc_page_nov26.yml                        Havoc X-Havoc response header
 │   ├── hypeagent_cert_nov26.yml                    HypeAgent C2 certificate
 │   ├── l3mon_manager_login_dec26.yml                   L3MON Manager login page (opt-in)
 │   ├── l3mon_manager_title_dec26.yml                   L3MON Manager panel title
+│   ├── lapdogs_shortleash_cert_dec26.yml           LapDogs ShortLeash TLS certificate
+│   ├── merlin_testing_cert_dec26.yml               Merlin public testing certificate
 │   ├── metasploit_cert_nov26.yml                   Metasploit self-signed CA certificate
 │   ├── moobot_page_dec26.yml                       Moobot page hash
 │   ├── mythic_cert_nov26.yml                       Mythic certificate organisation
 │   ├── mythic_favicon_dec26.yml                    Mythic favicon
+│   ├── mythic_http_profile_headers_dec26.yml       Mythic default HTTP profile response headers
+│   ├── mythic_login_web_dec26.yml                  Mythic web interface
 │   ├── netsupport_server_header_nov26.yml          NetSupport Gateway server header
 │   ├── nighthawk_response_nov26.yml                Nighthawk C2 default response
 │   ├── nimplant_server_header_nov26.yml            NimPlant listener server header
+│   ├── nuages_interface_dec26.yml                  Nuages Dashboard web interface
 │   ├── obsidianstrike_title_nov26.yml              ObsidianStrike C2 title
 │   ├── octoc2_public_page_dec26.yml                    OctoC2 Operator Dashboard
+│   ├── octopus_root_body_dec26.yml                 Octopus stock listener page
+│   ├── orcus_subject_cn_dec26.yml                  Orcus RAT TLS subject common name
 │   ├── oyster_page_nov26.yml                       Oyster backdoor page hash
 │   ├── pantegana_cert_dec26.yml                    Pantegana default certificate
 │   ├── pivotc2_body_nov26.yml                      Pivot-C2 response body marker
 │   ├── pivotc2_cert_nov26.yml                      Pivot-C2 certificate
+│   ├── polaredge_wwie_cert_dec26.yml               PolarEdge-associated wwie certificate
 │   ├── poshc2_cert_nov26.yml                       PoshC2 default certificate issuer
+│   ├── powerhub_interface_dec26.yml                PowerHub web interface
 │   ├── pupy_cert_nov26.yml                         Pupy RAT certificate pattern
 │   ├── purerat_cert_nov26.yml                      PureRAT agent certificate
 │   ├── pyramid_headers_nov26.yml                   Pyramid C2 default authentication headers
 │   ├── quasar_cert_dec26.yml                       QuasarRAT default server CA certificate
 │   ├── ransomhub_python_c2_page_nov26.yml          RansomHub Python C2 page
+│   ├── redguard_redirect_dec26.yml                 RedGuard redirector
 │   ├── remcos_trails_certificates_dec26.yml            Remcos-associated TLS certificate reuse
 │   ├── rogue_c2_body_nov26.yml                     Rogue C2 page
 │   ├── salt_typhoon_ssh_banner_nov26.yml           Salt Typhoon ClosedSSH banner
@@ -123,17 +136,23 @@ rules/
 │   ├── meduza_favicon_nov26.yml                    Meduza Stealer panel favicon
 │   ├── meduza_title_nov26.yml                      Meduza Stealer panel
 │   ├── stealc_v2_page_nov26.yml                    StealC v2 panel page hash
+│   ├── unamwebpanel_web_dec26.yml                  UnamWebPanel web interface
 │   └── vpnbrute_panel_dec26.yml                    VPNBrute panel heading
 ├── offensive-tool/
+│   ├── aof_agenticpentest_web_dec26.yml            AgenticPentest web interface
 │   ├── aof_ai_infra_guard_favicon_nov26.yml        AI-Infra-Guard favicon
 │   ├── aof_ai_infra_guard_page_nov26.yml           AI-Infra-Guard web console page
 │   ├── aof_aida_nov26.yml                          AIDA dashboard title
+│   ├── aof_airecon_web_dec26.yml                   AIRecon web interface
+│   ├── aof_artex_cc_web_dec26.yml                  ARTEX-CC web interface
+│   ├── aof_aiscan_n_login_dec26.yml                AiScan-N web login
 │   ├── aof_artex_nov26.yml                         family rule
 │   ├── aof_artex_antifox_nov26.yml                 AntiFox variant
 │   ├── aof_artex_antifox_favicon_nov26.yml         AntiFox favicon, MurmurHash3
 │   ├── aof_artex_antifox_favicon_sha256_nov26.yml  AntiFox favicon, SHA-256
 │   ├── aof_artex_artex_favicon_nov26.yml           ARTEX favicon
 │   ├── aof_artex_artex_nov26.yml                   ARTEX variant
+│   ├── aof_artex_tls_issuer_dec26.yml              ARTEX TLS issuer or reported leaf certificate
 │   ├── aof_artex_basic_auth_nov26.yml              ARTEX behind Basic auth
 │   ├── aof_artex_frontend_files_nov26.yml          SHA-256 of the family's frontend stylesheets
 │   ├── aof_artex_llm_console_nov26.yml             LLM-driven console phrase
@@ -155,6 +174,8 @@ rules/
 │   ├── aof_cairn_stock_icon_dec26.yml                  Cairn Favicon
 │   ├── aof_clearwing_public_page_dec26.yml             Clearwing Web Interface
 │   ├── aof_cyber_harness_nov26.yml                 cyber-harness workbench title and theme key
+│   ├── aof_chufeng_agent_core_web_dec26.yml        Chufeng Agent Core web interface
+│   ├── aof_cyberstrike_web_dec26.yml               CyberStrike web interface
 │   ├── aof_cyberstrikeai_nov26.yml                 CyberStrikeAI title
 │   ├── aof_cyberstrikeai_cert_nov26.yml            default certificate
 │   ├── aof_cyberstrikeai_favicon_nov26.yml         favicon, MurmurHash3
@@ -165,9 +186,11 @@ rules/
 │   ├── aof_deepaudit_favicon_nov26.yml             favicon, MurmurHash3
 │   ├── aof_deepaudit_favicon_sha256_nov26.yml      favicon, SHA-256
 │   ├── aof_hexstrike_ai_document_dec26.yml             HexStrike AI Tools API (opt-in)
+│   ├── aof_jiutouniao_web_dec26.yml                Jiutouniao web interface
 │   ├── aof_kestrel_agent_public_page_dec26.yml         Kestrel Agent Dashboard
 │   ├── aof_luan1aoagent_nov26.yml                  LuaN1aoAgent workbench title
 │   ├── aof_mergen_mcp_nov26.yml                    Mergen MCP dashboard title
+│   ├── aof_muteki_web_dec26.yml                    Muteki web interface
 │   ├── aof_neurosploit_public_page_dec26.yml           NeuroSploit Web Interface
 │   ├── aof_neurosploit_stock_icon_dec26.yml            NeuroSploit Favicon
 │   ├── aof_nyxstrike_nov26.yml                     NyxStrike dashboard title
@@ -185,17 +208,23 @@ rules/
 │   ├── aof_redamon_favicon_nov26.yml               favicons, MurmurHash3
 │   ├── aof_redamon_favicon_sha256_nov26.yml        favicons, SHA-256
 │   ├── aof_redcell_nov26.yml                       RedCell console title
+│   ├── aof_sapper_v2_web_dec26.yml                 sapper-v2 web interface
+│   ├── aof_strikeagent_atkbrain_web_dec26.yml      StrikeAgent AtkBrain-Flash web interface
 │   ├── aof_strix_nov26.yml                         Strix results viewer title
 │   ├── aof_strix_favicon_nov26.yml                 viewer icon, MurmurHash3
 │   ├── aof_strix_favicon_sha256_nov26.yml          viewer icon, SHA-256
 │   ├── aof_strix_server_nov26.yml                  viewer Server header
+│   ├── aof_t3mp3st_web_dec26.yml                   T3MP3ST web interface
 │   ├── aof_vulnclaw_installed_ui_dec26.yml             VulnClaw Installed Web UI
 │   ├── aof_vulnclaw_public_page_dec26.yml              VulnClaw Web Interface
+│   ├── aof_vulnerator_ai_web_dec26.yml             Vulnerator AI web interface
 │   ├── aof_vulnhunter_body_nov26.yml               VulnHunter body mention
 │   ├── aof_vulnhunter_favicon_nov26.yml            VulnHunter favicon
 │   ├── aof_vulnhunter_title_nov26.yml              VulnHunter title and body
+│   ├── aof_wormxgpt_web_dec26.yml                  WormXGPT web interface
 │   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title
 │   ├── 3proxy_admin_title_nov26.yml                3proxy web administration page title
+│   ├── aof_z3r0_web_dec26.yml                      Z3r0 web interface
 │   ├── beef_imitation_page_dec26.yml               BeEF hook server imitation page (Apache or IIS)
 │   ├── beef_login_page_dec26.yml                   BeEF admin login page (active, -probes)
 │   ├── burp_collaborator_server_nov26.yml          Burp Collaborator server header
@@ -209,6 +238,7 @@ rules/
 │   ├── interactsh_body_nov26.yml                   Interactsh server landing page
 │   ├── java_chains_page_dec26.yml                  Java Chains web interface
 │   ├── ligolo_ng_cert_nov26.yml                    Ligolo-ng certificate organisation
+│   ├── metasploit_login_web_dec26.yml              Metasploit web interface
 │   ├── metasploit_pro_setup_title_dec26.yml        Metasploit Pro setup page title
 │   ├── mitmproxy_ca_cert_dec26.yml                 mitmproxy CA certificate
 │   ├── mitmproxy_proxy_auth_dec26.yml              mitmproxy proxy authentication realm
@@ -285,6 +315,7 @@ rules/
 │   ├── nginx_default_page_nov26.yml                nginx default welcome page
 │   ├── python_http_server_nov26.yml                Python http.server Server header, with Python version
 │   ├── tomcat_default_page_nov26.yml               Apache Tomcat default page, with version
+│   ├── tor_exit_notice_dec26.yml                   Tor Project exit notice page
 │   └── traefik_default_cert_nov26.yml              Traefik default certificate
 └── …
 ```
