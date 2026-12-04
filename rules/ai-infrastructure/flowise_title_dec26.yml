@@ -23,7 +23,7 @@ identifies:
   product: Flowise
   vendor: FlowiseAI
   category: ai-infrastructure
-confidence: medium
+confidence: high
 falsepositives:
   - The official Flowise marketing homepage uses the same title.
 tests:
