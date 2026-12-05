@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Athar-HQ/Athar/main/spec/athar-rule.schema.json",
+  "title": "Athar rule",
+  "description": "Informative JSON Schema for one Athar rule file. The normative definition is spec/athar-spec.md, and `athar verify` is the reference check: this schema covers the structure (keys, types, controlled values), not the detection grammar, field names, modifiers or tests, which only `athar verify` checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "id", "status", "target", "detection", "identifies", "confidence"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "description": "Short name of what is fingerprinted." },
+    "id": { "$ref": "#/$defs/uuid4", "description": "UUIDv4. Never changes once published." },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "$ref": "#/$defs/uuid4" },
+          "type": { "enum": ["derived", "obsolete", "merged", "renamed", "similar", "variant-of"] }
+        }
+      }
+    },
+    "status": { "enum": ["experimental", "test", "stable", "deprecated", "unsupported"] },
+    "description": { "type": "string", "description": "What the rule detects and why the fingerprint works." },
+    "references": { "type": "array", "items": { "type": "string" } },
+    "author": { "type": "string" },
+    "date": { "$ref": "#/$defs/date" },
+    "modified": { "$ref": "#/$defs/date" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Sigma namespaces such as attack.t1588.002, category.<category>, and plain tags."
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol"],
+      "properties": {
+        "protocol": { "type": "string", "minLength": 1, "description": "Application protocol: http, ssh, ftp, smtp, …; tcp for raw banners." },
+        "transport": { "enum": ["tcp", "udp"] },
+        "tls": { "enum": ["auto", "required", "none"] },
+        "ports": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 65535 }, "description": "Typical ports. A hint, never a match condition." }
+      }
+    },
+    "probes": {
+      "type": "object",
+      "description": "Extra requests beyond the baseline probe, by id.",
+      "propertyNames": { "not": { "const": "default" } },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["protocol"],
+        "properties": {
+          "protocol": { "enum": ["http", "tcp"] },
+          "request": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "method": { "enum": ["GET", "HEAD", "OPTIONS"], "description": "Safe methods only." },
+              "path": { "type": "string", "pattern": "^/[^\\s]*$" },
+              "headers": { "type": "object", "additionalProperties": { "type": "string" } }
+            }
+          },
+          "send": { "type": "string", "description": "Payload of a tcp probe, with nmap-service-probes escapes." },
+          "read": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "max_bytes": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+              "timeout_ms": { "type": "integer", "minimum": 1, "maximum": 30000 }
+            }
+          }
+        }
+      }
+    },
+    "detection": {
+      "type": "object",
+      "description": "Sigma selections and a condition, over the field taxonomy (spec sections 5 and 6).",
+      "required": ["condition"],
+      "properties": {
+        "condition": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": {
+        "description": "A selection: a map of field conditions (AND), a list of such maps (OR), or a list of keywords.",
+        "anyOf": [
+          { "type": "object" },
+          { "type": "array", "items": { "type": ["object", "string"] }, "minItems": 1 }
+        ]
+      }
+    },
+    "identifies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category"],
+      "anyOf": [{ "required": ["product"] }, { "required": ["family"] }],
+      "properties": {
+        "product": { "type": "string" },
+        "vendor": { "type": "string" },
+        "family": { "type": "string" },
+        "category": {
+          "enum": ["c2", "offensive-tool", "phishing-kit", "malware-panel", "remote-access", "ai-infrastructure", "network-appliance", "ics", "iot", "cms", "web-server", "database"]
+        },
+        "cpe": { "type": "string" }
+      }
+    },
+    "extract": {
+      "type": "object",
+      "description": "Values read from the response after a match, by name.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field"],
+        "oneOf": [{ "required": ["regex"] }, { "required": ["jsonpath"] }],
+        "properties": {
+          "field": { "type": "string" },
+          "regex": { "type": "string", "description": "RE2 syntax." },
+          "jsonpath": { "type": "string" }
+        }
+      }
+    },
+    "confidence": { "enum": ["low", "medium", "high", "certain"] },
+    "falsepositives": { "type": "array", "items": { "type": "string" } },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "expect"],
+        "anyOf": [{ "required": ["raw"] }, { "required": ["response"] }, { "required": ["probes"] }],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "expect": { "enum": ["match", "no_match"] },
+          "raw": { "type": "string", "description": "One HTTP response to the baseline probe, as received." },
+          "response": { "type": "object", "description": "Taxonomy fields and their values for the baseline probe." },
+          "probes": { "type": "object", "additionalProperties": { "type": "object" }, "description": "Responses to custom probes, by probe id." },
+          "extracted": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean"] } }
+        }
+      }
+    },
+    "native": {
+      "type": "object",
+      "description": "The original engine queries, kept as provenance, by engine name.",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "uuid4": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  }
+}
