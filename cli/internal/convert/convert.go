@@ -95,6 +95,7 @@ func Convert(r *rule.Rule, engine string) (Result, error) {
 		} else {
 			res.Query += b.orOp() + ac.query(aout)
 			res.Notes = dedup(append(res.Notes, ac.notes...))
+			res.Fidelity = max(res.Fidelity, ac.fid)
 		}
 		for _, what := range dedup(ac.absent) {
 			res.Notes = append(res.Notes, what+how)
@@ -388,6 +389,10 @@ type converter struct {
 	absent []string // what the record type has no field for (see absenter)
 }
 
+// lineBreaking reports a control character or a Unicode line or paragraph
+// separator.
+func lineBreaking(r rune) bool { return unicode.IsControl(r) || r == 0x2028 || r == 0x2029 }
+
 func (c *converter) worse(f Fidelity) {
 	if f > c.fid {
 		c.fid = f
@@ -418,9 +423,10 @@ func (c *converter) lower(e expr) expr {
 			}
 		}
 		_, query := backends[c.engine]
-		if pt, can := c.b.(probeTermer); query && strings.ContainsFunc(x.raw, unicode.IsControl) {
+		if pt, can := c.b.(probeTermer); query && strings.ContainsFunc(x.raw, lineBreaking) {
 			// A search-engine query is one line, and only Censys documents
-			// escapes for line breaks and tabs.
+			// escapes for line breaks and tabs. U+2028 and U+2029 are line
+			// breaks too, to JavaScript and to some editors and web forms.
 			note = fmt.Sprintf("%s: control characters such as line breaks are not written into %s queries", describe(x), c.engine)
 		} else if x.probe == "default" {
 			s, f, note, ok = c.b.term(x)

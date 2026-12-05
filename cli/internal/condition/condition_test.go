@@ -1,6 +1,9 @@
 package condition
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestEval(t *testing.T) {
 	names := []string{"selection_title", "selection_route", "selection_icon", "filter_known", "_helper"}
@@ -94,5 +97,21 @@ func TestNames(t *testing.T) {
 	}
 	if got["unused"] {
 		t.Error(`Names() includes "unused"`)
+	}
+}
+
+// A deeply nested condition must fail with an error, not overflow the stack.
+func TestParseDepthLimit(t *testing.T) {
+	for _, cond := range []string{
+		strings.Repeat("(", 1_000_000) + "a" + strings.Repeat(")", 1_000_000),
+		strings.Repeat("not ", 1_000_000) + "a",
+	} {
+		if _, err := Parse(cond, []string{"a"}); err == nil || !strings.Contains(err.Error(), "deeper") {
+			t.Errorf("Parse(%.20q...): want a depth error, got %v", cond, err)
+		}
+	}
+	ok := strings.Repeat("(", MaxDepth) + "a" + strings.Repeat(")", MaxDepth)
+	if _, err := Parse(ok, []string{"a"}); err != nil {
+		t.Errorf("Parse at MaxDepth: %v", err)
 	}
 }

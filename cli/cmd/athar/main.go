@@ -33,8 +33,8 @@ func versionString() string {
 // Exit codes.
 const (
 	exitOK       = 0
-	exitFindings = 1 // rule errors, failed tests, or warnings with -strict
-	exitUsage    = 2 // bad arguments, unreadable input, invalid rules, not implemented
+	exitFindings = 1 // rule errors (including YAML that doesn't parse), failed tests, or warnings with -strict
+	exitUsage    = 2 // bad arguments, unreadable input, rules scan refuses to load, not implemented
 )
 
 const usage = `athar: Athar service fingerprint rules

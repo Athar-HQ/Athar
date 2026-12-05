@@ -130,3 +130,21 @@ func TestColorFor(t *testing.T) {
 		t.Errorf("palette off changed the string: %q", got)
 	}
 }
+
+// Title, category and author come from the rule, which may be a third
+// party's. They are escaped like extracted values.
+func TestTextEscapesRuleText(t *testing.T) {
+	r := argos
+	r.Extracted = nil
+	r.Title = "Fake\x1b]8;;http://x\x07link\u202e"
+	r.Category = "a\nb"
+	r.Author = "\x1b[2Jme"
+	var buf bytes.Buffer
+	if err := NewText(&buf, color.New(false)).Write(r); err != nil {
+		t.Fatal(err)
+	}
+	want := `144.202.110.94:443 (tls)  Fake\x1b]8;;http://x\x07link\u202e  [a\nb] [high]  by \x1b[2Jme` + "\n"
+	if buf.String() != want {
+		t.Errorf("got  %q\nwant %q", buf.String(), want)
+	}
+}

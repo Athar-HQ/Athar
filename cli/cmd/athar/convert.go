@@ -13,6 +13,7 @@ import (
 
 	"github.com/Athar-HQ/Athar/cli/internal/color"
 	"github.com/Athar-HQ/Athar/cli/internal/convert"
+	"github.com/Athar-HQ/Athar/cli/internal/output"
 )
 
 func cmdConvert(args []string, stdout, stderr io.Writer) int {
@@ -116,7 +117,7 @@ func cmdConvert(args []string, stdout, stderr io.Writer) int {
 					mark := map[string]string{"nuclei": "#", "nse": "--"}[engine]
 					fmt.Fprintf(stdout, "%s %s: %s, no %s template\n", mark, cr.Rule.Path, res.Fidelity, engine)
 					for _, n := range res.Notes {
-						fmt.Fprintf(stdout, "%s Note: %s\n", mark, n)
+						fmt.Fprintf(stdout, "%s Note: %s\n", mark, output.Printable(n))
 					}
 					continue
 				}
@@ -131,7 +132,7 @@ func cmdConvert(args []string, stdout, stderr io.Writer) int {
 			if i > 0 {
 				fmt.Fprintln(stdout)
 			}
-			fmt.Fprintf(stdout, "%s  %s\n", c.Bold(r.Title), c.Dim(r.Path))
+			fmt.Fprintf(stdout, "%s  %s\n", c.Bold(output.Printable(r.Title)), c.Dim(r.Path))
 		}
 		for _, engine := range engines {
 			res, err := convert.Convert(r, engine)
@@ -175,9 +176,9 @@ func cmdConvert(args []string, stdout, stderr io.Writer) int {
 				query = c.Dim("—")
 			}
 			fmt.Fprintf(stdout, "  %s %s %s\n",
-				c.Cyan(fmt.Sprintf("%-8s", engine)), fidelity(c, res.Fidelity), query)
+				c.Cyan(fmt.Sprintf("%-8s", engine)), fidelity(c, res.Fidelity), output.Printable(query))
 			for _, n := range res.Notes {
-				fmt.Fprintf(stdout, "  %s %s\n", strings.Repeat(" ", 8+1+12), c.Dim("note: "+n))
+				fmt.Fprintf(stdout, "  %s %s\n", strings.Repeat(" ", 8+1+12), c.Dim("note: "+output.Printable(n)))
 			}
 			if res.Template != "" && file == "" {
 				fmt.Fprintf(stdout, "\n%s\n", strings.TrimRight(res.Template, "\n"))

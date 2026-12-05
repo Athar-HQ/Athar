@@ -74,3 +74,21 @@ func TestHTTPFieldsBroken(t *testing.T) {
 		}
 	}
 }
+
+func TestTitleNeedsTagEnd(t *testing.T) {
+	for page, want := range map[string]string{
+		"<titlefoo>Fake</titlefoo><title>Real</title>": "Real",
+		"<title lang=en>Real</title>":                  "Real",
+		"<TITLE\n>Real</TITLE>":                        "Real",
+		"<titlex>Fake</titlex>":                        "",
+	} {
+		m := titleRe.FindStringSubmatch(page)
+		got := ""
+		if m != nil {
+			got = m[1]
+		}
+		if got != want {
+			t.Errorf("%q: title %q, want %q", page, got, want)
+		}
+	}
+}

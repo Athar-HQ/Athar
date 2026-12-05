@@ -881,6 +881,15 @@ func (modat) term(t term) (string, Fidelity, string, bool) {
 	if !ok {
 		return "", 0, bad, false
 	}
+	cased := t.cased
+	if t.op == "re" {
+		// A rule regex is case-sensitive unless it starts with (?i), and
+		// Modat's =~ ignores case: a case-sensitive regex needs ==~, or its
+		// negation would also exclude services the rule matches.
+		var ci bool
+		val, ci = strings.CutPrefix(val, "(?i)")
+		cased = cased || !ci
+	}
 
 	switch spec.kind {
 	case exactOnly:
@@ -901,6 +910,8 @@ func (modat) term(t term) (string, Fidelity, string, bool) {
 		var cond string
 		f := Exact
 		switch {
+		case t.op == "re" && cased:
+			cond, f = "value ==~ "+quoteRegex(val), Approximate
 		case t.op == "re":
 			cond, f = "value =~ "+quoteRegex(val), Approximate
 		case t.cased:
@@ -975,7 +986,7 @@ func (modat) term(t term) (string, Fidelity, string, bool) {
 			return "", 0, fmt.Sprintf("%s: no regex on %s", describe(t), spec.name), false
 		}
 		op := "=~"
-		if t.cased {
+		if cased {
 			op = "==~"
 		}
 		if t.op == "re" {

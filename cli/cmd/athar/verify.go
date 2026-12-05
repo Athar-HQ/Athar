@@ -8,6 +8,7 @@ import (
 
 	"github.com/Athar-HQ/Athar/cli/internal/color"
 	"github.com/Athar-HQ/Athar/cli/internal/eval"
+	"github.com/Athar-HQ/Athar/cli/internal/output"
 	"github.com/Athar-HQ/Athar/cli/internal/probe"
 	"github.com/Athar-HQ/Athar/cli/internal/rule"
 )
@@ -135,17 +136,17 @@ func cmdVerify(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stdout, "%s  %s\n", fmt.Sprintf("%-*s", width, rep.path), status)
 		for _, p := range rep.problems {
 			if p.Severity == rule.Error {
-				fmt.Fprintf(stdout, "  %s %s\n", c.Red("error:"), p.Msg)
+				fmt.Fprintf(stdout, "  %s %s\n", c.Red("error:"), output.Printable(p.Msg))
 			}
 		}
 		for _, t := range rep.tests {
 			if !t.Passed {
-				fmt.Fprintf(stdout, "  %s %s\n", c.Red(fmt.Sprintf("test %q failed:", t.Name)), t.Detail)
+				fmt.Fprintf(stdout, "  %s %s\n", c.Red(fmt.Sprintf("test %q failed:", t.Name)), output.Printable(t.Detail))
 			}
 		}
 		for _, p := range rep.problems {
 			if p.Severity == rule.Warning {
-				fmt.Fprintf(stdout, "  %s %s\n", c.Yellow("warning:"), p.Msg)
+				fmt.Fprintf(stdout, "  %s %s\n", c.Yellow("warning:"), output.Printable(p.Msg))
 			}
 		}
 	}

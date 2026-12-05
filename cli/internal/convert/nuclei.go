@@ -33,14 +33,28 @@ func ref(name string) string { return refStart + name + refEnd }
 
 var refRe = regexp.MustCompile("\x00([^\x01]*)\x01")
 
+// nucleiBodyTextNote explains why title and body matches are approximate.
+// The scanner reads the title and the body text from the first 1 MiB of the
+// body, decoded from the declared charset; Nuclei reads up to its own,
+// larger limit and decodes fewer charsets.
+const nucleiBodyTextNote = "nuclei reads more of the body than the scanner's 1 MiB and decodes fewer charsets"
+
+// bodyText labels a rendered title or body match approximate.
+func bodyText(s string, f Fidelity, note string, ok bool) (string, Fidelity, string, bool) {
+	if ok && f != Unsupported {
+		f, note = Approximate, nucleiBodyTextNote
+	}
+	return s, f, note, ok
+}
+
 // nuclei turns a rule into a Nuclei template. The rule's condition becomes
 // one DSL matcher, so any boolean structure carries over; the fields the
 // evaluator reads are rebuilt from what Nuclei exposes:
 //
 //   - http.title: an internal extractor computes it as the scanner does,
 //     from the first <title>, entity-decoded and whitespace-collapsed.
-//     Nuclei decodes fewer charsets than the scanner, so the title and body
-//     of some pages that are not UTF-8 differ.
+//     Nuclei decodes fewer charsets than the scanner and reads more of the
+//     body, so title and body matches are approximate (nucleiBodyTextNote).
 //   - http.headers.<name>: read from the header block, one value per line.
 //   - certificate fields: an ssl block runs before the http block, whose
 //     matcher reads them as ssl_*.
@@ -107,6 +121,10 @@ func (n *nuclei) probeTerm(t term) (string, Fidelity, string, bool) {
 	if !ok || p.Request == nil {
 		return "", 0, fmt.Sprintf("%s uses the custom probe %q, which is not an HTTP request", describe(t), t.probe), false
 	}
+	// athar scan doesn't send an unsafe probe, so neither does the template.
+	if len(p.Unsafe()) > 0 {
+		return "", 0, fmt.Sprintf("%s uses the probe %q, which is not sent", describe(t), t.probe), false
+	}
 	marked := nucleiMarked(p.Request.Method) || nucleiMarked(p.Request.Path)
 	for k, v := range p.Request.Headers {
 		marked = marked || nucleiMarked(k) || nucleiMarked(v)
@@ -148,9 +166,9 @@ func (n *nuclei) render(t term, probe string) (string, Fidelity, string, bool) {
 	switch f := t.field; {
 	case f == "http.title":
 		// The extractor puts = before the title, see titleDSL.
-		return n.optional(t, hasTitle(at("body")), "trim_prefix("+at("title")+`, "=")`, false, false)
+		return bodyText(n.optional(t, hasTitle(at("body")), "trim_prefix("+at("title")+`, "=")`, false, false))
 	case f == "http.body":
-		return n.match(t, at("body"), false)
+		return bodyText(n.match(t, at("body"), false))
 	case f == "http.headers_raw":
 		s, fid, note, ok := n.match(t, at("header"), false)
 		if ok && (t.cased || strings.ContainsAny(t.value, ":\r\n")) {
@@ -233,6 +251,12 @@ func (n *nuclei) render(t term, probe string) (string, Fidelity, string, bool) {
 		if t.op != "eq" || t.wild {
 			return no("only equality is converted for certificate hashes")
 		}
+		// fingerprint_hash holds several hashes, so the template searches it.
+		// Only a whole hash may be searched: a shorter value would match any
+		// certificate whose hash contains it.
+		if want := map[string]int{"tls.cert.sha256": 64, "tls.cert.sha1": 40}[f]; !fullHex(t.value, want) {
+			return no(fmt.Sprintf("%s is converted only for a whole hash of %d hex digits", f, want))
+		}
 		s := "contains(to_string(" + ref("ssl/fingerprint_hash") + "), " + dslQuote(strings.ToLower(t.value)) + ")"
 		if t.negated {
 			s = "!" + s
@@ -240,6 +264,15 @@ func (n *nuclei) render(t term, probe string) (string, Fidelity, string, bool) {
 		return s, Exact, "", true
 	}
 	return no("no nuclei equivalent")
+}
+
+// fullHex reports whether s is n hex digits.
+func fullHex(s string, n int) bool {
+	if len(s) != n {
+		return false
+	}
+	_, err := hex.DecodeString(s)
+	return err == nil
 }
 
 // unbracket turns a list that Nuclei prints as [a b] into "a b".
@@ -580,14 +613,15 @@ func (n *nuclei) match(t term, x string, list bool) (string, Fidelity, string, b
 }
 
 func (n *nuclei) number(t term, x string) (string, Fidelity, string, bool) {
-	if _, err := strconv.ParseFloat(t.value, 64); err != nil || t.wild {
+	f, ok := rule.ParseNumber(t.value)
+	if !ok || t.wild {
 		return "", 0, fmt.Sprintf("%s: not a number", describe(t)), false
 	}
 	op := map[string]string{"eq": "==", "gt": ">", "gte": ">=", "lt": "<", "lte": "<="}[t.op]
 	if op == "" {
 		return "", 0, fmt.Sprintf("%s: %s is not converted for nuclei", describe(t), t.op), false
 	}
-	s := x + " " + op + " " + t.value
+	s := x + " " + op + " " + strconv.FormatFloat(f, 'f', -1, 64)
 	if t.negated {
 		s = "!(" + s + ")"
 	}
@@ -704,7 +738,7 @@ func wildcardRegexp(s string, wild bool) string {
 
 // hasTitle is the DSL test for a <title> element.
 func hasTitle(body string) string {
-	return `regex("(?is)<title[^>]*>.*?</title>", ` + body + `)`
+	return `regex("(?is)<title(?:[\\s/][^>]*)?>.*?</title>", ` + body + `)`
 }
 
 // titleDSL computes http.title as the scanner does: the first <title>,
@@ -713,7 +747,7 @@ func hasTitle(body string) string {
 // which would leave the name undefined.
 func titleDSL(body string) string {
 	return hasTitle(body) + ` ? "=" + trim_space(replace_regex(html_unescape(replace_regex(` + body +
-		`, "(?is)^.*?<title[^>]*>(.*?)</title>.*$", "$1")), "[\\t\\n\\v\\f\\r \\x{85}\\x{A0}\\p{Z}]+", " ")) : "="`
+		`, "(?is)^.*?<title(?:[\\s/][^>]*)?>(.*?)</title>.*$", "$1")), "[\\t\\n\\v\\f\\r \\x{85}\\x{A0}\\p{Z}]+", " ")) : "="`
 }
 
 // ---- template ----
@@ -1112,7 +1146,11 @@ func nucleiExtractors(r *rule.Rule, multi bool, index map[string]int, titles map
 				e.Group = min(1, re.NumSubexp())
 			}
 		case x.JSONPath != "":
-			e.Type, e.JSON = "json", []string{strings.TrimPrefix(x.JSONPath, "$")}
+			keys, err := rule.JSONPathKeys(x.JSONPath)
+			if err != nil {
+				continue
+			}
+			e.Type, e.JSON = "json", []string{"." + strings.Join(keys, ".")}
 		default:
 			continue
 		}

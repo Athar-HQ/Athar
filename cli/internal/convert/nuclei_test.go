@@ -44,6 +44,16 @@ func dslOf(t *testing.T, res Result) string {
 	return ""
 }
 
+// hasNote reports whether a note contains sub.
+func hasNote(notes []string, sub string) bool {
+	for _, n := range notes {
+		if strings.Contains(n, sub) {
+			return true
+		}
+	}
+	return false
+}
+
 func wantIn(t *testing.T, res Result, parts ...string) {
 	t.Helper()
 	for _, p := range parts {
@@ -55,7 +65,7 @@ func wantIn(t *testing.T, res Result, parts ...string) {
 
 func TestNucleiTitleAndBody(t *testing.T) {
 	res := nucleiFor(t, specFamily)
-	if res.Fidelity != Exact || res.TemplateID != "athar-t" {
+	if res.Fidelity != Approximate || res.TemplateID != "athar-t" {
 		t.Errorf("fidelity %s, id %q", res.Fidelity, res.TemplateID)
 	}
 	wantIn(t, res,
@@ -64,7 +74,8 @@ func TestNucleiTitleAndBody(t *testing.T) {
 		`regex("(?is)Autonomous Penetration Testing Console", trim_prefix(title, "=")) && regex("(?is)/function/tasks", body)`,
 		"name: title\n        internal: true",
 		`? "=" + trim_space(`, `: "="'`,
-		"# Fidelity: exact\n",
+		"# Fidelity: approximate\n",
+		"# Note: "+nucleiBodyTextNote+"\n",
 	)
 	if strings.Contains(res.Template, "req-condition") {
 		t.Error("one request needs no req-condition")
@@ -101,7 +112,7 @@ filter:
 condition: selection and not filter
 `)
 	wantIn(t, res, `regex("(?is)^Console$", trim_prefix(title, "=")) && !regex("(?mi)^x-powered-by: nginx", header)`)
-	if res.Fidelity != Exact || strings.Contains(res.Template, "variables:") {
+	if res.Fidelity != Approximate || strings.Contains(res.Template, "variables:") {
 		t.Errorf("fidelity %s; a header must not need a default under variables:\n%s", res.Fidelity, res.Template)
 	}
 }
@@ -109,7 +120,7 @@ condition: selection and not filter
 // An absent field fails every comparison in the scanner, also one that
 // holds for an empty value, and exists tells the two apart.
 func TestNucleiAbsentFields(t *testing.T) {
-	hasTitle := `regex("(?is)<title[^>]*>.*?</title>", body)`
+	hasTitle := `regex("(?is)<title(?:[\\s/][^>]*)?>.*?</title>", body)`
 	for _, c := range []struct{ detection, want string }{
 		{"selection:\n  http.title|re: '^$'\ncondition: selection",
 			`(` + hasTitle + ` && regex("^$", trim_prefix(title, "=")))`},
@@ -260,7 +271,7 @@ selection:
 condition: selection
 `)
 	want := `(regex("(?is)ΟΔΟΣ ΟΔΟΣ", body) || regex("(?is)istanbul", body) || contains(tolower(body), "artex")) && contains(body, "ΟΔΟΣ")`
-	if got := dslOf(t, res); got != want || res.Fidelity != Exact {
+	if got := dslOf(t, res); got != want || res.Fidelity != Approximate {
 		t.Errorf("%s:\n got %s\nwant %s", res.Fidelity, got, want)
 	}
 }
@@ -366,8 +377,8 @@ selection:
   http.headers_raw|contains: 'x=%7B%7Bhost%7D%7D{%7b%7|'
 condition: selection
 `)
-	if res.Fidelity != Exact {
-		t.Errorf("fidelity %s, want exact", res.Fidelity)
+	if res.Fidelity != Approximate {
+		t.Errorf("fidelity %s, want approximate", res.Fidelity)
 	}
 	dsl := nucleiHTTP0(t, res).Matchers[0].DSL[0]
 	for _, want := range []string{
@@ -466,7 +477,7 @@ detection:
 		if err != nil {
 			t.Fatal(err)
 		}
-		if res.Fidelity != Superset || len(res.Notes) == 0 || !strings.Contains(res.Notes[0], "nuclei would expand") {
+		if res.Fidelity != Superset || !hasNote(res.Notes, "nuclei would expand") {
 			t.Errorf("%s: fidelity %s, notes %q", request, res.Fidelity, res.Notes)
 		}
 		if strings.Contains(res.Template, "/a") {
@@ -572,7 +583,7 @@ selection:
   service.banner|contains: 'SSH-2.0'
 condition: selection
 `)
-	if res.Fidelity != Superset || len(res.Notes) == 0 || !strings.Contains(res.Notes[0], "service.banner") {
+	if res.Fidelity != Superset || !hasNote(res.Notes, "service.banner") {
 		t.Errorf("fidelity %s, notes %q", res.Fidelity, res.Notes)
 	}
 	res = nucleiFor(t, `
@@ -650,5 +661,59 @@ func TestNucleiHeadersNetHTTPRewrites(t *testing.T) {
 	}
 	if res = nucleiFor(t, "selection:\n  http.headers.server|contains: 'x'\ncondition: selection\n"); res.Fidelity != Exact {
 		t.Errorf("server: fidelity %s, notes %q", res.Fidelity, res.Notes)
+	}
+}
+
+// fingerprint_hash is searched, so only a whole hash may be converted: a
+// prefix would match unrelated certificates.
+func TestNucleiCertificateHashMustBeWhole(t *testing.T) {
+	sha256 := strings.Repeat("ab", 32)
+	for _, c := range []struct {
+		field, value string
+		ok           bool
+	}{
+		{"tls.cert.sha256", sha256, true},
+		{"tls.cert.sha256", "ab", false},
+		{"tls.cert.sha256", strings.Repeat("zz", 32), false},
+		{"tls.cert.sha1", strings.Repeat("cd", 20), true},
+		{"tls.cert.sha1", sha256, false},
+	} {
+		res := nucleiFor(t, "selection:\n  "+c.field+": '"+c.value+"'\ncondition: selection\n")
+		if c.ok != (res.Template != "") {
+			t.Errorf("%s: %s: fidelity %s, notes %q", c.field, c.value, res.Fidelity, res.Notes)
+		}
+	}
+}
+
+// athar scan doesn't send an unsafe probe; the template doesn't either, so
+// it never writes a second Host header or a credential.
+func TestNucleiDropsUnsafeProbe(t *testing.T) {
+	for _, request := range []string{
+		`{ path: /a, headers: { Host: evil.example } }`,
+		`{ path: /a, headers: { Authorization: 'Basic eDp5' } }`,
+		`{ method: POST, path: /a }`,
+	} {
+		r := parse(t, "t.yml", `
+title: t
+probes:
+  p: { protocol: http, request: `+request+` }
+detection:
+  selection:
+    http.title: 'Console'
+  selection_probe:
+    probe: p
+    http.status_code: 200
+  condition: selection and selection_probe
+`)
+		res, err := Convert(r, nucleiTarget)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if res.Fidelity != Superset || !hasNote(res.Notes, "which is not sent") {
+			t.Errorf("%s: fidelity %s, notes %q", request, res.Fidelity, res.Notes)
+		}
+		if strings.Contains(res.Template, "/a") {
+			t.Errorf("%s: the probe is still requested:\n%s", request, res.Template)
+		}
 	}
 }

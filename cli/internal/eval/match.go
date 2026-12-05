@@ -8,6 +8,9 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	"github.com/Athar-HQ/Athar/cli/internal/fields"
+	"github.com/Athar-HQ/Athar/cli/internal/rule"
 )
 
 // Modifiers from spec section 6. Operators are mutually exclusive; flags combine
@@ -93,8 +96,8 @@ type numberMatcher struct {
 }
 
 func (m numberMatcher) match(v any) bool {
-	f, err := strconv.ParseFloat(toString(v), 64)
-	if err != nil {
+	f, ok := rule.ParseNumber(toString(v))
+	if !ok {
 		return false
 	}
 	switch m.op {
@@ -176,6 +179,11 @@ func compileField(key string, value any) (*fieldMatcher, error) {
 		if _, isList := v.([]any); isList {
 			return nil, fmt.Errorf("%s: value must be a scalar or a list of scalars", key)
 		}
+		if op == "" && !hexv {
+			if err := checkType(m.field, v); err != nil {
+				return nil, fmt.Errorf("%s: %w", key, err)
+			}
+		}
 		vm, err := compileValue(op, toString(v), cased, hexv)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", key, err)
@@ -185,12 +193,34 @@ func compileField(key string, value any) (*fieldMatcher, error) {
 	return m, nil
 }
 
+// checkType rejects an exact value that a typed field can never hold, such
+// as self_signed: yes (a string in YAML 1.2) or status_code: 2xx.
+func checkType(field string, v any) error {
+	switch fields.TypeOf(field) {
+	case fields.Bool:
+		if _, ok := v.(bool); !ok {
+			return fmt.Errorf("%s holds true or false, got %q", field, toString(v))
+		}
+	case fields.Int:
+		switch x := v.(type) {
+		case int, int64, uint64:
+		case string:
+			if _, err := strconv.ParseInt(x, 10, 64); err != nil {
+				return fmt.Errorf("%s holds an integer, got %q", field, x)
+			}
+		default:
+			return fmt.Errorf("%s holds an integer, got %q", field, toString(v))
+		}
+	}
+	return nil
+}
+
 func compileValue(op, val string, cased, hexv bool) (valueMatcher, error) {
 	switch op {
 	case "gt", "gte", "lt", "lte":
-		f, err := strconv.ParseFloat(val, 64)
-		if err != nil {
-			return nil, fmt.Errorf("%s needs a number, got %q", op, val)
+		f, ok := rule.ParseNumber(val)
+		if !ok {
+			return nil, fmt.Errorf("%s needs a finite decimal number, got %q", op, val)
 		}
 		return numberMatcher{op, f}, nil
 	case "cidr":
@@ -202,7 +232,7 @@ func compileValue(op, val string, cased, hexv bool) (valueMatcher, error) {
 	case "re":
 		// As in Sigma, the expression is used as written: case-sensitive
 		// unless it sets (?i) itself.
-		re, err := regexp.Compile(val)
+		re, err := rule.CompileRegex(val)
 		if err != nil {
 			return nil, err
 		}
