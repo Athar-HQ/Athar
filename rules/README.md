@@ -227,6 +227,7 @@ rules/
 │   ├── pywssocks_page_nov26.yml                    Pywssocks server page
 │   ├── responder_smb_nov26.yml                     Responder SMB server GUID
 │   ├── reverse_ssh_cert_nov26.yml                  reverse_ssh certificate
+│   ├── rogue_jndi_ldap_reference_dec26.yml         Rogue JNDI LDAP payload reference (active, -probes)
 │   ├── spiderfoot_favicon_nov26.yml                SpiderFoot icon, MurmurHash3
 │   ├── spiderfoot_favicon_sha256_nov26.yml         SpiderFoot icon, SHA-256
 │   ├── spiderfoot_title_nov26.yml                  SpiderFoot web interface title, with version
