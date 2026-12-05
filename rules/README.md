@@ -12,11 +12,16 @@ rules/
 │   ├── agent_zero_web_dec26.yml                    Agent Zero console and login page
 │   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
+│   ├── comfyui_title_dec26.yml                     ComfyUI frontend title
+│   ├── flowise_title_dec26.yml                     Flowise console title
 │   ├── gradio_config_nov26.yml                     Gradio application, with version
 │   ├── hermes_agent_web_dec26.yml                  Hermes Agent web interface
 │   ├── jupyter_redirect_nov26.yml                  Jupyter server redirect
+│   ├── langflow_title_dec26.yml                    Langflow frontend title
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
+│   ├── ollama_body_dec26.yml                       Ollama root response body
+│   ├── open_webui_title_dec26.yml                  Open WebUI frontend title
 │   ├── optuna_dashboard_nov26.yml                  Optuna Dashboard, redirect and probed title
 │   ├── phoenix_version_header_nov26.yml            Arize Phoenix version header
 │   ├── qdrant_root_nov26.yml                       Qdrant root document, with version
@@ -175,9 +180,9 @@ rules/
 │   ├── aof_cairn_body_nov26.yml                    Cairn upstream console
 │   ├── aof_cairn_cert_nov26.yml                    the fork's certificate, common name
 │   ├── aof_cairn_cert_org_nov26.yml                the fork's certificate, organisation
-│   ├── aof_cairn_public_page_dec26.yml                 Cairn English Console
-│   ├── aof_cairn_stock_icon_dec26.yml                  Cairn Favicon
-│   ├── aof_clearwing_public_page_dec26.yml             Clearwing Web Interface
+│   ├── aof_cairn_public_page_dec26.yml             Cairn English Console
+│   ├── aof_cairn_stock_icon_dec26.yml              Cairn Favicon
+│   ├── aof_clearwing_public_page_dec26.yml         Clearwing Web Interface
 │   ├── aof_cyber_harness_nov26.yml                 cyber-harness workbench title and theme key
 │   ├── aof_chufeng_agent_core_web_dec26.yml        Chufeng Agent Core web interface
 │   ├── aof_cyberstrike_web_dec26.yml               CyberStrike web interface
@@ -190,24 +195,24 @@ rules/
 │   ├── aof_deepaudit_nov26.yml                     DeepAudit title
 │   ├── aof_deepaudit_favicon_nov26.yml             favicon, MurmurHash3
 │   ├── aof_deepaudit_favicon_sha256_nov26.yml      favicon, SHA-256
-│   ├── aof_hexstrike_ai_document_dec26.yml             HexStrike AI Tools API (opt-in)
+│   ├── aof_hexstrike_ai_document_dec26.yml         HexStrike AI Tools API (opt-in)
 │   ├── aof_jiutouniao_web_dec26.yml                Jiutouniao web interface
-│   ├── aof_kestrel_agent_public_page_dec26.yml         Kestrel Agent Dashboard
+│   ├── aof_kestrel_agent_public_page_dec26.yml     Kestrel Agent Dashboard
 │   ├── aof_luan1aoagent_nov26.yml                  LuaN1aoAgent workbench title
 │   ├── aof_mergen_mcp_nov26.yml                    Mergen MCP dashboard title
 │   ├── aof_muteki_web_dec26.yml                    Muteki web interface
-│   ├── aof_neurosploit_public_page_dec26.yml           NeuroSploit Web Interface
-│   ├── aof_neurosploit_stock_icon_dec26.yml            NeuroSploit Favicon
+│   ├── aof_neurosploit_public_page_dec26.yml       NeuroSploit Web Interface
+│   ├── aof_neurosploit_stock_icon_dec26.yml        NeuroSploit Favicon
 │   ├── aof_nyxstrike_nov26.yml                     NyxStrike dashboard title
 │   ├── aof_open_kritt_nov26.yml                    open-kritt workspace title
 │   ├── aof_pentagi_cert_nov26.yml                  default certificate, issuer
 │   ├── aof_pentagi_cert_san_nov26.yml              default certificate, DNS name
 │   ├── aof_pentagi_favicon_nov26.yml               favicons, MurmurHash3
 │   ├── aof_pentagi_favicon_sha256_nov26.yml        favicons, SHA-256
-│   ├── aof_pentagi_public_page_dec26.yml               PentAGI Web Interface
-│   ├── aof_pentest_ai_document_dec26.yml               Pentest-AI Dashboard (opt-in)
-│   ├── aof_pentest_copilot_local_ui_dec26.yml          Pentest Copilot Local Frontend
-│   ├── aof_pentest_swarm_local_deck_dec26.yml          Pentest Swarm AI Local Operations Deck
+│   ├── aof_pentagi_public_page_dec26.yml           PentAGI Web Interface
+│   ├── aof_pentest_ai_document_dec26.yml           Pentest-AI Dashboard (opt-in)
+│   ├── aof_pentest_copilot_local_ui_dec26.yml      Pentest Copilot Local Frontend
+│   ├── aof_pentest_swarm_local_deck_dec26.yml      Pentest Swarm AI Local Operations Deck
 │   ├── aof_pentestcode_nov26.yml                   PentestCode web interface title
 │   ├── aof_redamon_nov26.yml                       RedAmon title
 │   ├── aof_redamon_favicon_nov26.yml               favicons, MurmurHash3
@@ -220,8 +225,8 @@ rules/
 │   ├── aof_strix_favicon_sha256_nov26.yml          viewer icon, SHA-256
 │   ├── aof_strix_server_nov26.yml                  viewer Server header
 │   ├── aof_t3mp3st_web_dec26.yml                   T3MP3ST web interface
-│   ├── aof_vulnclaw_installed_ui_dec26.yml             VulnClaw Installed Web UI
-│   ├── aof_vulnclaw_public_page_dec26.yml              VulnClaw Web Interface
+│   ├── aof_vulnclaw_installed_ui_dec26.yml         VulnClaw Installed Web UI
+│   ├── aof_vulnclaw_public_page_dec26.yml          VulnClaw Web Interface
 │   ├── aof_vulnerator_ai_web_dec26.yml             Vulnerator AI web interface
 │   ├── aof_vulnhunter_body_nov26.yml               VulnHunter body mention
 │   ├── aof_vulnhunter_favicon_nov26.yml            VulnHunter favicon
@@ -232,6 +237,8 @@ rules/
 │   ├── aof_z3r0_web_dec26.yml                      Z3r0 web interface
 │   ├── beef_imitation_page_dec26.yml               BeEF hook server imitation page (Apache or IIS)
 │   ├── beef_login_page_dec26.yml                   BeEF admin login page (active, -probes)
+│   ├── bloodhound_login_page_dec26.yml             BloodHound CE login page (active, -probes)
+│   ├── bloodhound_redirect_dec26.yml               BloodHound CE root redirect with default security policy
 │   ├── burp_collaborator_server_nov26.yml          Burp Collaborator server header
 │   ├── chisel_cert_dec26.yml                       Chisel certificate names
 │   ├── chisel_server_nov26.yml                     Chisel server, health and version endpoints
@@ -256,6 +263,7 @@ rules/
 │   ├── pywssocks_page_nov26.yml                    Pywssocks server page
 │   ├── responder_smb_nov26.yml                     Responder SMB server GUID
 │   ├── reverse_ssh_cert_nov26.yml                  reverse_ssh certificate
+│   ├── rogue_jndi_ldap_reference_dec26.yml         Rogue JNDI LDAP payload reference (active, -probes)
 │   ├── snitchdns_page_dec26.yml                    SnitchDNS web interface
 │   ├── spiderfoot_favicon_nov26.yml                SpiderFoot icon, MurmurHash3
 │   ├── spiderfoot_favicon_sha256_nov26.yml         SpiderFoot icon, SHA-256
