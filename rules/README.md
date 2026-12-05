@@ -299,6 +299,23 @@ rules/
 
 Create a category folder when its first rule arrives.
 
+## Tags
+
+Besides `category.<category>` and the ATT&CK tags, rules carry plain tags that say what kind of thing a product is. They are free text for filtering, not a controlled list, but use the ones that exist before adding a new one. In `offensive-tool`, where most rules are, these are in use:
+
+| Tag | Used for |
+| --- | --- |
+| `aof` | Agentic offensive frameworks: AI-driven penetration testing consoles |
+| `security-tool` | Every other offensive or dual-use security tool; add one of the tags below |
+| `tunnel` | Tunnels and reverse proxies used to reach hosts behind NAT (frp, nps, Chisel, wstunnel, Ligolo-ng) |
+| `proxy` | Plain proxy servers (3proxy) |
+| `intercepting-proxy` | Proxies that record and replay traffic (mitmproxy, Hetty) |
+| `file-server` | Servers for staging payloads and collecting files (goshs, updog, uploadserver, pwndrop) |
+| `recon` | Reconnaissance tools with a web interface (SpiderFoot, gowitness) |
+| `exploitation` | Exploitation tools with a remote interface (sqlmap API) |
+| `oast` | Out-of-band interaction servers (Interactsh, Burp Collaborator) |
+| `credential-access` | Tools that capture credentials (Responder) |
+
 ## File names
 
 - Lowercase, words separated by underscores, extension `.yml`.
