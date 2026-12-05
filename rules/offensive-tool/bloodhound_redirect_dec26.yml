@@ -1,7 +1,7 @@
-title: Offensive Tool - BloodHound CE root redirect
+title: Offensive Tool - BloodHound CE Root Redirect
 id: 4762a14f-f9a0-4ff5-93c1-d5ef427d085f
 related:
-  - id: 19073ae0-c74c-4647-a0b6-ca3a8814571a   # Offensive Tool - BloodHound CE login page
+  - id: 19073ae0-c74c-4647-a0b6-ca3a8814571a   # Offensive Tool - BloodHound CE Login Page
     type: similar
 status: experimental
 description: |
@@ -15,9 +15,10 @@ description: |
   with extra policy sources is not covered.
 references:
   - https://github.com/SpecterOps/BloodHound
-  - https://github.com/SpecterOps/BloodHound/blob/main/cmd/api/src/bootstrap/server.go
+  - https://github.com/SpecterOps/BloodHound/blob/53390eb902a0a2040c9aa2fceab5197d0217d388/cmd/api/src/bootstrap/server.go#L40
 author: Hamed Khavari
 date: 2026-12-05
+modified: 2026-12-05
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -27,7 +28,6 @@ tags:
 target:
   protocol: http
   tls: auto
-  ports: [8080]   # the port of the official Docker Compose setup
 detection:
   selection_redirect:
     http.status_code: 301

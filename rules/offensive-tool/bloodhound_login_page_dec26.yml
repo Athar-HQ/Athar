@@ -1,7 +1,7 @@
-title: Offensive Tool - BloodHound CE login page
+title: Offensive Tool - BloodHound CE Login Page
 id: 19073ae0-c74c-4647-a0b6-ca3a8814571a
 related:
-  - id: 4762a14f-f9a0-4ff5-93c1-d5ef427d085f   # Offensive Tool - BloodHound CE root redirect
+  - id: 4762a14f-f9a0-4ff5-93c1-d5ef427d085f   # Offensive Tool - BloodHound CE Root Redirect
     type: similar
 status: experimental
 description: |
@@ -12,9 +12,10 @@ description: |
   rule fetches the page with its own probe and only works in active scans.
 references:
   - https://github.com/SpecterOps/BloodHound
-  - https://github.com/SpecterOps/BloodHound/blob/main/cmd/ui/index.html
+  - https://github.com/SpecterOps/BloodHound/blob/53390eb902a0a2040c9aa2fceab5197d0217d388/cmd/ui/index.html#L26-L27
 author: Hamed Khavari
 date: 2026-12-05
+modified: 2026-12-05
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -24,7 +25,6 @@ tags:
 target:
   protocol: http
   tls: auto
-  ports: [8080]   # the port of the official Docker Compose setup
 probes:
   bloodhound_login:
     protocol: http
