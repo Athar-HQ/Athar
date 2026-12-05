@@ -9,6 +9,7 @@ One folder per category, using the controlled category list from the spec:
 ```text
 rules/
 ├── ai-infrastructure/
+│   ├── agent_zero_web_dec26.yml                    Agent Zero console and login page
 │   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
 │   ├── gradio_config_nov26.yml                     Gradio application, with version
@@ -61,6 +62,7 @@ rules/
 │   ├── hardhatc2_interface_dec26.yml               HardHatC2 web interface
 │   ├── havoc_page_nov26.yml                        Havoc X-Havoc response header
 │   ├── hypeagent_cert_nov26.yml                    HypeAgent C2 certificate
+│   ├── incalmo_api_root_dec26.yml                  Incalmo C2 API root response
 │   ├── l3mon_manager_login_dec26.yml                   L3MON Manager login page (opt-in)
 │   ├── l3mon_manager_title_dec26.yml                   L3MON Manager panel title
 │   ├── lapdogs_shortleash_cert_dec26.yml           LapDogs ShortLeash TLS certificate
@@ -156,7 +158,7 @@ rules/
 │   ├── aof_artex_artex_favicon_nov26.yml           ARTEX favicon
 │   ├── aof_artex_artex_nov26.yml                   ARTEX variant
 │   ├── aof_artex_tls_issuer_dec26.yml              ARTEX TLS issuer or reported leaf certificate
-│   ├── aof_artex_basic_auth_nov26.yml              ARTEX behind Basic auth
+│   ├── aof_artex_basic_auth_nov26.yml              ARTEX access gateway realm or server header
 │   ├── aof_artex_frontend_files_nov26.yml          SHA-256 of the family's frontend stylesheets
 │   ├── aof_artex_llm_console_nov26.yml             LLM-driven console phrase
 │   ├── aof_artex_opx_nov26.yml                     OPX rebrand with an operations console title
@@ -225,7 +227,7 @@ rules/
 │   ├── aof_vulnhunter_favicon_nov26.yml            VulnHunter favicon
 │   ├── aof_vulnhunter_title_nov26.yml              VulnHunter title and body
 │   ├── aof_wormxgpt_web_dec26.yml                  WormXGPT web interface
-│   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title
+│   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title or theme key and favicon
 │   ├── 3proxy_admin_title_nov26.yml                3proxy web administration page title
 │   ├── aof_z3r0_web_dec26.yml                      Z3r0 web interface
 │   ├── beef_imitation_page_dec26.yml               BeEF hook server imitation page (Apache or IIS)

@@ -12,12 +12,14 @@ description: |
   ships the same favicon, and the ScopeWeaver rule covers it. The favicon hash
   is the one the published variant hunt excludes as the original.
   Three additional ARTEX-branded console titles match exactly as reported by Hunt.io.
+  The Censys-reported ARTEX v2 workbench title also matches exactly.
 references:
+  - https://censys.com/blog/artex-agentic-asbestos/
   - https://hunt.io/blog/artex-south-korea-bank-infrastructure
   - https://x.com/MalGamy12/status/2115089738403037207
 author: Gameel Ali (@MalGamy12)
 date: 2026-11-24
-modified: 2026-12-04
+modified: 2026-12-05
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -37,6 +39,7 @@ detection:
         - 'Консоль автономного пентеста'
         - '自律型ペネトレーションテストコンソール'
     - http.title:
+        - 'ARTEX v2 · Agent Security Workbench'
         - 'ARTEX - Autonomous security assessment console'
         - 'ARTEX - 自律型ペネトレーションテスト管理画面'
         - 'ARTEX - Bảng điều khiển kiểm thử xâm nhập tự động'
@@ -55,6 +58,14 @@ confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
 tests:
+  - name: Censys ARTEX v2 title
+    expect: match
+    response:
+      http.title: ARTEX v2 · Agent Security Workbench
+  - name: Different product workbench
+    expect: no_match
+    response:
+      http.title: Example · Agent Security Workbench
   - name: Hunt.io English console title
     expect: match
     response:

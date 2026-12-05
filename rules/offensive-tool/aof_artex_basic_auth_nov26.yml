@@ -1,21 +1,20 @@
-title: Agentic Offensive Framework - ARTEX (Basic auth)
+title: Agentic Offensive Framework - ARTEX access gateway
 id: 5607d053-741c-4d83-9b38-5b3d48e91f45
 related:
   - id: 0536c409-98ed-4d1d-8e07-7c80b39a4f53   # Agentic Offensive Framework - ARTEX
     type: similar
 status: experimental
 description: |
-  Detects ARTEX deployments that protect the console with HTTP Basic
-  authentication by the WWW-Authenticate header 'Basic realm="ARTEX",
-  charset="UTF-8"' on the 401 response. Neither the console title nor its
-  route is visible, so the family and ARTEX rules can't match. The realm is
-  the only signal, which is why confidence is medium: another product could
-  use the same realm name.
+  Detects an ARTEX access gateway by its original ARTEX Basic authentication
+  challenge, a 401 challenge with the ARTEX Gateway realm, or the artex-
+  authd server header.
 references:
+  - https://scanmalware.com/blog/agentic-hacking-frameworks
+  - https://scanmalware.com/h/328
   - https://magnify.modat.io/search?query=same_service(protocol%3D%22http%22+transport%3D%22tcp%22+http.headers%3D%22Www-Authenticate%3A+Basic+realm%3D%5C%22ARTEX%5C%22%2C+charset%3D%5C%22UTF-8%5C%22%22)&page=1&page_size=10&level=hosts
 author: Florian Roth
 date: 2026-11-25
-modified: 2026-11-29
+modified: 2026-12-05
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -28,7 +27,12 @@ target:
 detection:
   selection_realm:
     http.headers.www-authenticate: 'Basic realm="ARTEX", charset="UTF-8"'
-  condition: selection_realm
+  selection_gateway:
+    http.status_code: 401
+    http.headers.www-authenticate|re: '^Basic[[:space:]]+realm="ARTEX Gateway"([[:space:]]*,|[[:space:]]*$)'
+  selection_server:
+    http.headers.server: artex-authd
+  condition: selection_realm or selection_gateway or selection_server
 identifies:
   product: ARTEX
   family: artex
@@ -37,6 +41,30 @@ confidence: medium
 falsepositives:
   - Other software that uses "ARTEX" as its Basic auth realm
 tests:
+  # Header fixtures reconstructed from the published markers.
+  - name: Reported gateway realm
+    expect: match
+    response:
+      http.status_code: 401
+      http.headers.www-authenticate: Basic realm="ARTEX Gateway"
+  - name: Gateway realm with charset
+    expect: match
+    response:
+      http.status_code: 401
+      http.headers.www-authenticate: Basic realm="ARTEX Gateway", charset="UTF-8"
+  - name: Reported access server
+    expect: match
+    response:
+      http.headers.server: artex-authd
+  - name: Similar realm
+    expect: no_match
+    response:
+      http.status_code: 401
+      http.headers.www-authenticate: Basic realm="ARTEX Gateway Training"
+  - name: Similar server
+    expect: no_match
+    response:
+      http.headers.server: artex-authd-proxy
   # Minimal samples built from the published header, not captured responses.
   - name: ARTEX realm
     expect: match
