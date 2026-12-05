@@ -464,3 +464,43 @@ func TestProbeUnsafe(t *testing.T) {
 		t.Errorf("Check: no error for a path with a line break: %v", Check(r))
 	}
 }
+
+func TestCheckConventions(t *testing.T) {
+	tests := []struct {
+		name          string
+		replace, with string
+		want          string // substring of the one warning; empty for none
+	}{
+		{"description that says what it detects", "status: experimental", "status: experimental\ndescription: |\n  Detects the example server by its title.", ""},
+		{"description that starts otherwise", "status: experimental", "status: experimental\ndescription: The example server, an open-source tool.", `start with "Detects "`},
+		{"no description", "", "", ""},
+		{"path with a bare question mark", "http.title: Example", "http.headers.location: '/login?next=%2F'", "unescaped ?"},
+		{"URL with a bare question mark", "http.title: Example", "http.headers.location: 'https://example.org/watch?v=1'", "unescaped ?"},
+		{"bare question mark in a list", "http.title: Example", "http.headers.location:\n      - '/tree'\n      - '/lab?'", `"/lab?"`},
+		{"escaped question mark", "http.title: Example", `http.headers.location: '/login\?next=%2F'`, ""},
+		{"escaped backslash, then a bare question mark", "http.title: Example", `http.headers.location: '/a\\?b'`, "unescaped ?"},
+		{"question mark in a regular expression", "http.title: Example", "http.headers.location|re: '^/login?next'", ""},
+		{"question mark in plain text", "http.title: Example", "http.title: 'What is this?'", ""},
+		{"question mark after a space", "http.title: Example", "http.body|contains: '/help is it there?'", ""},
+	}
+	for _, tc := range tests {
+		src := validRule
+		if tc.replace != "" {
+			if !strings.Contains(src, tc.replace) {
+				t.Fatalf("%s: validRule lacks %q", tc.name, tc.replace)
+			}
+			src = strings.Replace(src, tc.replace, tc.with, 1)
+		}
+		r, err := Parse([]byte(src), "x.yml")
+		if err != nil {
+			t.Fatalf("%s: %v", tc.name, err)
+		}
+		p := Check(r)
+		switch {
+		case tc.want == "" && len(p) != 0:
+			t.Errorf("%s: unexpected problems: %v", tc.name, p)
+		case tc.want != "" && (len(p) != 1 || p[0].Severity != Warning || !strings.Contains(p[0].Msg, tc.want)):
+			t.Errorf("%s: got %v, want one warning with %q", tc.name, p, tc.want)
+		}
+	}
+}

@@ -311,9 +311,11 @@ Create a category folder when its first rule arrives.
 - [ ] `id` is a fresh UUIDv4. Published ids never change.
 - [ ] `status: experimental` for new rules.
 - [ ] `author` credits you the way you want: rules are licensed under the [DRL 1.1](../LICENSE.Detection.Rules.md), which requires everyone who shares the rule or reports its matches to keep it.
+- [ ] `description` starts with "Detects" and says what the rule matches and where the signal comes from.
 - [ ] `references` point to the public source of the hunt.
 - [ ] At least one `match` test and one `no_match` test. The negative test should be a near miss (similar title, generic page), not random text.
 - [ ] No engine syntax outside `native`. Detection uses taxonomy fields only.
+- [ ] A literal `?` or `*` in a value is written `\?` or `\*`: unescaped they are Sigma's wildcards, so `/login?next=` also matches `/loginXnext=`.
 - [ ] Baseline probe only, unless the service can't be identified without a custom probe or the rule checks the hash of a file the page loads. Custom probes use GET, HEAD or OPTIONS, no credentials, no payloads, and tests give their responses under `probes`.
 - [ ] `confidence` reflects how likely a match is really this service and not something that looks like it.
 - [ ] If you ran the query on a search engine, the engine, date and hit count are in the pull request description, not in the rule.
@@ -329,7 +331,8 @@ title: <Product or family name>
 id: <uuidv4>
 status: experimental
 description: |
-  <What the service is and why the fingerprint works.>
+  Detects <product> by <the signal the rule matches>. <Where the signal comes
+  from, and what does not match.>
 references:
   - <public source of the hunt>
 author: <Name (@handle)>
