@@ -1,4 +1,4 @@
-title: Offensive Tool - Rogue JNDI LDAP reference
+title: Offensive Tool - Rogue JNDI LDAP Reference
 id: 48a8b2dd-1fd0-463e-896f-ac7e8aec9848
 status: experimental
 description: |
@@ -14,9 +14,10 @@ description: |
   built-in server and is not distinctive.
 references:
   - https://github.com/veracode-research/rogue-jndi
-  - https://github.com/veracode-research/rogue-jndi/blob/master/src/main/java/artsploit/controllers/RemoteReference.java
+  - https://github.com/veracode-research/rogue-jndi/blob/1aa5a5dfc09bfcd7dd50c617a6cd79167d5248d6/src/main/java/artsploit/controllers/RemoteReference.java#L33-L36
 author: Hamed Khavari
 date: 2026-12-05
+modified: 2026-12-05
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -26,7 +27,6 @@ tags:
 target:
   protocol: tcp
   tls: none
-  ports: [1389]   # Rogue JNDI's default LDAP port
 probes:
   ldap_root_dse_search:
     protocol: tcp
