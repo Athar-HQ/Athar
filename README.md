@@ -113,6 +113,7 @@ One rule matches **one service**: one IP address and one port. Fingerprints that
 .
 ├── README.md               this file
 ├── AGENTS.md               instructions for AI agents (CLAUDE.md points to it)
+├── LICENSE                 MIT License for the CLI, the spec and the docs
 ├── LICENSE.Detection.Rules.md  Detection Rule License 1.1 for the rules
 ├── spec/
 │   └── athar-spec.md       the rule format (normative)
@@ -387,4 +388,4 @@ You don't have to write the YAML by hand. Most hunts start as a FOFA, Shodan, Ce
 
 The rules in [rules/](rules/) are licensed under the [Detection Rule License (DRL) 1.1](LICENSE.Detection.Rules.md), the licence of the Sigma rules. Anyone may use, change and share them, commercially too. Whoever shares a rule keeps its `author`, a link to the rule and the licence; whoever reports matches of a rule names its author in those messages.
 
-The licence for the CLI, the specification and the documentation is not decided yet; see [docs/decisions.md](docs/decisions.md#open).
+Everything else (the CLI, the specification and the documentation) is under the [MIT License](LICENSE).
