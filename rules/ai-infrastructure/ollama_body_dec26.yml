@@ -1,21 +1,19 @@
-title: Ollama inference server
+title: AI Infrastructure - Ollama Root Response
 id: 6ed497ce-494a-4e71-a673-c2c45907f24c
 status: experimental
 description: |
-  Ollama exposes a local HTTP API for running LLMs. A GET / request to the
-  default port returns the plain-text body "Ollama is running", which
-  identifies the service.
+  Detects the Ollama inference server, a local HTTP API for running LLMs, by
+  its answer to GET /: the plain-text body "Ollama is running".
 references:
   - https://github.com/ollama/ollama/blob/e0e730131950d51c7a75b4381237212d9d1652e1/server/routes.go#L2432
 author: Marco Pedrinazzi (@pedrinazziM)
 date: 2026-12-04
+modified: 2026-12-05
 tags:
   - category.ai-infrastructure
 target:
   protocol: http
   tls: auto
-  ports:
-    - 11434
 detection:
   selection_body:
     http.body: 'Ollama is running'
