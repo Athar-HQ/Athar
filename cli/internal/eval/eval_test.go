@@ -227,7 +227,14 @@ func TestCompileErrors(t *testing.T) {
 		{"sel:\n  http.headers.Server: x\ncondition: sel", "", "unknown field"},
 		{"sel:\n  http.title|wildcard: x\ncondition: sel", "", "unknown modifier"},
 		{"sel:\n  http.title|contains|startswith: x\ncondition: sel", "", "can't be combined"},
-		{"sel:\n  http.status_code|gt: abc\ncondition: sel", "", "needs a number"},
+		{"sel:\n  http.status_code|gt: abc\ncondition: sel", "", "needs a finite decimal number"},
+		{"sel:\n  http.status_code|gt: 0x1p4\ncondition: sel", "", "needs a finite decimal number"},
+		{"sel:\n  http.status_code|gt: 0x_1p4\ncondition: sel", "", "needs a finite decimal number"},
+		{"sel:\n  http.status_code|lt: .inf\ncondition: sel", "", "needs a finite decimal number"},
+		{"sel:\n  http.status_code|gt: -.inf\ncondition: sel", "", "needs a finite decimal number"},
+		{"sel:\n  http.status_code|gt: .nan\ncondition: sel", "", "needs a finite decimal number"},
+		{"sel:\n  http.body|re: '[\\s\\S]{1000}x'\ncondition: sel", "", "repeats up to 1000"},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    regex: '(?:a{20}){20}'\n", "repeats up to 400"},
 		{"sel:\n  http.title|re: '(unclosed'\ncondition: sel", "", "missing closing"},
 		{"sel:\n  http.title|exists: yes please\ncondition: sel", "", "exists takes true or false"},
 		{"sel:\n  service.banner|hex: zz\ncondition: sel", "", "invalid hex"},
@@ -235,7 +242,14 @@ func TestCompileErrors(t *testing.T) {
 		{"sel:\n  http.title: []\ncondition: sel", "", "empty value list"},
 		{"sel:\n  - http.title: x\n  - plain\ncondition: sel", "", "can't also contain plain values"},
 		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.title\n", "needs a regex or a jsonpath"},
-		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: $.a[0]\n", "only dotted paths"},
+		{"sel:\n  tls.cert.self_signed: yes\ncondition: sel", "", "holds true or false, got \"yes\""},
+		{"sel:\n  tls.cert.self_signed: [true, 'no']\ncondition: sel", "", "holds true or false"},
+		{"sel:\n  http.status_code: 2xx\ncondition: sel", "", "holds an integer, got \"2xx\""},
+		{"sel:\n  http.favicon.mmh3: 1.5\ncondition: sel", "", "holds an integer"},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: $.a[0]\n", "key \"a[0]\""},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: '$.a|env'\n", "key \"a|env\""},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: '$.a..b'\n", "key \"\""},
+		{"sel:\n  http.title: x\ncondition: sel", "extract:\n  v:\n    field: http.body\n    jsonpath: 'a.b'\n", "only dotted paths"},
 	}
 	for _, tt := range tests {
 		_, _, err := compileErr(tt.det, tt.extra)
@@ -414,5 +428,66 @@ func TestRunTestsValuesAsWritten(t *testing.T) {
 		if !r.Passed {
 			t.Errorf("test %q failed: %s", r.Name, r.Detail)
 		}
+	}
+}
+
+// An optional group that took no part in the match extracts nothing, and the
+// next value of a list field is tried.
+func TestExtractSkipsUnsetGroup(t *testing.T) {
+	c := compile(t, "sel:\n  http.title|exists: true\ncondition: sel",
+		"extract:",
+		"  version:",
+		"    field: http.headers.server",
+		`    regex: '^nginx(?:/(?P<version>[\d.]+))?'`,
+	)
+	res := c.Eval(baseline(Fields{"http.title": "x", "http.headers.server": "nginx"}))
+	if v, ok := res.Extracted["version"]; ok {
+		t.Errorf("extracted %q from an unset group", v)
+	}
+	res = c.Eval(baseline(Fields{"http.title": "x", "http.headers.server": []any{"nginx", "nginx/1.25.3"}}))
+	if res.Extracted["version"] != "1.25.3" {
+		t.Errorf("extracted %v, want version 1.25.3", res.Extracted)
+	}
+}
+
+// Values a typed field can hold still compile, quoted or not.
+func TestTypedFieldValues(t *testing.T) {
+	for _, d := range []string{
+		"sel:\n  tls.cert.self_signed: false\ncondition: sel",
+		"sel:\n  http.status_code: [200, '404']\ncondition: sel",
+		"sel:\n  http.favicon.mmh3: -576220750\ncondition: sel",
+		"sel:\n  http.status_code|startswith: 2\ncondition: sel",
+		"sel:\n  x-fofa.status_code: 2xx\ncondition: sel",
+	} {
+		if _, _, err := compileErr(d); err != nil {
+			t.Errorf("%q: %v", d, err)
+		}
+	}
+}
+
+// A test may carry x-<engine>. fields for the converters, but its outcome
+// must not depend on them: a scan never fills them.
+func TestRunTestsEngineFields(t *testing.T) {
+	c := compile(t, "sel_app:\n  x-fofa.app: NKW\nsel_title:\n  http.title|contains: Console\ncondition: sel_app or sel_title",
+		"tests:",
+		"  - name: title alone",
+		"    expect: match",
+		"    response: { http.title: 'NKW Console', x-fofa.app: NKW }",
+		"  - name: app alone",
+		"    expect: match",
+		"    response: { http.title: 'Login', x-fofa.app: NKW }",
+		"  - name: neither",
+		"    expect: no_match",
+		"    response: { http.title: 'Login', x-fofa.app: Other }",
+	)
+	res := c.RunTests()
+	want := []bool{true, false, true}
+	for i, r := range res {
+		if r.Passed != want[i] {
+			t.Errorf("test %q: passed = %v, want %v (%s)", r.Name, r.Passed, want[i], r.Detail)
+		}
+	}
+	if !strings.Contains(res[1].Detail, "x-<engine>. fields") {
+		t.Errorf("detail = %q", res[1].Detail)
 	}
 }

@@ -1026,3 +1026,26 @@ func testCert(t *testing.T, resp map[string]any) (tls.Certificate, bool) {
 	}
 	return tls.Certificate{Certificate: [][]byte{der}, PrivateKey: key}, true
 }
+
+// TestNucleiTitleNeedsTagEnd: <titlefoo> is not a <title> element.
+func TestNucleiTitleNeedsTagEnd(t *testing.T) {
+	bin := nucleiBin(t)
+	r := parse(t, "title_tag_end.yml", `
+title: Real panel
+id: 30000000-0000-4000-8000-000000000006
+target: {protocol: http}
+detection:
+  selection_title:
+    http.title: 'Real'
+  condition: selection_title
+confidence: low
+tests:
+  - name: titlefoo before the title
+    expect: match
+    raw: "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n<html><head><titlefoo>Fake</titlefoo><title data-x=1>Real</title></head></html>"
+  - name: only titlefoo
+    expect: no_match
+    raw: "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n<html><head><titlefoo>Real</titlefoo></head></html>"
+`)
+	nucleiCheck(t, bin, []*rule.Rule{r}, nil, true)
+}

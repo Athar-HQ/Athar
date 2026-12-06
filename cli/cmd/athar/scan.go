@@ -128,15 +128,16 @@ func cmdScan(args []string, stdout, stderr io.Writer) int {
 		portList = probe.MergePorts(lists...)
 	}
 
-	// Output.
+	// Output. A file is closed below, where a failed close is reported.
 	var out io.Writer = stdout
+	var outF *os.File
 	if *outFile != "" {
 		f, err := os.Create(*outFile)
 		if err != nil {
 			return fail("%v", err)
 		}
 		defer f.Close()
-		out = f
+		out, outF = f, f
 	}
 
 	opts := scan.Options{
@@ -190,6 +191,15 @@ func cmdScan(args []string, stdout, stderr io.Writer) int {
 	fmt.Fprintf(stderr, "%s %s, %s, %d open, %s in %s%s\n",
 		ce.Bold("athar scan:"), plural(st.Hosts, "host"), plural(st.Checks, "check"), st.Open, found,
 		st.Elapsed.Round(100*time.Millisecond), status)
+	writeErr := st.WriteErr
+	if outF != nil {
+		if err := outF.Close(); err != nil && writeErr == nil {
+			writeErr = err
+		}
+	}
+	if writeErr != nil {
+		return fail("writing results: %v", writeErr)
+	}
 	if st.Interrupted {
 		return exitUsage
 	}

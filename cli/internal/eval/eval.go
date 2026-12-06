@@ -323,7 +323,7 @@ func compileExtract(name string, x rule.Extract) (extractor, error) {
 	case x.Regex != "" && x.JSONPath != "":
 		return e, fmt.Errorf("use either regex or jsonpath, not both")
 	case x.Regex != "":
-		re, err := regexp.Compile(x.Regex)
+		re, err := rule.CompileRegex(x.Regex)
 		if err != nil {
 			return e, err
 		}
@@ -335,11 +335,11 @@ func compileExtract(name string, x rule.Extract) (extractor, error) {
 			e.group = min(1, re.NumSubexp())
 		}
 	case x.JSONPath != "":
-		rest, ok := strings.CutPrefix(x.JSONPath, "$.")
-		if !ok || rest == "" || strings.ContainsAny(rest, "[]*") {
-			return e, fmt.Errorf("jsonpath %q: only dotted paths like $.a.b are supported for now", x.JSONPath)
+		keys, err := rule.JSONPathKeys(x.JSONPath)
+		if err != nil {
+			return e, err
 		}
-		e.path = strings.Split(rest, ".")
+		e.path = keys
 	default:
 		return e, fmt.Errorf("needs a regex or a jsonpath")
 	}
@@ -372,11 +372,13 @@ func (c *Compiled) runExtract(f Fields) map[string]string {
 
 func (x extractor) apply(s string) (string, bool) {
 	if x.re != nil {
-		m := x.re.FindStringSubmatch(s)
-		if m == nil {
+		m := x.re.FindStringSubmatchIndex(s)
+		// A group that took no part in the match (an optional group) has
+		// no value; it is not the empty string.
+		if m == nil || m[2*x.group] < 0 {
 			return "", false
 		}
-		return m[x.group], true
+		return s[m[2*x.group]:m[2*x.group+1]], true
 	}
 	var doc any
 	if err := json.Unmarshal([]byte(s), &doc); err != nil {

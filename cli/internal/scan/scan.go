@@ -46,6 +46,7 @@ type Stats struct {
 	Open, Matches int64
 	Elapsed       time.Duration
 	Interrupted   bool
+	WriteErr      error // the first error writing a record; later records are still tried
 }
 
 // unsupported are taxonomy fields the scanner does not collect yet. tls.alpn
@@ -87,7 +88,7 @@ func New(rules []*eval.Compiled, opts Options) *Scanner {
 	}
 	needs := probe.Needs{}
 	var customProbes []probe.CustomProbe
-	seenKey := map[string]bool{}
+	seenKey := map[string]int{} // index in customProbes
 	withProbes := 0
 
 	for _, c := range rules {
@@ -142,10 +143,16 @@ func New(rules []*eval.Compiled, opts Options) *Scanner {
 		for id, p := range r.Probes {
 			key := probe.ProbeKey(p)
 			s.custom[c][id] = key
-			if !seenKey[key] {
-				seenKey[key] = true
-				customProbes = append(customProbes, probe.CustomProbe{Key: key, Probe: p})
+			i, ok := seenKey[key]
+			if !ok {
+				i = len(customProbes)
+				seenKey[key] = i
+				customProbes = append(customProbes, probe.CustomProbe{Key: key, Probe: p, SkipTLS: true, SkipPlain: true})
 			}
+			// Evaluate skips a rule whose target.tls the service fails.
+			sent := &customProbes[i]
+			sent.SkipTLS = sent.SkipTLS && r.Target.TLS == "none"
+			sent.SkipPlain = sent.SkipPlain && r.Target.TLS == "required"
 		}
 	}
 	if withProbes > 0 && !opts.Probes {
@@ -278,6 +285,7 @@ func (s *Scanner) Run(ctx context.Context, targets []probe.Target, w output.Sink
 	}()
 
 	var open, matches atomic.Int64
+	var writeErr atomic.Pointer[error]
 	var wg sync.WaitGroup
 	for range max(1, s.opts.Concurrency) {
 		wg.Add(1)
@@ -296,7 +304,9 @@ func (s *Scanner) Run(ctx context.Context, targets []probe.Target, w output.Sink
 				open.Add(1)
 				s.logOpen(svc)
 				for _, rec := range s.Evaluate(svc) {
-					if err := w.Write(rec); err == nil {
+					if err := w.Write(rec); err != nil {
+						writeErr.CompareAndSwap(nil, &err)
+					} else {
 						matches.Add(1)
 					}
 				}
@@ -308,6 +318,9 @@ func (s *Scanner) Run(ctx context.Context, targets []probe.Target, w output.Sink
 	st.Open, st.Matches = open.Load(), matches.Load()
 	st.Elapsed = time.Since(start)
 	st.Interrupted = ctx.Err() != nil
+	if p := writeErr.Load(); p != nil {
+		st.WriteErr = *p
+	}
 	return st
 }
 
@@ -482,25 +495,40 @@ func dedup(sorted []string) []string {
 	return out
 }
 
-// hostLimiter caps parallel checks per host.
+// hostLimiter caps parallel checks per host. A host's entry is removed once
+// nothing holds or waits for it, so the map stays as small as the number of
+// hosts in flight, not the number scanned.
 type hostLimiter struct {
 	mu sync.Mutex
 	n  int
-	m  map[string]chan struct{}
+	m  map[string]*hostSlot
+}
+
+type hostSlot struct {
+	ch    chan struct{}
+	users int // holders and waiters, guarded by hostLimiter.mu
 }
 
 func newHostLimiter(n int) *hostLimiter {
-	return &hostLimiter{n: n, m: map[string]chan struct{}{}}
+	return &hostLimiter{n: n, m: map[string]*hostSlot{}}
 }
 
 func (h *hostLimiter) acquire(host string) (release func()) {
 	h.mu.Lock()
-	ch := h.m[host]
-	if ch == nil {
-		ch = make(chan struct{}, h.n)
-		h.m[host] = ch
+	s := h.m[host]
+	if s == nil {
+		s = &hostSlot{ch: make(chan struct{}, h.n)}
+		h.m[host] = s
 	}
+	s.users++
 	h.mu.Unlock()
-	ch <- struct{}{}
-	return func() { <-ch }
+	s.ch <- struct{}{}
+	return func() {
+		<-s.ch
+		h.mu.Lock()
+		if s.users--; s.users == 0 {
+			delete(h.m, host)
+		}
+		h.mu.Unlock()
+	}
 }

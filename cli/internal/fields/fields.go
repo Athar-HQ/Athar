@@ -1,7 +1,10 @@
 // Package fields holds the Athar field taxonomy (spec section 5).
 package fields
 
-import "strings"
+import (
+	"regexp"
+	"strings"
+)
 
 // taxonomy lists every field a rule may use, as defined in spec section 5.
 var taxonomy = map[string]bool{
@@ -47,17 +50,29 @@ const HeaderPrefix = "http.headers."
 // Keyword fields are searched by Sigma keyword selections (spec section 6).
 var Keyword = []string{"service.banner", "http.headers_raw", "http.body"}
 
-// typed lists the fields of type int or bool. All other fields hold strings.
-var typed = map[string]bool{
-	"service.port":         true,
-	"http.status_code":     true,
-	"http.body.mmh3":       true,
-	"http.favicon.mmh3":    true,
-	"tls.cert.self_signed": true,
+// Type of a typed field. All other fields hold strings.
+type Type int
+
+const (
+	String Type = iota
+	Int
+	Bool
+)
+
+// typed lists the fields of type int or bool.
+var typed = map[string]Type{
+	"service.port":         Int,
+	"http.status_code":     Int,
+	"http.body.mmh3":       Int,
+	"http.favicon.mmh3":    Int,
+	"tls.cert.self_signed": Bool,
 }
 
 // Typed reports whether name is a field whose value is a number or a boolean.
-func Typed(name string) bool { return typed[name] }
+func Typed(name string) bool { return typed[name] != String }
+
+// TypeOf returns the type of a field's values.
+func TypeOf(name string) Type { return typed[name] }
 
 // Known reports whether name is a taxonomy field, a single-header field with a
 // lowercase name, or an engine-specific x-<engine>. field.
@@ -68,12 +83,13 @@ func Known(name string) bool {
 	if h, ok := strings.CutPrefix(name, HeaderPrefix); ok {
 		return h != "" && h == strings.ToLower(h)
 	}
-	if rest, ok := strings.CutPrefix(name, "x-"); ok {
-		engine, field, found := strings.Cut(rest, ".")
-		return found && engine != "" && field != ""
-	}
-	return false
+	return engineField.MatchString(name)
 }
+
+// engineField is an x-<engine>.<field> name. Converters copy the field into
+// the engine's query as written, so it is limited to dotted names: a quote, a
+// space or a parenthesis would change the query around it.
+var engineField = regexp.MustCompile(`^x-[a-z0-9]+(?:\.[A-Za-z0-9_][A-Za-z0-9_-]*)+$`)
 
 // EngineSpecific reports whether name is in an x-<engine>. namespace, which the
 // scanner ignores.

@@ -84,10 +84,10 @@ func (t *Text) Write(r Record) error {
 	if len(notes) > 0 {
 		b.WriteString(" " + c.Dim("("+strings.Join(notes, ", ")+")"))
 	}
-	b.WriteString("  " + c.Bold(r.Title))
+	b.WriteString("  " + c.Bold(Printable(r.Title)))
 	b.WriteString("  ")
 	if r.Category != "" {
-		b.WriteString(c.Magenta("["+r.Category+"]") + " ")
+		b.WriteString(c.Magenta("["+Printable(r.Category)+"]") + " ")
 	}
 	b.WriteString(confidence(c, r.Confidence))
 	if len(r.Extracted) > 0 {
@@ -98,11 +98,11 @@ func (t *Text) Write(r Record) error {
 		sort.Strings(keys)
 		b.WriteString(" ")
 		for _, k := range keys {
-			b.WriteString(" " + c.Dim(k+"=") + c.Bold(c.Yellow(printable(r.Extracted[k]))))
+			b.WriteString(" " + c.Dim(Printable(k)+"=") + c.Bold(c.Yellow(Printable(r.Extracted[k]))))
 		}
 	}
 	if r.Author != "" {
-		b.WriteString("  " + c.Dim("by "+r.Author))
+		b.WriteString("  " + c.Dim("by "+Printable(r.Author)))
 	}
 	t.mu.Lock()
 	defer t.mu.Unlock()
@@ -110,12 +110,12 @@ func (t *Text) Write(r Record) error {
 	return err
 }
 
-// printable makes a value read from a scanned service safe to print on a
+// Printable makes a value read from a scanned service or a rule safe to print on a
 // terminal. Control characters (C0, DEL, C1), bytes that are not UTF-8 and
 // the Unicode characters that reorder text or break lines become visible
 // escapes such as \x1b or \u202e, so the value can't send escape sequences
 // or forge a line. Other text, non-ASCII included, stays as it is.
-func printable(s string) string {
+func Printable(s string) string {
 	var b strings.Builder
 	for i := 0; i < len(s); {
 		r, n := utf8.DecodeRuneInString(s[i:])

@@ -3,6 +3,7 @@ package convert
 import (
 	"encoding/json"
 	"os"
+	"reflect"
 	"regexp"
 	"strings"
 	"testing"
@@ -214,8 +215,23 @@ condition: sel and api
 			t.Errorf("%s: got %+v", engine, res)
 		}
 	}
-	if res, _ := Convert(r, "modat"); res.Query != `http.title=~"^AR(TEX|GOS)"` || res.Fidelity != Approximate {
+	if res, _ := Convert(r, "modat"); res.Query != `http.title==~"^AR(TEX|GOS)"` || res.Fidelity != Approximate {
 		t.Errorf("modat: got %+v", res)
+	}
+	// A rule regex is case-sensitive unless it starts with (?i). Modat's =~
+	// ignores case, so a negated case-sensitive regex needs ==~; with (?i)
+	// the flag becomes =~.
+	for _, c := range []struct{ det, want string }{
+		{"sel:\n  http.title|contains: Console\nfilter:\n  http.title|re: '^ARTEX'\ncondition: sel and not filter\n",
+			`http.title~"Console" and not http.title==~"^ARTEX"`},
+		{"sel:\n  http.title|re: '(?i)^ARTEX'\ncondition: sel\n", `http.title=~"^ARTEX"`},
+		{"sel:\n  http.title|contains: Console\nfilter:\n  http.headers.server|re: '^Acme'\ncondition: sel and not filter\n",
+			`http.title~"Console" and not http.headers: (key = "Server" and value ==~ "^Acme")`},
+		{"sel:\n  http.headers.server|re: '(?i)^acme'\ncondition: sel\n", `http.headers: (key = "Server" and value =~ "^acme")`},
+	} {
+		if res, _ := Convert(ruleFrom(t, c.det), "modat"); res.Query != c.want {
+			t.Errorf("modat %q:\n got %s\nwant %s", c.det, res.Query, c.want)
+		}
 	}
 
 	// An OR on Shodan is dropped, leaving the rest.
@@ -251,16 +267,16 @@ condition: sel
 			"modat": {`http.headers: (key = "Www-Authenticate" and value =~ "^Basic realm=[\"]ARTEX[\"]")`, Exact},
 		}},
 		{`http.headers.www-authenticate|re: '^Basic realm="[^"]+", a\"b$'`, map[string]want{
-			"modat": {`http.headers: (key = "Www-Authenticate" and value =~ "^Basic realm=[\"][^\"]+[\"], a[\"]b$")`, Approximate},
+			"modat": {`http.headers: (key = "Www-Authenticate" and value ==~ "^Basic realm=[\"][^\"]+[\"], a[\"]b$")`, Approximate},
 		}},
 		// Censys: the regex escapes the quote, the string doubles the backslash.
 		{`http.title|re: 'foo\"bar'`, map[string]want{
 			"censys": {`host.services.endpoints.http.html_title =~ "foo\\\"bar" or web.endpoints.http.html_title =~ "foo\\\"bar"`, Approximate},
-			"modat":  {`http.title=~"foo[\"]bar"`, Approximate},
+			"modat":  {`http.title==~"foo[\"]bar"`, Approximate},
 		}},
 		{`http.title|re: '^\d+ "x"$'`, map[string]want{
 			"censys": {`host.services.endpoints.http.html_title =~ "^\\d+ \\\"x\\\"$" or web.endpoints.http.html_title =~ "^\\d+ \\\"x\\\"$"`, Approximate},
-			"modat":  {`http.title=~"^\d+ [\"]x[\"]$"`, Approximate},
+			"modat":  {`http.title==~"^\d+ [\"]x[\"]$"`, Approximate},
 		}},
 		// Only regex operators are escaped: no \= or \-.
 		{`tls.cert.subject.cn|startswith: 'a=b-c,d.e@f'`, map[string]want{
@@ -1487,4 +1503,40 @@ func TestHashesInLowercase(t *testing.T) {
 		"censys": {`host.services: (endpoints.http.favicons.hash_sha256 = "abcdef01" and jarm.fingerprint = "ABCDEF02") or (web.endpoints.http.favicons.hash_sha256 = "abcdef01" and web.jarm.fingerprint = "ABCDEF02")`, Exact},
 		"huntio": {huntioHead + `favicon.hash.sha256 == 'abcdef01' AND jarm.fingerprint == 'ABCDEF02')`, Exact},
 	})
+}
+
+// rule.NativeEngines, the keys native accepts, are the query backends.
+func TestNativeEnginesAreBackends(t *testing.T) {
+	if !reflect.DeepEqual(rule.NativeEngines, func() map[string]bool {
+		m := map[string]bool{}
+		for _, e := range Engines {
+			m[e] = true
+		}
+		return m
+	}()) {
+		t.Errorf("rule.NativeEngines %v, convert.Engines %v", rule.NativeEngines, Engines)
+	}
+}
+
+// U+2028 and U+2029 end a line for JavaScript and some web forms, so a
+// search-engine query drops them like other line breaks.
+func TestQueryDropsUnicodeLineSeparators(t *testing.T) {
+	for _, sep := range []string{" ", " "} {
+		r := ruleFrom(t, "sel:\n  http.title|contains: \"a"+sep+"b\"\ncondition: sel\n")
+		for _, engine := range Engines {
+			if engine == "nuclei" || engine == "nse" {
+				continue
+			}
+			res, err := Convert(r, engine)
+			if err != nil {
+				continue
+			}
+			if strings.Contains(res.Query, sep) {
+				t.Errorf("%s: %U written into the query %q", engine, []rune(sep)[0], res.Query)
+			}
+			if res.Query != "" && !hasNote(res.Notes, "line breaks") {
+				t.Errorf("%s: no note about the dropped term: %q", engine, res.Notes)
+			}
+		}
+	}
 }

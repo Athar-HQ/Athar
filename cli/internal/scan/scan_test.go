@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -15,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -649,5 +651,92 @@ func TestLogSilentPort(t *testing.T) {
 	want := "open " + silent + " no response (tried TLS, HTTP)\nopen " + web + " http 200 \"Login\"\n"
 	if log.String() != want {
 		t.Errorf("log:\n got %q\nwant %q", log.String(), want)
+	}
+}
+
+type failingWriter struct{}
+
+func (failingWriter) Write([]byte) (int, error) { return 0, errors.New("disk full") }
+
+// A record that can't be written is not counted, and the error is returned
+// so that athar scan can exit non-zero instead of reporting success.
+func TestWriteErrorIsReported(t *testing.T) {
+	srv := httptest.NewServer(page("NKW — Autonomous Penetration Testing Console"))
+	defer srv.Close()
+	u, _ := url.Parse(srv.URL)
+	tg, err := probe.ParseTarget(u.Host)
+	if err != nil {
+		t.Fatal(err)
+	}
+	st := New(repoRules(t), opts()).Run(context.Background(), []probe.Target{tg}, output.NewJSON(failingWriter{}))
+	if st.Open != 1 || st.Matches != 0 || st.WriteErr == nil || !strings.Contains(st.WriteErr.Error(), "disk full") {
+		t.Errorf("stats = %+v", st)
+	}
+}
+
+// A custom probe is not sent to a service that no rule using it can match
+// because of target.tls: the request would only add traffic.
+func TestCustomProbeFollowsTLSConstraint(t *testing.T) {
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/probe" {
+			hits.Add(1)
+		}
+		w.Write([]byte("<title>x</title>"))
+	}))
+	defer srv.Close()
+	withProbes := opts()
+	withProbes.Probes = true
+	for mode, want := range map[string]int32{"required": 0, "auto": 1, "none": 1} {
+		hits.Store(0)
+		c := compileRule(t, `
+title: Probe
+id: 5b0e7c1d-2a3f-4d6e-8b9a-0c1d2e3f4a5b
+status: experimental
+target: { protocol: http, tls: `+mode+` }
+probes:
+  p: { protocol: http, request: { method: GET, path: /probe } }
+detection:
+  sel:
+    probe: p
+    http.status_code: 200
+  condition: sel
+identifies: { product: X, category: web-server }
+confidence: low
+`)
+		scanOne(t, New([]*eval.Compiled{c}, withProbes), srv.URL)
+		if got := hits.Load(); got != want {
+			t.Errorf("tls: %s: probe sent %d times, want %d", mode, got, want)
+		}
+	}
+}
+
+// The per-host limiter forgets a host once nothing holds or waits for it,
+// and still caps parallel checks while something does.
+func TestHostLimiterPrunes(t *testing.T) {
+	h := newHostLimiter(2)
+	var wg sync.WaitGroup
+	var cur, peak atomic.Int32
+	for i := 0; i < 200; i++ {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			release := h.acquire(fmt.Sprintf("192.0.2.%d", i%4))
+			if i%4 == 0 {
+				n := cur.Add(1)
+				for p := peak.Load(); n > p && !peak.CompareAndSwap(p, n); p = peak.Load() {
+				}
+				time.Sleep(time.Millisecond)
+				cur.Add(-1)
+			}
+			release()
+		}(i)
+	}
+	wg.Wait()
+	if p := peak.Load(); p > 2 {
+		t.Errorf("%d parallel checks on one host, want at most 2", p)
+	}
+	if len(h.m) != 0 {
+		t.Errorf("%d hosts left in the limiter, want 0", len(h.m))
 	}
 }

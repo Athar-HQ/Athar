@@ -40,7 +40,7 @@ Fields marked *Sigma* behave exactly as in the [Sigma specification](https://git
 | `related` | no | *Sigma*, plus one new type: `variant-of` links a variant rule to its family rule (section 8). |
 | `status` | yes | *Sigma.* `experimental`, `test`, `stable`, `deprecated`, `unsupported`. |
 | `description` | no | *Sigma.* What it is and why the fingerprint works. |
-| `references`, `author`, `date`, `modified` | no | *Sigma.* |
+| `references`, `author`, `date`, `modified` | no | *Sigma.* Dates are `YYYY-MM-DD`; `modified` is not before `date`. |
 | `tags` | no | *Sigma* namespaces, e.g. `attack.t1588.002`, plus `category.*` (section 7) and plain tags such as `aof`. |
 | `target` | yes | Protocol stack and hints (section 3). |
 | `probes` | no | Extra requests beyond the baseline (section 4). Omitted means baseline only, which keeps the rule fully convertible. |
@@ -117,7 +117,7 @@ The taxonomy is what makes a rule portable. Fields describe one service (IP and 
 | `service.protocol` | string | Detected application protocol: `http`, `ssh`, `ftp`, … |
 | `service.banner` | bytes | First bytes received (TCP probes), raw. |
 | `http.status_code` | int | Response status. |
-| `http.title` | string | HTML `<title>`, entity-decoded, whitespace-collapsed. |
+| `http.title` | string | Text of the first HTML `<title>` element, entity-decoded, whitespace-collapsed. The tag name ends at whitespace, `/` or `>`: `<titlefoo>` is not a title. |
 | `http.body` | string | Decoded body, first 1 MiB (limit to be agreed). |
 | `http.body.mmh3` | int | MurmurHash3 of the complete body after transfer and content decoding, not of the truncated `http.body`; Shodan `http.html_hash` style. Absent where `http.body.sha256` is. |
 | `http.body.sha256` | hex | SHA-256 of the complete body after transfer and content decoding, not of the truncated `http.body`. Absent if the body was cut short before its end or is longer than the scanner hashes (16 MiB in `athar scan`). |
@@ -146,7 +146,7 @@ The taxonomy is what makes a rule portable. Fields describe one service (IP and 
 Three rules keep the taxonomy portable:
 
 - **Hash fields name their algorithm** (`.mmh3`, `.md5`, `.sha256`). A scanner computes all of them; a backend uses the one its engine supports.
-- **Engine-proprietary values** (FOFA `fid` and `app`, Shodan `http.component`, Censys labels, Modat `fingerprints.*` and `tag`, urlscan verdicts, brands and `content.technologies`) are not taxonomy fields. They go into `native` or an `x-<engine>.` namespace that other backends and the scanner ignore.
+- **Engine-proprietary values** (FOFA `fid` and `app`, Shodan `http.component`, Censys labels, Modat `fingerprints.*` and `tag`, urlscan verdicts, brands and `content.technologies`) are not taxonomy fields. They go into `native` or an `x-<engine>.` namespace that other backends and the scanner ignore: to the scanner such a field is always absent. The engine name is lowercase letters and digits, and the field after it is a dotted name of letters, digits, `_` and `-`, such as `x-censys.host.services.labels`: converters copy it into the query as written.
 - **Engine-specific header hashes** (FOFA `header_hash`, ZoomEye `http.header_hash`) stay out until their algorithms are documented.
 
 ## 6. Detection
@@ -155,7 +155,7 @@ Detection is Sigma's grammar, unchanged except for the `probe` key. A map is AND
 
 **Same service.** All selections must hold on the same service (one IP and port). A scanner does this implicitly. Backends must enforce it where an engine indexes whole hosts.
 
-**Matching.** String matching is case-insensitive by default, as in Sigma. A bare value is an exact match. This differs from FOFA, where `title="x"` is a substring match; backends handle such differences, authors don't. As in Sigma, `*` and `?` in a value are wildcards (`\*`, `\?` and `\\` are literals), and a `re` expression is used as written, so it is case-sensitive unless it starts with `(?i)`. A value for a string or `hex` field is the text the rule gives, also where YAML reads an unquoted value as a number, a boolean or a date: `tls.cert.serial: 0100` is `0100`, not 64. The same holds for the response values in `tests`. Values of `int` and `bool` fields, of `exists` and of the numeric comparisons are read as YAML reads them.
+**Matching.** String matching is case-insensitive by default, as in Sigma. A bare value is an exact match. This differs from FOFA, where `title="x"` is a substring match; backends handle such differences, authors don't. As in Sigma, `*` and `?` in a value are wildcards (`\*`, `\?` and `\\` are literals), and a `re` expression is used as written, so it is case-sensitive unless it sets `(?i)`: at the start for the whole expression, or later, as RE2 allows, from that point to the end of its group. A value for a string or `hex` field is the text the rule gives, also where YAML reads an unquoted value as a number, a boolean or a date: `tls.cert.serial: 0100` is `0100`, not 64. The same holds for the response values in `tests`. Values of `int` and `bool` fields, of `exists` and of the numeric comparisons are read as YAML reads them. A bare value for an `int` field must be an integer and one for a `bool` field `true` or `false`: `tls.cert.self_signed: yes` is a string in YAML 1.2 and never matches, so `athar verify` rejects it.
 
 **List fields.** Some fields hold several values: `tls.cert.san`, `ssh.kex_algorithms`, and any header the response sends more than once, such as `http.headers.set-cookie`. A condition on such a field holds when at least one element matches. Each element is compared on its own, so `tls.cert.san|endswith: '.nip.io'` or an anchored `re` tests one name at a time, never the joined list. With `all`, every listed value must match some element, not necessarily the same one. Under `not`, one matching element is enough to exclude the service.
 
@@ -216,7 +216,7 @@ extract:
 
 For the title `ARTEX — 自主渗透测试控制台` the record gets `brand: ARTEX`, and for `NKW: 자율 침투 테스트 콘솔` it gets `brand: NKW`. A console whose title is only the suffix, `自主渗透测试控制台`, still matches; its record has no brand.
 
-Each `extract` entry is named after the value it produces and gives the `field` to read plus either an RE2 `regex` or a `jsonpath` for JSON bodies. The value is the regex group named like the entry (`(?P<brand>…)` for `brand`), else the first group, else the whole match. This is the same idea as Recog's `param` elements.
+Each `extract` entry is named after the value it produces and gives the `field` to read plus either an RE2 `regex` or a `jsonpath` for JSON bodies. The value is the regex group named like the entry (`(?P<brand>…)` for `brand`), else the first group, else the whole match. A group that took no part in the match, such as an optional `(?:/(?P<version>[\d.]+))?`, gives no value, and the next value of a list field is tried. This is the same idea as Recog's `param` elements.
 
 **`category`** comes from a controlled list: `c2`, `offensive-tool`, `phishing-kit`, `malware-panel`, `remote-access`, `ai-infrastructure`, `network-appliance`, `ics`, `iot`, `cms`, `web-server`, `database`. The tag `category.<category>` repeats it.
 
@@ -267,6 +267,8 @@ A rule needs both kinds:
 
 - A **`match`** test is a response the rule must recognise. Without one, nothing shows that the rule matches anything.
 - A **`no_match`** test is a near miss the rule must reject, such as a similar title on an unrelated page. It catches rules that are too loose.
+
+A test may list `x-<engine>.` fields for the converters, but its result must not depend on them: the scanner never fills them, so `athar verify` fails a test whose result changes when they are left out.
 
 When someone later edits a selection, the tests show at once whether the rule stopped matching the real service or started matching the near miss.
 
@@ -336,7 +338,7 @@ tests:
         http.body.sha256: ff75f55ed6baeb22cee166fd7281a5f3b9243678b9b04ae41c8a84ae39cc02f5
 ```
 
-**`native`** keeps the original engine queries as provenance, keyed by engine name: `fofa`, `shodan`, `censys`, `zoomeye`, `modat`, `urlscan`, `huntio`. Converters never read it.
+**`native`** keeps the original engine queries as provenance, keyed by engine name: `fofa`, `shodan`, `censys`, `zoomeye`, `modat`, `urlscan`, `huntio`; `athar verify` warns about other keys. Converters never read it.
 
 ## 10. Conversion
 
@@ -349,6 +351,8 @@ A backend turns a rule into one engine's query and labels the result with its fi
 | `superset` | Unsupported parts dropped, so the query can only over-match | A custom-probe selection removed |
 | `unsupported` | Nothing meaningful left | A rule that is only a regex, on Shodan |
 
+A query carries the worst label among its parts, in the order of the table. A `superset` query can therefore also hold approximate terms, such as a tokenized `contains`, which may miss hosts.
+
 **Superset rule.** Replace each unconvertible selection with TRUE where it sits under an even number of `not`s, and with FALSE under an odd number, then simplify. The result can only return more services, never fewer, and the scanner confirms the rest. If the query collapses to TRUE, the backend refuses.
 
 **`target.tls`.** Engine queries leave out `tls: required` and `tls: none`, so an `exact` query becomes a `superset` with a note, unless a certificate or handshake condition already limits a `required` rule to TLS; scanner templates keep the constraint.
@@ -357,11 +361,11 @@ A backend turns a rule into one engine's query and labels the result with its fi
 
 - `contains` is native on FOFA and ZoomEye (`=`) and on Modat (`~`) for fields such as `http.title`. It is approximate on Shodan and Censys (`:`), which tokenize text, on Modat's `http.body`, `http.headers` and `banner`, which only match whole words, and on Hunt.io (`LIKE '%…%'`), which is case-sensitive. On Censys a `cased` or wildcard `contains`, and one on a field its subdomain analyzer splits, goes through `=~` instead and stays exact.
 - Exact match is `==` on FOFA, ZoomEye and Hunt.io and `=` on Censys and Modat; Shodan has none. Modat's `==` and `~~` are the case-sensitive forms, for `cased`; Censys's `=` is case-sensitive too, so it carries a `cased` match and an exact match that ignores case becomes an anchored `(?i)` regex. Hunt.io's `==` and `LIKE` are always case-sensitive, so only `cased` matches convert exactly there. Where an engine's search ignores case, a `cased` match is approximate.
-- `startswith` and `endswith` only convert exactly on Censys and Modat (`=~` with anchors), and `re` converts only there, approximately, since neither dialect is RE2. On Modat this works on `http.title`, certificate names and single headers, not on the body or banner, and only for patterns its smaller regex dialect can express. On Censys they work on every text field, including single headers, with the limits in the Censys bullet below. Hunt.io's `LIKE` is anchored, so `startswith` and `endswith` convert there (`'value%'`, `'%value'`), but `re` does not. Elsewhere they degrade to `contains`.
+- `startswith` and `endswith` only convert exactly on Censys and Modat (`=~` with anchors), and `re` converts only there, approximately, since neither dialect is RE2. On Modat this works on `http.title`, certificate names and single headers, not on the body or banner, and only for patterns its smaller regex dialect can express. Modat's `=~` ignores case and `==~` does not, so a rule regex that starts with `(?i)` drops it and converts to `=~`, and any other regex converts to `==~`. On Censys they work on every text field, including single headers, with the limits in the Censys bullet below. Hunt.io's `LIKE` is anchored, so `startswith` and `endswith` convert there (`'value%'`, `'%value'`), but `re` does not. Elsewhere they degrade to `contains`.
 - Under `not` a looser operator excludes too much: `not startswith "ARTEX"` as FOFA's `title!="ARTEX"` would also hide titles that only contain ARTEX, which the rule matches. A negated exact, prefix or suffix match that an engine can only search as a substring or as words, a negated `cased` match that it can only search without regard to case, and a negated field that it maps to a wider one (a single header searched in the whole header block, a body or favicon SHA-256 as urlscan's `hash`) count as unconvertible and are dropped by the superset rule.
 - Value lists: alternative values of one field become Shodan's comma list, `http.title:"a","b"`, the only OR Shodan has, and on Censys a set, `…html_title: {"a", "b"}`, for `contains`.
 - Hashes are written in lowercase on Censys and Hunt.io, whose `=` and `==` compare by case, unless the match is `cased`. Censys wants integers quoted, a negative favicon hash included: `…favicons.hash_shodan = "-576220750"`.
-- Quoting: a quote or backslash in a value is escaped as the engine documents it, in the quoted string and, for `=~`, in the regex inside it, so it can never end the string. A character an engine documents no spelling for is unconvertible: a backslash on Modat and Hunt.io, and a control character such as a line break in any query.
+- Quoting: a quote or backslash in a value is escaped as the engine documents it, in the quoted string and, for `=~`, in the regex inside it, so it can never end the string. A character an engine documents no spelling for is unconvertible: a backslash on Modat and Hunt.io, and a control character such as a line break, or the line and paragraph separators U+2028 and U+2029, in any query.
 - Certificate names: `tls.cert.san` holds the DNS names and IP addresses of the Subject Alternative Names. Censys searches it in `cert.names`, which holds all names in the certificate, the common name included, so a `tls.cert.san` condition is approximate there and dropped under `not`. Modat and Hunt.io index the DNS names only, so a condition that an address could meet (`192.0.2.1`, `contains: '10.'`, any `re`) is approximate there. Modat documents only `=` on its SAN fields, and wildcards only on certificate common names and `fqdns`. Hunt.io doesn't document whether `tls.cert.dns_names` is searched one name at a time, so a `tls.cert.san` condition is approximate there and dropped under `not`.
 - Single headers: Modat searches one header by name and value, `http.headers: (key = "Server" and value ~ "nginx")`, and Censys the same way, `…endpoints.http.headers: (key = "Server" and value =~ "(?i)^nginx$")`; both match `http.headers.<name>` exactly. Neither can test a header for presence alone. FOFA and ZoomEye search the raw header block and Shodan only full text.
 - Same service: Censys needs the nested form `host.services: ( … )` on hosts. It also keeps a service as a web property, a record of its own for one hostname and port, whose fields start with `web.`; a query asks for both, `host.services: ( … ) or ( … )`, so that it also finds services Censys only reached by name. A single condition needs no group: `host.services.endpoints.http.html_title: "x" or web.endpoints.http.html_title: "x"`. A web property has no banner of its own, so a banner condition only searches hosts. Modat records are per service at service level; at host level the query goes into `same_service( … )`. Hunt.io's `ip.current` has one row per IP with its services nested under it, so the condition goes into `same_port( … )`. FOFA, ZoomEye and Shodan records are already per service.

@@ -3,6 +3,7 @@ package probe
 import (
 	"bytes"
 	"context"
+	"crypto/rsa"
 	"crypto/tls"
 	"crypto/x509"
 	"fmt"
@@ -39,6 +40,10 @@ type Needs struct {
 type CustomProbe struct {
 	Key   string
 	Probe rule.Probe
+	// SkipTLS and SkipPlain are set when no rule that uses the probe can
+	// match a service with or without TLS (target.tls), so sending it there
+	// would only add traffic.
+	SkipTLS, SkipPlain bool
 }
 
 // ProbeKey returns a key that is equal for probes that send the same request.
@@ -101,6 +106,9 @@ func (p *Prober) Probe(ctx context.Context, host string, port int) *Service {
 	p.baseline(ctx, svc, conn)
 
 	for _, cp := range p.Custom {
+		if (svc.TLS && cp.SkipTLS) || (!svc.TLS && cp.SkipPlain) {
+			continue
+		}
 		if cf := p.custom(ctx, svc, cp.Probe); cf != nil {
 			svc.Custom[cp.Key] = cf
 		}
@@ -414,10 +422,18 @@ func certFields(f eval.Fields, c *x509.Certificate) {
 // selfSigned: subject equals issuer and the signature verifies with the
 // certificate's own key. CheckSignatureFrom is not used because it also
 // requires the CA flag, which many self-signed leaf certificates lack.
+// The server picks the key, so an RSA key larger than maxSelfSignedRSABits
+// is not checked: verifying with it costs far more than any real
+// certificate needs, and such a certificate counts as not self-signed.
 func selfSigned(c *x509.Certificate) bool {
+	if k, ok := c.PublicKey.(*rsa.PublicKey); ok && k.N.BitLen() > maxSelfSignedRSABits {
+		return false
+	}
 	return bytes.Equal(c.RawSubject, c.RawIssuer) &&
 		c.CheckSignature(c.SignatureAlgorithm, c.RawTBSCertificate, c.Signature) == nil
 }
+
+const maxSelfSignedRSABits = 8192
 
 func setString(f eval.Fields, key, v string) {
 	if v != "" {

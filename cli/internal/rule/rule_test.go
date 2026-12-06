@@ -61,6 +61,11 @@ func TestCheckProblems(t *testing.T) {
 		{"    expect: no_match", "    expect: match", Warning, "no_match"},
 		{"    response: { http.title: Other }", "    response: { http.title: Other }\n    probes: { css: { http.status_code: 200 } }", Error, `probe "css" is not declared`},
 		{"confidence: high", "confidence: high\nidentfies: {}", Warning, "unknown top-level key"},
+		{"confidence: high", "confidence: high\ndate: 2026/11/26", Error, `date "2026/11/26" is not a YYYY-MM-DD date`},
+		{"confidence: high", "confidence: high\ndate: 2026-02-30", Error, "not a YYYY-MM-DD date"},
+		{"confidence: high", "confidence: high\nmodified: yesterday", Error, `modified "yesterday"`},
+		{"confidence: high", "confidence: high\ndate: 2026-11-26\nmodified: 2026-11-25", Error, "modified 2026-11-25 is before date 2026-11-26"},
+		{"confidence: high", "confidence: high\nnative:\n  foffa: 'title=\"x\"'", Warning, `native key "foffa"`},
 	}
 	for _, tt := range tests {
 		src := strings.Replace(validRule, tt.replace, tt.with, 1)
@@ -438,6 +443,22 @@ func TestProbeUnsafe(t *testing.T) {
 		"tcp escaped delete":    {Probe{Protocol: "tcp", Send: `\x44ELETE /x HTTP/1.1\r\n\r\n`}, "HTTP DELETE"},
 		"tcp pipelined put":     {Probe{Protocol: "tcp", Send: `GET / HTTP/1.1\r\nHost: x\r\n\r\nput /x http/1.1\r\n\r\n`}, "HTTP PUT"},
 		"tcp get with password": {Probe{Protocol: "tcp", Send: `GET / HTTP/1.1\r\nAuthorization: Basic eDp4\r\n\r\n`}, "Authorization"},
+		"tcp get with host":     {Probe{Protocol: "tcp", Send: `GET / HTTP/1.1\r\nHost: x\r\n\r\n`}, ""},
+		"tcp cr before post":    {Probe{Protocol: "tcp", Send: `\rPOST /x HTTP/1.1\r\n\r\n`}, "HTTP POST"},
+		"tcp vt before delete":  {Probe{Protocol: "tcp", Send: `\x0bDELETE /x HTTP/1.1\r\n\r\n`}, "HTTP DELETE"},
+		"tcp nul before put":    {Probe{Protocol: "tcp", Send: `\0PUT /x HTTP/1.1\r\n\r\n`}, "HTTP PUT"},
+		"tcp vt separator":      {Probe{Protocol: "tcp", Send: `POST\x0b/x\x0bHTTP/1.1\r\n\r\n`}, "HTTP POST"},
+		"tcp nul before auth":   {Probe{Protocol: "tcp", Send: `GET / HTTP/1.1\r\n\0Authorization: x\r\n\r\n`}, "Authorization"},
+		"tcp method param":      {Probe{Protocol: "tcp", Send: `GET /?_method=DELETE HTTP/1.1\r\n\r\n`}, "method override"},
+		"api key":               {get("/", map[string]string{"X-Api-Key": "k"}), "credentials"},
+		"auth token":            {get("/", map[string]string{"X-Auth-Token": "k"}), "credentials"},
+		"host":                  {get("/", map[string]string{"Host": "internal"}), "forwarding"},
+		"original url":          {get("/", map[string]string{"X-Original-URL": "/admin"}), "path override"},
+		"rewrite url":           {get("/", map[string]string{"X-Rewrite-URL": "/admin"}), "path override"},
+		"upgrade":               {get("/", map[string]string{"Upgrade": "websocket"}), "upgrade"},
+		"forwarded for":         {get("/", map[string]string{"X-Forwarded-For": "127.0.0.1"}), "forwarding"},
+		"expect":                {get("/", map[string]string{"Expect": "100-continue"}), "body"},
+		"method query":          {get("/x?_method=DELETE", nil), "method override"},
 	} {
 		why := tt.p.Unsafe()
 		switch {

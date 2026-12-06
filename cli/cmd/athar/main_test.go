@@ -497,7 +497,7 @@ func TestConvertNuclei(t *testing.T) {
 		t.Fatalf("-o: exit %d\n%s", code, errOut)
 	}
 	file := filepath.Join(tdir, "athar-family.yaml")
-	if !strings.Contains(out, "  nuclei   exact        "+file+"\n") {
+	if !strings.Contains(out, "  nuclei   approximate  "+file+"\n") {
 		t.Errorf("-o output:\n%s", out)
 	}
 	if b, err := os.ReadFile(file); err != nil || !strings.Contains(string(b), "id: athar-family") {
