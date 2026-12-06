@@ -249,6 +249,7 @@ rules/
 │   ├── hashtopolis_title_dec26.yml                 Hashtopolis web interface title
 │   ├── hetty_title_nov26.yml                       Hetty web interface title
 │   ├── interactsh_body_nov26.yml                   Interactsh server landing page
+│   ├── java_chains_favicon_dec26.yml               Java Chains favicon
 │   ├── java_chains_page_dec26.yml                  Java Chains web interface
 │   ├── ligolo_ng_cert_nov26.yml                    Ligolo-ng certificate organisation
 │   ├── metasploit_login_web_dec26.yml              Metasploit web interface
