@@ -13,6 +13,8 @@ references:
 author: "@Syndikalist"
 date: '2026-12-04'
 tags:
+  - attack.resource_development
+  - attack.t1588.002
   - category.offensive-tool
   - aof
 target:
@@ -25,6 +27,7 @@ detection:
   condition: selection
 identifies:
   product: Z3r0
+  family: z3r0
   category: offensive-tool
 confidence: high
 falsepositives:

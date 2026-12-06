@@ -10,6 +10,8 @@ references:
 author: '@Syndikalist'
 date: '2026-12-05'
 tags:
+  - attack.resource_development
+  - attack.t1588.002
   - attack.command_and_control
   - category.c2
 target:
@@ -23,6 +25,7 @@ detection:
   condition: selection
 identifies:
   product: Incalmo C2 Server
+  family: incalmo
   category: c2
 confidence: high
 falsepositives:

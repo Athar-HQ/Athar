@@ -24,6 +24,7 @@ detection:
   condition: selection
 identifies:
   product: Tor Project exit notice page
+  vendor: Tor Project
   family: tor-exit-notice
   category: web-server
 confidence: high

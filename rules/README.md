@@ -162,8 +162,9 @@ rules/
 │   ├── aof_artex_antifox_favicon_sha256_nov26.yml  AntiFox favicon, SHA-256
 │   ├── aof_artex_artex_favicon_nov26.yml           ARTEX favicon
 │   ├── aof_artex_artex_nov26.yml                   ARTEX variant
-│   ├── aof_artex_tls_issuer_dec26.yml              ARTEX TLS issuer or reported leaf certificate
-│   ├── aof_artex_basic_auth_nov26.yml              ARTEX access gateway realm or server header
+│   ├── aof_artex_tls_leaf_dec26.yml                ARTEX reported leaf certificate
+│   ├── aof_artex_basic_auth_nov26.yml              ARTEX behind Basic auth
+│   ├── aof_artex_gateway_dec26.yml                 ARTEX access gateway realm or server header
 │   ├── aof_artex_frontend_files_nov26.yml          SHA-256 of the family's frontend stylesheets
 │   ├── aof_artex_llm_console_nov26.yml             LLM-driven console phrase
 │   ├── aof_artex_opx_nov26.yml                     OPX rebrand with an operations console title

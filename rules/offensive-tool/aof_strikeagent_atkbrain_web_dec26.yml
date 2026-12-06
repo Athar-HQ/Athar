@@ -14,6 +14,8 @@ references:
 author: "@Syndikalist"
 date: '2026-12-04'
 tags:
+  - attack.resource_development
+  - attack.t1588.002
   - category.offensive-tool
   - aof
 target:

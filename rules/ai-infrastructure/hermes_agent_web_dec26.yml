@@ -24,6 +24,7 @@ detection:
   condition: selection
 identifies:
   product: Hermes Agent
+  family: hermes-agent
   category: ai-infrastructure
 confidence: high
 falsepositives:

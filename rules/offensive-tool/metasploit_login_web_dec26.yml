@@ -11,6 +11,8 @@ references:
 author: "@Syndikalist"
 date: '2026-12-04'
 tags:
+  - attack.resource_development
+  - attack.t1588.002
   - category.offensive-tool
 target:
   protocol: http
@@ -37,6 +39,7 @@ detection:
   condition: selection_redirect and selection_login
 identifies:
   product: Metasploit
+  family: metasploit
   category: offensive-tool
 confidence: high
 falsepositives:

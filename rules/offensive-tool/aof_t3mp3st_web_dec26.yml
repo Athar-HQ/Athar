@@ -13,6 +13,8 @@ references:
 author: "@Syndikalist"
 date: '2026-12-04'
 tags:
+  - attack.resource_development
+  - attack.t1588.002
   - category.offensive-tool
   - aof
 target:
@@ -35,6 +37,7 @@ detection:
   condition: selection_redirect and selection_dashboard
 identifies:
   product: T3MP3ST
+  family: t3mp3st
   category: offensive-tool
 confidence: high
 falsepositives:

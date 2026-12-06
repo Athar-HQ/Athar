@@ -14,6 +14,8 @@ references:
 author: "@Syndikalist"
 date: 2026-12-03
 tags:
+  - attack.resource_development
+  - attack.t1588.002
   - attack.command_and_control
   - attack.t1090
   - category.c2

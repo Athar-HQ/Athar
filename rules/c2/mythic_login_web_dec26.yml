@@ -11,6 +11,9 @@ references:
 author: "@Syndikalist"
 date: '2026-12-04'
 tags:
+  - attack.resource_development
+  - attack.t1588.002
+  - attack.command_and_control
   - category.c2
 target:
   protocol: http
@@ -37,6 +40,7 @@ detection:
   condition: selection_redirect and selection_login
 identifies:
   product: Mythic
+  family: mythic
   category: c2
 confidence: high
 falsepositives:

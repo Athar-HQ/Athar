@@ -26,6 +26,7 @@ detection:
   condition: selection
 identifies:
   product: Agent Zero
+  family: agent-zero
   category: ai-infrastructure
 confidence: high
 falsepositives:
