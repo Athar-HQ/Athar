@@ -201,6 +201,8 @@ rules/
 │   ├── aof_vulnhunter_title_nov26.yml              VulnHunter title and body
 │   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title
 │   ├── 3proxy_admin_title_nov26.yml                3proxy web administration page title
+│   ├── arl_web_cert_dec26.yml                      ARL web interface self-signed certificate
+│   ├── arl_web_page_dec26.yml                      ARL web interface (资产灯塔系统)
 │   ├── beef_imitation_page_dec26.yml               BeEF hook server imitation page (Apache or IIS)
 │   ├── beef_login_page_dec26.yml                   BeEF admin login page (active, -probes)
 │   ├── bloodhound_login_page_dec26.yml             BloodHound CE login page (active, -probes)
