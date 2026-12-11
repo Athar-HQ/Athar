@@ -5,10 +5,10 @@ related:
     type: similar
 status: experimental
 description: |
-  Detects an HTTP-served copy of the NukeRat client GUI by its exact page
-  title and browser-only notice marker in client/gui/index.html. The client
-  is intended to run in Electron. This fingerprint identifies the client
-  interface, not an operational C2 server or proof of malicious activity.
+  Detects an HTTP-served NukeRat client interface by its exact page title
+  together with either the upstream browser-only notice or three HTML
+  markers observed in a deployed build: the relative favicon link, root
+  element ID and dark background colour.
 references:
   - https://github.com/nukeratframework/nukerat/blob/583fe3ca8a8bb8176c125478d1d8b782cfc7111c/client/gui/index.html#L7-L23
 author: '@Syndikalist'
@@ -21,10 +21,16 @@ target:
   protocol: http
   tls: auto
 detection:
-  selection_page:
+  selection_title:
     http.title: 'NukeRat Framework'
+  selection_notice:
     http.body|contains: 'nr-browser-only-notice'
-  condition: selection_page
+  selection_build:
+    http.body|contains|all:
+      - 'href="./favicon.png"'
+      - 'id="root"'
+      - 'background-color: #0b0b0b'
+  condition: selection_title and (selection_notice or selection_build)
 identifies:
   product: NukeRat Client
   family: nukerat
@@ -33,8 +39,7 @@ confidence: high
 falsepositives:
   - Static copies, mirrors or honeypots reproducing the client page.
 tests:
-  # Synthetic HTTP fixtures use literals from the pinned client template,
-  # not a captured live response. FOFA exposure was reported by the contributor.
+  # Template fixtures use literals from the pinned source.
   - name: NukeRat client template
     expect: match
     raw: |-
@@ -60,3 +65,44 @@ tests:
 
       <html><head><title>Electron desktop app</title></head>
       <body><div id="nr-browser-only-notice" role="alert"></div></body></html>
+  # Body observed by Censys. Only the HTTP status line and header are synthetic.
+  - name: Censys-observed client page without the browser-only notice
+    expect: match
+    raw: |-
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <!doctype html>
+      <html lang="zh-CN" spellcheck="false">
+        <head>
+          <meta charset="UTF-8" />
+          <link rel="icon" type="image/png" href="./favicon.png" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>NukeRat Framework</title>
+          <script type="module" crossorigin src="/assets/index-qMPbBaqw.js"></script>
+          <link rel="stylesheet" crossorigin href="/assets/index-RCUCQwq9.css">
+        </head>
+        <body style="background-color: #0b0b0b;">
+          <div id="root"></div>
+        </body>
+      </html>
+  - name: Build markers under another title
+    expect: no_match
+    response:
+      http.title: 'Admin'
+      http.body: '<link rel="icon" href="./favicon.png"><body style="background-color: #0b0b0b;"><div id="root"></div></body>'
+  - name: Branded build with another favicon
+    expect: no_match
+    response:
+      http.title: 'NukeRat Framework'
+      http.body: '<link rel="icon" href="/other.png"><body style="background-color: #0b0b0b;"><div id="root"></div></body>'
+  - name: Branded build with another root ID
+    expect: no_match
+    response:
+      http.title: 'NukeRat Framework'
+      http.body: '<link rel="icon" href="./favicon.png"><body style="background-color: #0b0b0b;"><div id="app"></div></body>'
+  - name: Branded build with another background colour
+    expect: no_match
+    response:
+      http.title: 'NukeRat Framework'
+      http.body: '<link rel="icon" href="./favicon.png"><body style="background-color: #ffffff;"><div id="root"></div></body>'
