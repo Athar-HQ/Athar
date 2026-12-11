@@ -1,0 +1,37 @@
+name: False positive or missed service
+description: A rule matches something it should not, or misses the service it describes
+labels: ["rule"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: File name or id of the rule.
+      placeholder: rules/c2/example_title_nov26.yml
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - The rule matched a service that is something else
+        - The rule did not match a service it should have
+    validations:
+      required: true
+  - type: textarea
+    id: response
+    attributes:
+      label: Response
+      description: >-
+        The response of the service to GET /, as received (status line, headers
+        and the relevant part of the body), or the engine's stored record. Remove
+        host names and addresses you may not share.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Product and version if you know them, the engine and query that found the host, how many hosts are affected.

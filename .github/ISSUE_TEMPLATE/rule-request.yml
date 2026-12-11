@@ -1,0 +1,32 @@
+name: Rule request
+description: Ask for a rule for a product, family or campaign
+labels: ["rule"]
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Product or family
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source
+      description: Links to the write-up, repository or post the hunt comes from.
+    validations:
+      required: true
+  - type: textarea
+    id: query
+    attributes:
+      label: Engine query
+      description: The engine and the exact query, if the hunt started as one.
+      render: text
+  - type: textarea
+    id: response
+    attributes:
+      label: A response
+      description: >-
+        One response to GET /, as received, or the engine's stored record for one
+        host: title, headers, favicon hash, certificate. A rule can't be written
+        without one.
+      render: text

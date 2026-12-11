@@ -113,6 +113,7 @@ One rule matches **one service**: one IP address and one port. Fingerprints that
 .
 ├── README.md               this file
 ├── AGENTS.md               instructions for AI agents (CLAUDE.md points to it)
+├── CONTRIBUTING.md         what a pull request needs and what reviewers look for
 ├── LICENSE                 MIT License for the CLI, the spec and the docs
 ├── LICENSE.Detection.Rules.md  Detection Rule License 1.1 for the rules
 ├── spec/
@@ -348,7 +349,7 @@ Exit codes: `0` everything passed, `1` rule errors or failed tests, `2` usage or
 
 ## Contributing rules
 
-Rules live in [rules/](rules/), one folder per category. Every rule needs at least one positive and one negative test, a reference to the public source of the hunt, and no engine syntax outside the `native` section. [rules/README.md](rules/README.md) has the conventions and a template. By contributing a rule you license it under the [DRL 1.1](LICENSE.Detection.Rules.md).
+Rules live in [rules/](rules/), one folder per category. Every rule needs at least one positive and one negative test, a reference to the public source of the hunt, and no engine syntax outside the `native` section. [rules/README.md](rules/README.md) has the conventions and a template. [CONTRIBUTING.md](CONTRIBUTING.md) says what reviewers look for. By contributing a rule you license it under the [DRL 1.1](LICENSE.Detection.Rules.md).
 
 You don't have to write the YAML by hand. Most hunts start as a FOFA, Shodan, Censys, ZoomEye, Modat, urlscan.io or Hunt.io query; give it to an AI coding agent in this repository together with a host it found, and ask for an Athar rule. [AGENTS.md](AGENTS.md) tells the agent how to map each engine's syntax to Athar fields, write the tests, and check the result with `athar verify` and `athar convert`.
 
