@@ -267,6 +267,8 @@ rules/
 │   ├── nps_web_redirect_nov26.yml                  nps web management redirect
 │   ├── pwndrop_redirect_nov26.yml                  pwndrop default redirect
 │   ├── pywssocks_page_nov26.yml                    Pywssocks server page
+│   ├── rengine_default_cert_dec26.yml              reNgine certificate from the shipped .env
+│   ├── rengine_login_page_dec26.yml                reNgine login page (active, -probes)
 │   ├── responder_smb_nov26.yml                     Responder SMB server GUID
 │   ├── reverse_ssh_cert_nov26.yml                  reverse_ssh certificate
 │   ├── rogue_jndi_ldap_reference_dec26.yml         Rogue JNDI LDAP payload reference (active, -probes)
