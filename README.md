@@ -367,7 +367,7 @@ c2/example_panel.yml  FAIL  0/1 tests passed
 
 | Flag | Effect |
 | --- | --- |
-| `-strict` | Warnings fail too: a missing positive or negative test, an unused selection, an unknown top-level key, a missing `category.*` tag. This repository's CI runs `athar verify -strict rules`. |
+| `-strict` | Warnings fail too: a missing positive or negative test, an unused selection, an unknown top-level key, a missing `category.*` tag, a `description` that doesn't start with "Detects", a path or URL value with an unescaped `?` (Sigma's one-character wildcard; write `\?`). This repository's CI runs `athar verify -strict rules`. |
 | `-q` | Print only rules with problems, plus the summary. |
 | `-no-color` | No colours, as for `scan`. |
 
