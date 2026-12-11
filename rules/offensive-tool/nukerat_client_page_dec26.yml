@@ -1,0 +1,62 @@
+title: Offensive Tool - NukeRat Client Interface
+id: 5e904194-67da-4a14-9f2d-370403a2a3d8
+related:
+  - id: c8e665c6-816f-4267-90d4-096e717f92c6
+    type: similar
+status: experimental
+description: |
+  Detects an HTTP-served copy of the NukeRat client GUI by its exact page
+  title and browser-only notice marker in client/gui/index.html. The client
+  is intended to run in Electron. This fingerprint identifies the client
+  interface, not an operational C2 server or proof of malicious activity.
+references:
+  - https://github.com/nukeratframework/nukerat/blob/583fe3ca8a8bb8176c125478d1d8b782cfc7111c/client/gui/index.html#L7-L23
+author: '@Syndikalist'
+date: 2026-12-11
+tags:
+  - attack.resource_development
+  - attack.t1588.002
+  - category.offensive-tool
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection_page:
+    http.title: 'NukeRat Framework'
+    http.body|contains: 'nr-browser-only-notice'
+  condition: selection_page
+identifies:
+  product: NukeRat Client
+  family: nukerat
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - Static copies, mirrors or honeypots reproducing the client page.
+tests:
+  # Synthetic HTTP fixtures use literals from the pinned client template,
+  # not a captured live response. FOFA exposure was reported by the contributor.
+  - name: NukeRat client template
+    expect: match
+    raw: |-
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <!doctype html><html><head><title>NukeRat Framework</title></head>
+      <body><div id="nr-browser-only-notice" role="alert">
+      <h1>Desktop app only</h1></div></body></html>
+  - name: NukeRat branded page without client markup
+    expect: no_match
+    raw: |-
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <html><head><title>NukeRat Framework</title></head>
+      <body><h1>NukeRat Framework</h1></body></html>
+  - name: Other page with copied notice markup
+    expect: no_match
+    raw: |-
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <html><head><title>Electron desktop app</title></head>
+      <body><div id="nr-browser-only-notice" role="alert"></div></body></html>
