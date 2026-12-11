@@ -120,7 +120,7 @@ Consumers that don't support host rules would ignore them. The scanner would get
 ## Next steps
 
 - [x] Decide standalone vs Sigma extension, pick a name, create the repository
-- [ ] Freeze the field taxonomy and write a JSON Schema
+- [ ] Freeze the field taxonomy and write a JSON Schema (the taxonomy is not frozen; an informative schema of the rule structure is in [spec/athar-rule.schema.json](../spec/athar-rule.schema.json), and a test keeps it in step with `athar verify`)
 - [ ] Run the baseline-probe measurement against FOFA, Shodan, Censys, ZoomEye and Modat
 - [x] Build the evaluator and `athar verify`, and run it in CI
 - [x] Build `athar scan` for TCP, TLS and HTTP on hosts, CIDR ranges and ports

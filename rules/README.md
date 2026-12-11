@@ -428,3 +428,13 @@ tests:
 native:
   <engine>: '<the query you originally used>'
 ```
+
+## Editor support
+
+[spec/athar-rule.schema.json](../spec/athar-rule.schema.json) is a JSON Schema of a rule's structure: its keys, their types and the controlled values. Editors that use the YAML language server complete keys and flag typos when a rule starts with this line:
+
+```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Athar-HQ/Athar/main/spec/athar-rule.schema.json
+```
+
+The schema is informative. It doesn't know the field names, the modifiers, the condition grammar or the tests; `athar verify` checks those, and the [specification](../spec/athar-spec.md) defines the format.
