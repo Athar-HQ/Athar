@@ -132,10 +132,17 @@ func (c *Compiled) FieldsUsed() map[string][]string {
 
 // Eval evaluates the rule against the responses of one service.
 func (c *Compiled) Eval(resp Responses) Result {
+	return c.EvalCached(resp, NewCache())
+}
+
+// EvalCached is Eval with a cache the caller shares between the rules it
+// evaluates on one service, so that a field many rules read, such as
+// http.body, is case-folded once and not once per rule.
+func (c *Compiled) EvalCached(resp Responses, cache *Cache) Result {
 	truth := make(map[string]bool, len(c.selections))
 	res := Result{Matched: []string{}} // never nil: JSON output needs [], not null
 	for name, s := range c.selections {
-		if s.match(resp) {
+		if s.match(resp, cache) {
 			truth[name] = true
 			res.Matched = append(res.Matched, name)
 		}
@@ -150,7 +157,7 @@ func (c *Compiled) Eval(resp Responses) Result {
 
 // selection is one named search identifier of the detection block.
 type selection interface {
-	match(Responses) bool
+	match(Responses, *Cache) bool
 	usedFields(add func(probe, field string))
 }
 
@@ -178,13 +185,13 @@ type mapSelection struct {
 	matchers []*fieldMatcher
 }
 
-func (s *mapSelection) match(resp Responses) bool {
+func (s *mapSelection) match(resp Responses, cache *Cache) bool {
 	f, ok := resp[s.probe]
 	if !ok {
 		return false
 	}
 	for _, m := range s.matchers {
-		if !m.match(f) {
+		if !m.match(f, cache) {
 			return false
 		}
 	}
@@ -194,9 +201,9 @@ func (s *mapSelection) match(resp Responses) bool {
 // anySelection is a list of maps (OR).
 type anySelection []*mapSelection
 
-func (s anySelection) match(resp Responses) bool {
+func (s anySelection) match(resp Responses, cache *Cache) bool {
 	for _, m := range s {
-		if m.match(resp) {
+		if m.match(resp, cache) {
 			return true
 		}
 	}
@@ -207,11 +214,11 @@ func (s anySelection) match(resp Responses) bool {
 // baseline response (OR).
 type keywordSelection []valueMatcher
 
-func (s keywordSelection) match(resp Responses) bool {
+func (s keywordSelection) match(resp Responses, cache *Cache) bool {
 	f := resp[DefaultProbe]
 	for _, vm := range s {
 		for _, name := range fields.Keyword {
-			if v, ok := f[name]; ok && v != nil && anyElement(v, vm) {
+			if v, ok := f[name]; ok && v != nil && anyElement(v, vm, cache) {
 				return true
 			}
 		}

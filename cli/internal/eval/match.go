@@ -28,7 +28,7 @@ type fieldMatcher struct {
 	values []valueMatcher // OR, or AND with all
 }
 
-func (m *fieldMatcher) match(f Fields) bool {
+func (m *fieldMatcher) match(f Fields, cache *Cache) bool {
 	v, present := f[m.field]
 	present = present && v != nil
 	if m.exists != nil {
@@ -38,7 +38,7 @@ func (m *fieldMatcher) match(f Fields) bool {
 		return false
 	}
 	for _, vm := range m.values {
-		ok := anyElement(v, vm)
+		ok := anyElement(v, vm, cache)
 		if m.all && !ok {
 			return false
 		}
@@ -51,30 +51,32 @@ func (m *fieldMatcher) match(f Fields) bool {
 
 // anyElement reports whether vm matches v, or any element of v if v is a list
 // (e.g. tls.cert.san or a repeated header).
-func anyElement(v any, vm valueMatcher) bool {
+func anyElement(v any, vm valueMatcher, cache *Cache) bool {
 	if list, ok := v.([]any); ok {
 		for _, e := range list {
-			if e != nil && vm.match(e) {
+			if e != nil && vm.match(e, cache) {
 				return true
 			}
 		}
 		return false
 	}
-	return vm.match(v)
+	return vm.match(v, cache)
 }
 
-type valueMatcher interface{ match(v any) bool }
+type valueMatcher interface {
+	match(v any, cache *Cache) bool
+}
 
 type regexMatcher struct{ re *regexp.Regexp }
 
-func (m regexMatcher) match(v any) bool { return m.re.MatchString(toString(v)) }
+func (m regexMatcher) match(v any, _ *Cache) bool { return m.re.MatchString(toString(v)) }
 
 type bytesMatcher struct {
 	op  string
 	val []byte
 }
 
-func (m bytesMatcher) match(v any) bool {
+func (m bytesMatcher) match(v any, _ *Cache) bool {
 	b := []byte(toString(v))
 	switch m.op {
 	case "contains":
@@ -92,7 +94,7 @@ type numberMatcher struct {
 	val float64
 }
 
-func (m numberMatcher) match(v any) bool {
+func (m numberMatcher) match(v any, _ *Cache) bool {
 	f, err := strconv.ParseFloat(toString(v), 64)
 	if err != nil {
 		return false
@@ -110,7 +112,7 @@ func (m numberMatcher) match(v any) bool {
 
 type cidrMatcher struct{ prefix netip.Prefix }
 
-func (m cidrMatcher) match(v any) bool {
+func (m cidrMatcher) match(v any, _ *Cache) bool {
 	a, err := netip.ParseAddr(toString(v))
 	return err == nil && m.prefix.Contains(a.Unmap())
 }
@@ -215,6 +217,13 @@ func compileValue(op, val string, cased, hexv bool) (valueMatcher, error) {
 			return nil, fmt.Errorf("invalid hex value %q", val)
 		}
 		return bytesMatcher{op, b}, nil
+	}
+
+	if lit, ok := literalValue(val); ok {
+		if cased {
+			return literalMatcher{op: op, val: lit}, nil
+		}
+		return literalMatcher{op: op, val: foldString(lit), fold: true}, nil
 	}
 
 	pat := wildcardToRegexp(val)

@@ -324,6 +324,7 @@ func (s *Scanner) Evaluate(svc *probe.Service) []output.Record {
 		probes []string
 	}
 	var hits []hit
+	cache := eval.NewCache() // one service: every rule reads the same fields
 	for _, c := range s.rules {
 		r := c.Rule
 		if r.Target.Transport == "udp" {
@@ -340,7 +341,7 @@ func (s *Scanner) Evaluate(svc *probe.Service) []output.Record {
 				probes = append(probes, id)
 			}
 		}
-		if res := c.Eval(resp); res.Match {
+		if res := c.EvalCached(resp, cache); res.Match {
 			sort.Strings(probes[1:])
 			hits = append(hits, hit{c, res, probes})
 		}
