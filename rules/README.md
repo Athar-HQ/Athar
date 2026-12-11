@@ -268,6 +268,8 @@ rules/
 │   ├── nettacker_page_dec26.yml                    OWASP Nettacker web interface
 │   ├── nps_error_page_nov26.yml                    nps server error page
 │   ├── nps_web_redirect_nov26.yml                  nps web management redirect
+│   ├── nukerat_client_favicon_dec26.yml            NukeRat client favicon
+│   ├── nukerat_client_page_dec26.yml               NukeRat client interface
 │   ├── pwndrop_redirect_nov26.yml                  pwndrop default redirect
 │   ├── pywssocks_page_nov26.yml                    Pywssocks server page
 │   ├── rengine_default_cert_dec26.yml              reNgine certificate from the shipped .env
