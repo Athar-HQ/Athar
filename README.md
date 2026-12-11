@@ -119,7 +119,8 @@ One rule matches **one service**: one IP address and one port. Fingerprints that
 │   └── athar-spec.md       the rule format (normative)
 ├── rules/                  the rule collection, one folder per category
 │   ├── README.md           naming, required tests, rule template
-│   └── offensive-tool/
+│   └── <category>/         ai-infrastructure, c2, cms, database, iot, malware-panel,
+│                           offensive-tool, phishing-kit, remote-access, web-server
 ├── cli/                    the athar command-line tool (Go)
 │   └── README.md           commands, architecture, how to release
 ├── go.mod                  Go module for the CLI
@@ -315,46 +316,18 @@ athar verify rules/
 ```
 
 ```text
-rules/offensive-tool/aof_artex_antifox_nov26.yml                 4/4 tests passed
-rules/offensive-tool/aof_artex_artex_favicon_nov26.yml           3/3 tests passed
-rules/offensive-tool/aof_artex_artex_nov26.yml                   5/5 tests passed
-rules/offensive-tool/aof_artex_basic_auth_nov26.yml              2/2 tests passed
-rules/offensive-tool/aof_artex_frontend_files_nov26.yml          6/6 tests passed
-rules/offensive-tool/aof_artex_llm_console_nov26.yml             3/3 tests passed
-rules/offensive-tool/aof_artex_nov26.yml                         7/7 tests passed
+rules/ai-infrastructure/chainlit_page_nov26.yml                  3/3 tests passed
+rules/ai-infrastructure/chromadb_trace_header_nov26.yml          3/3 tests passed
+…
+rules/offensive-tool/aof_artex_nov26.yml                         14/14 tests passed
 rules/offensive-tool/aof_artex_opx_nov26.yml                     3/3 tests passed
-rules/offensive-tool/aof_artex_rebrands_nov26.yml                7/7 tests passed
-rules/offensive-tool/aof_artex_stylesheet_nov26.yml              4/4 tests passed
-rules/offensive-tool/aof_autocve_favicon_nov26.yml               2/2 tests passed
-rules/offensive-tool/aof_autocve_favicon_sha256_nov26.yml        2/2 tests passed
-rules/offensive-tool/aof_autocve_nov26.yml                       2/2 tests passed
-rules/offensive-tool/aof_cairn_cert_nov26.yml                    2/2 tests passed
-rules/offensive-tool/aof_cairn_cert_org_nov26.yml                2/2 tests passed
-rules/offensive-tool/aof_cairn_nov26.yml                         6/6 tests passed
-rules/offensive-tool/aof_cyberstrikeai_cert_nov26.yml            2/2 tests passed
-rules/offensive-tool/aof_cyberstrikeai_favicon_nov26.yml         2/2 tests passed
-rules/offensive-tool/aof_cyberstrikeai_favicon_sha256_nov26.yml  2/2 tests passed
-rules/offensive-tool/aof_cyberstrikeai_nov26.yml                 3/3 tests passed
-rules/offensive-tool/aof_cyberstrikeai_wordmark_nov26.yml        3/3 tests passed
-rules/offensive-tool/aof_deepaudit_favicon_nov26.yml             2/2 tests passed
-rules/offensive-tool/aof_deepaudit_favicon_sha256_nov26.yml      2/2 tests passed
-rules/offensive-tool/aof_deepaudit_nov26.yml                     2/2 tests passed
-rules/offensive-tool/aof_pentagi_cert_nov26.yml                  3/3 tests passed
-rules/offensive-tool/aof_pentagi_cert_san_nov26.yml              2/2 tests passed
-rules/offensive-tool/aof_pentagi_favicon_nov26.yml               4/4 tests passed
-rules/offensive-tool/aof_pentagi_favicon_sha256_nov26.yml        4/4 tests passed
-rules/offensive-tool/aof_redamon_favicon_nov26.yml               3/3 tests passed
-rules/offensive-tool/aof_redamon_favicon_sha256_nov26.yml        3/3 tests passed
-rules/offensive-tool/aof_redamon_nov26.yml                       2/2 tests passed
-rules/offensive-tool/aof_strix_favicon_nov26.yml                 2/2 tests passed
-rules/offensive-tool/aof_strix_favicon_sha256_nov26.yml          2/2 tests passed
-rules/offensive-tool/aof_strix_nov26.yml                         2/2 tests passed
-rules/offensive-tool/aof_strix_server_nov26.yml                  2/2 tests passed
+…
+rules/web-server/traefik_default_cert_nov26.yml                  3/3 tests passed
 
-35 rules, 0 failed; 107/107 tests passed; 0 errors, 0 warnings
+176 rules, 0 failed; 520/520 tests passed; 0 errors, 0 warnings
 ```
 
-Use it while you write a rule. Here a test response lacks the body string the rule requires, and the rule has no negative test yet:
+That was the collection on 30 November 2026, shortened; it grows with every pull request. Use it while you write a rule. Here a test response lacks the body string the rule requires, and the rule has no negative test yet:
 
 ```text
 $ athar verify c2/example_panel.yml
