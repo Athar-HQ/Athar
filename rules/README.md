@@ -102,6 +102,7 @@ rules/
 │   ├── redguard_redirect_dec26.yml                 RedGuard redirector
 │   ├── remcos_trails_certificates_dec26.yml            Remcos-associated TLS certificate reuse
 │   ├── rogue_c2_body_nov26.yml                     Rogue C2 page
+│   ├── roofdeck_mkcert_issuer_dec26.yml            ROOFDECK-associated TLS certificate issuer
 │   ├── salt_typhoon_ssh_banner_nov26.yml           Salt Typhoon ClosedSSH banner
 │   ├── sectoprat_banner_dec26.yml                  SectopRAT encryption status banner
 │   ├── sectoprat_http_dec26.yml                    SectopRAT HTTP 404 with wildcard Host header
@@ -193,6 +194,7 @@ rules/
 │   ├── aof_cyberstrikeai_favicon_sha256_nov26.yml  favicon, SHA-256
 │   ├── aof_cyberstrikeai_wordmark_nov26.yml        wordmark in the classic interface
 │   ├── aof_decepticon_nov26.yml                    Decepticon legacy dashboard title
+│   ├── aof_decepticon_sandbox_dec26.yml            Decepticon sandbox daemon Swagger UI (opt-in)
 │   ├── aof_deepaudit_nov26.yml                     DeepAudit title
 │   ├── aof_deepaudit_favicon_nov26.yml             favicon, MurmurHash3
 │   ├── aof_deepaudit_favicon_sha256_nov26.yml      favicon, SHA-256
@@ -215,6 +217,7 @@ rules/
 │   ├── aof_pentest_copilot_local_ui_dec26.yml      Pentest Copilot Local Frontend
 │   ├── aof_pentest_swarm_local_deck_dec26.yml      Pentest Swarm AI Local Operations Deck
 │   ├── aof_pentestcode_nov26.yml                   PentestCode web interface title
+│   ├── aof_phalanx_warroom_dec26.yml               PHALANX War Room dashboard
 │   ├── aof_redamon_nov26.yml                       RedAmon title
 │   ├── aof_redamon_favicon_nov26.yml               favicons, MurmurHash3
 │   ├── aof_redamon_favicon_sha256_nov26.yml        favicons, SHA-256
