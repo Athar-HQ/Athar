@@ -245,6 +245,8 @@ rules/
 │   ├── burp_collaborator_server_nov26.yml          Burp Collaborator server header
 │   ├── chisel_cert_dec26.yml                       Chisel certificate names
 │   ├── chisel_server_nov26.yml                     Chisel server, health and version endpoints
+│   ├── dnslog_go_echo_fallback_dec26.yml           DNSlog-GO "Echo:" fallback on its web port (active, -probes)
+│   ├── dnslog_go_page_dec26.yml                    DNSlog-GO callback logger web interface
 │   ├── frp_not_found_page_nov26.yml                frp server not-found page
 │   ├── goshs_server_header_nov26.yml               goshs server header, with version
 │   ├── gowitness_title_nov26.yml                   gowitness report server title
