@@ -20,7 +20,7 @@ The Go module sits at the repository root (`go.mod`), so one version tag version
 go test ./...
 ```
 
-If `nuclei` is on the `PATH`, `go test` also converts every rule to a Nuclei template and runs it against local servers that answer like the rule's tests. If `nmap` is, it does the same with `athar.nse`, and runs `athar scan` and `athar.nse` on the same raw responses to check that they read every field alike. `go test -short` skips these.
+If `nuclei` is on the `PATH`, `go test` also converts every rule to a Nuclei template and runs it against local servers that answer like the rule's tests. If `nmap` is, it does the same with `athar.nse`, and runs `athar scan` and `athar.nse` on the same raw responses to check that they read every field alike. `go test -short` skips these. With `ATHAR_TEST_RULES` set to rule files (paths from the repository root, separated by spaces), only those rules run in the scanners and the scanner tests that are about the converters are skipped; CI sets it for pull requests that change nothing but rules.
 
 ```bash
 go run ./cli/cmd/athar verify -strict rules
