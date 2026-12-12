@@ -14,11 +14,13 @@ description: |
   uses one signal, confirm hits with those rules. The icon is the project's
   own, not a create-next-app default. The ScopeWeaver fork ships the same
   icon, so a ScopeWeaver console whose title was changed still matches.
+  The SHA-256 of the original ICO also matches. Derivatives share this file.
 references:
+  - https://github.com/bdg9412/artex-ko-plus/blob/556495c52ce724f02858b02d0efd61af93dcac1b/web/src/app/favicon.ico
   - https://x.com/MalGamy12/status/2115089738403037207
 author: Gameel Ali (@MalGamy12)
 date: 2026-11-25
-modified: 2026-12-01
+modified: 2026-12-12
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -30,9 +32,8 @@ target:
   ports: [8787, 8790, 8443, 443, 80]   # most consoles listen on 8787 (Modat, 2026-11-25)
 detection:
   selection_icon:
-    http.favicon.mmh3:
-      - -576220750
-      - -1898746557
+    - http.favicon.mmh3: [-576220750, -1898746557]
+    - http.favicon.sha256: 8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b
   filter_scopeweaver:
     http.title|startswith: 'ScopeWeaver'
   condition: selection_icon and not filter_scopeweaver
@@ -43,6 +44,7 @@ identifies:
 confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
+  - Different icons can collide on the 32-bit MurmurHash3 values
   - Unrelated sites that reuse the same icon file
 tests:
   # Minimal samples built from the published favicon hash, not captured responses.
@@ -71,6 +73,15 @@ tests:
     response:
       http.title: 'GOOGTEX — 자율 침투 테스트 콘솔'
       http.favicon.mmh3: 1234567890
+  - name: Original ICO by SHA-256
+    expect: match
+    response:
+      http.favicon.sha256: 8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b
+  - name: ScopeWeaver with the original ICO SHA-256
+    expect: no_match
+    response:
+      http.title: ScopeWeaver
+      http.favicon.sha256: 8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b
 native:
   fofa: 'icon_hash="-576220750" || icon_hash="-1898746557"'
   shodan: 'http.favicon.hash:-576220750,-1898746557'
