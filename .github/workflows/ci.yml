@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # a pull request's merge commit and its base
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
@@ -28,6 +30,25 @@ jobs:
           sudo apt-get install -y -q nmap
           go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@v3.11.1
       - run: go vet ./...
+      - name: Pick the rules to run in the scanners
+        # A pull request that changes only rule files (and the layout list)
+        # runs only those rules in Nmap and Nuclei, and skips the scanner
+        # tests that are about the converters: main already ran those with
+        # every rule. Anything else, and every push to main, runs it all.
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD)
+          if echo "$changed" | grep -qvE '^rules/(README\.md|[a-z0-9-]+/[A-Za-z0-9_.-]+\.ya?ml)$'; then
+            echo "Files outside rules/ changed: all rules run."
+            exit 0
+          fi
+          rules=$(git diff --name-only --diff-filter=d HEAD^1 HEAD | grep -E '\.ya?ml$' | paste -sd ' ' - || true)
+          if [ -z "${rules// /}" ]; then
+            echo "No rule file was added or changed: all rules run."
+            exit 0
+          fi
+          echo "Only rules changed: $rules"
+          echo "ATHAR_TEST_RULES=$rules" >> "$GITHUB_ENV"
       - run: go test ./...
         env:
           ATHAR_REQUIRE_SCANNERS: "1"
