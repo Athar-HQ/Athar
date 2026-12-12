@@ -17,7 +17,11 @@ Most contributions are rules. This page says what a rule pull request needs, wha
    go run ./cli/cmd/athar convert rules/<category>/<file>.yml
    ```
 
-4. Add the rule to the layout list in [rules/README.md](rules/README.md) and open the pull request.
+4. Regenerate the layout list in [rules/README.md](rules/README.md) and open the pull request. The list is written from the rule files; don't edit it by hand, CI fails when it is out of date:
+
+   ```bash
+   go run ./scripts/rules-layout
+   ```
 
 One product per pull request is easiest to review. Several rules for one product (title, favicon, certificate) belong together.
 
