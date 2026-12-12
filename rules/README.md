@@ -10,9 +10,12 @@ One folder per category, using the controlled category list from the spec:
 rules/
 ├── ai-infrastructure/
 │   ├── agent_zero_web_dec26.yml                    Agent Zero console and login page
+│   ├── ailice_web_dec26.yml                       AIlice Web Interface
+│   ├── autogen_studio_api_dec26.yml               AutoGen Studio API (opt-in OpenAPI probe)
 │   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
 │   ├── comfyui_title_dec26.yml                     ComfyUI frontend title
+│   ├── deerflow_web_dec26.yml                     DeerFlow Web Interface
 │   ├── flowise_title_dec26.yml                     Flowise console title
 │   ├── gradio_config_nov26.yml                     Gradio application, with version
 │   ├── hermes_agent_web_dec26.yml                  Hermes Agent web interface
@@ -21,10 +24,16 @@ rules/
 │   ├── litellm_title_nov26.yml                     LiteLLM proxy API documentation title
 │   ├── mlflow_page_nov26.yml                       MLflow tracking server page
 │   ├── ollama_body_dec26.yml                       Ollama root response body
+│   ├── omniharness_web_dec26.yml                  OmniHarness Web Interface
 │   ├── open_webui_title_dec26.yml                  Open WebUI frontend title
+│   ├── openclaw_web_dec26.yml                     OpenClaw Control Web Interface
+│   ├── openhands_web_dec26.yml                    OpenHands Web Interface
+│   ├── openharness_web_dec26.yml                  OpenHarness Studio Web Interface
+│   ├── openjarvis_web_dec26.yml                   OpenJarvis Web Interface
 │   ├── optuna_dashboard_nov26.yml                  Optuna Dashboard, redirect and probed title
 │   ├── phoenix_version_header_nov26.yml            Arize Phoenix version header
 │   ├── qdrant_root_nov26.yml                       Qdrant root document, with version
+│   ├── raven_web_dec26.yml                        Raven Web Interface
 │   ├── streamlit_page_nov26.yml                    Streamlit application shell
 │   └── tensorboard_page_nov26.yml                  TensorBoard page
 ├── c2/
@@ -153,10 +162,15 @@ rules/
 │   ├── aof_agenticpentest_web_dec26.yml            AgenticPentest web interface
 │   ├── aof_ai_infra_guard_favicon_nov26.yml        AI-Infra-Guard favicon
 │   ├── aof_ai_infra_guard_page_nov26.yml           AI-Infra-Guard web console page
+│   ├── aof_ai_pentest_lab_dec26.yml                AI Pentest Lab Platform
 │   ├── aof_aida_nov26.yml                          AIDA dashboard title
 │   ├── aof_airecon_web_dec26.yml                   AIRecon web interface
+│   ├── aof_artex_aegisloop_dec26.yml               AegisLoop
+│   ├── aof_artex_bob_research_labs_dec26.yml       Bob Research Labs
 │   ├── aof_artex_cc_web_dec26.yml                  ARTEX-CC web interface
 │   ├── aof_aiscan_n_login_dec26.yml                AiScan-N web login
+│   ├── aof_artex_favicon_png_dec26.yml             ARTEX complete PNG favicon
+│   ├── aof_artex_favicon_truncated_censys_dec26.ymlARTEX truncated favicon (Censys)
 │   ├── aof_artex_nov26.yml                         family rule
 │   ├── aof_artex_antifox_nov26.yml                 AntiFox variant
 │   ├── aof_artex_antifox_favicon_nov26.yml         AntiFox favicon, MurmurHash3
@@ -184,6 +198,8 @@ rules/
 │   ├── aof_cairn_cert_org_nov26.yml                the fork's certificate, organisation
 │   ├── aof_cairn_public_page_dec26.yml             Cairn English Console
 │   ├── aof_cairn_stock_icon_dec26.yml              Cairn Favicon
+│   ├── aof_cat_dec26.yml                           Cat console
+│   ├── aof_cat_favicon_dec26.yml                   Cat favicons
 │   ├── aof_clearwing_public_page_dec26.yml         Clearwing Web Interface
 │   ├── aof_cyber_harness_nov26.yml                 cyber-harness workbench title and theme key
 │   ├── aof_chufeng_agent_core_web_dec26.yml        Chufeng Agent Core web interface
@@ -198,6 +214,10 @@ rules/
 │   ├── aof_deepaudit_nov26.yml                     DeepAudit title
 │   ├── aof_deepaudit_favicon_nov26.yml             favicon, MurmurHash3
 │   ├── aof_deepaudit_favicon_sha256_nov26.yml      favicon, SHA-256
+│   ├── aof_hackdog_dec26.yml                       HACK DOG console
+│   ├── aof_hackdog_favicon_dec26.yml               HACK DOG favicons
+│   ├── aof_hackerai_favicon_dec26.yml              HackerAI family favicon
+│   ├── aof_hackerai_kangcopas_dec26.yml            KangCopas AI
 │   ├── aof_hexstrike_ai_document_dec26.yml         HexStrike AI Tools API (opt-in)
 │   ├── aof_jiutouniao_web_dec26.yml                Jiutouniao web interface
 │   ├── aof_kestrel_agent_public_page_dec26.yml     Kestrel Agent Dashboard
@@ -218,10 +238,12 @@ rules/
 │   ├── aof_pentest_swarm_local_deck_dec26.yml      Pentest Swarm AI Local Operations Deck
 │   ├── aof_pentestcode_nov26.yml                   PentestCode web interface title
 │   ├── aof_phalanx_warroom_dec26.yml               PHALANX War Room dashboard
+│   ├── aof_qtzuu_dec26.yml                         Qtzuu workbench
 │   ├── aof_redamon_nov26.yml                       RedAmon title
 │   ├── aof_redamon_favicon_nov26.yml               favicons, MurmurHash3
 │   ├── aof_redamon_favicon_sha256_nov26.yml        favicons, SHA-256
 │   ├── aof_redcell_nov26.yml                       RedCell console title
+│   ├── aof_redwitness_web_dec26.yml                RedWitness
 │   ├── aof_sapper_v2_web_dec26.yml                 sapper-v2 web interface
 │   ├── aof_strikeagent_atkbrain_web_dec26.yml      StrikeAgent AtkBrain-Flash web interface
 │   ├── aof_strix_nov26.yml                         Strix results viewer title
