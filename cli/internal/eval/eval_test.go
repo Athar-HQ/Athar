@@ -416,3 +416,44 @@ func TestRunTestsValuesAsWritten(t *testing.T) {
 		}
 	}
 }
+
+// A selection checks its short fields before the fields that hold a whole
+// response, whatever order the rule wrote them in, and matches the same.
+func TestShortFieldsFirst(t *testing.T) {
+	c := compile(t, `
+sel:
+  http.body|contains: marker
+  http.headers_raw|contains: 'Server: x'
+  http.status_code: 200
+  http.title: Console
+  service.banner|contains: hello
+  tls.cert.subject.cn: example
+condition: sel`)
+	var order []string
+	for _, m := range c.selections["sel"].(*mapSelection).matchers {
+		order = append(order, m.field)
+	}
+	want := "http.status_code http.title tls.cert.subject.cn http.body http.headers_raw service.banner"
+	if got := strings.Join(order, " "); got != want {
+		t.Errorf("matcher order:\n got %s\nwant %s", got, want)
+	}
+
+	full := Fields{
+		"http.body": "a marker", "http.headers_raw": "HTTP/1.1 200 OK\r\nServer: x\r\n", "http.status_code": 200,
+		"http.title": "Console", "service.banner": "hello", "tls.cert.subject.cn": "example",
+	}
+	if !c.Eval(baseline(full)).Match {
+		t.Error("no match with every field as the rule asks")
+	}
+	for field := range full {
+		f := Fields{}
+		for k, v := range full {
+			if k != field {
+				f[k] = v
+			}
+		}
+		if c.Eval(baseline(f)).Match {
+			t.Errorf("match without %s", field)
+		}
+	}
+}

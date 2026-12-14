@@ -179,6 +179,10 @@ func (s keywordSelection) usedFields(add func(probe, field string)) {
 	}
 }
 
+// longText are the fields that hold a whole response, where a search costs
+// far more than on any other field.
+var longText = map[string]bool{"http.body": true, "http.headers_raw": true, "service.banner": true}
+
 // mapSelection is a map of field conditions (AND), bound to one probe.
 type mapSelection struct {
 	probe    string
@@ -290,6 +294,12 @@ func compileMap(name string, m map[string]any, probes map[string]rule.Probe) (*m
 	if len(s.matchers) == 0 {
 		return nil, fmt.Errorf("%s: no field conditions", name)
 	}
+	// The conditions are ANDed and match stops at the first that fails, so
+	// the order doesn't change the result, only the cost: a title, a status
+	// or a header is checked before the whole body is searched.
+	sort.SliceStable(s.matchers, func(i, j int) bool {
+		return !longText[s.matchers[i].field] && longText[s.matchers[j].field]
+	})
 	return s, nil
 }
 
