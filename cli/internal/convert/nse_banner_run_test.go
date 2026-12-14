@@ -36,6 +36,7 @@ func holdServer(t *testing.T, handle func(net.Conn)) int {
 // can't hold a banner read past athar.timeout, and a rule's read.timeout_ms
 // can't extend a TCP probe's read past it.
 func TestNSEBannerReadIsBounded(t *testing.T) {
+	converterOnly(t)
 	bin := nmapBin(t)
 	for _, tt := range []struct {
 		name   string

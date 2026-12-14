@@ -52,24 +52,13 @@ import (
 // and extracted values; a superset one must at least find every match.
 func TestNSERulesRun(t *testing.T) {
 	bin := nmapBin(t)
-	files, err := rule.Files([]string{"../../../rules"})
-	if err != nil {
-		t.Fatal(err)
-	}
-	var rules []*rule.Rule
-	for _, f := range files {
-		r, err := rule.Load(f)
-		if err != nil {
-			t.Fatal(err)
-		}
-		rules = append(rules, r)
-	}
-	nseCheck(t, bin, rules, nil, false)
+	nseCheck(t, bin, repositoryRules(t), nil, false)
 }
 
 // TestNSEFeaturesRun checks conversions the repository's rules don't use
 // yet, strictly.
 func TestNSEFeaturesRun(t *testing.T) {
+	converterOnly(t)
 	bin := nmapBin(t)
 	rules, icon := featureRules(t)
 	port := func(u string) int {
@@ -89,6 +78,7 @@ func TestNSEFeaturesRun(t *testing.T) {
 // and compares what they report: which rules match, and every field value,
 // read back through extract.
 func TestNSEMatchesScan(t *testing.T) {
+	converterOnly(t)
 	bin := nmapBin(t)
 	servers := diffServers(t)
 	var ports []int
@@ -157,6 +147,7 @@ func TestNSEMatchesScan(t *testing.T) {
 // and its variants as athar scan does: the family entry is left out when a
 // variant matched, and the variants carry the values the family extracted.
 func TestNSEVariantCarriesFamilyExtract(t *testing.T) {
+	converterOnly(t)
 	bin := nmapBin(t)
 	const family, byHeader, byServer = "30000000-0000-4000-8000-000000000001", "30000000-0000-4000-8000-000000000002", "30000000-0000-4000-8000-000000000003"
 	var rules []*rule.Rule
@@ -233,6 +224,7 @@ confidence: medium
 // keep both scanners from trying TLS, so it matched the plaintext "400 Bad
 // Request" of a TLS server, and an http rule never got the banner it reads.
 func TestNSERuleAloneMatchesScan(t *testing.T) {
+	converterOnly(t)
 	bin := nmapBin(t)
 	srv := httptest.NewTLSServer(http.NotFoundHandler())
 	defer srv.Close()
@@ -293,6 +285,7 @@ func truncatedAlike(field, a, b string) bool {
 // icons longer than http.body keeps. Both hash them whole up to the same
 // limit, and neither hashes one that is longer or cut short.
 func TestNSEHashesWholeBodies(t *testing.T) {
+	converterOnly(t)
 	bin := nmapBin(t)
 	var lines strings.Builder
 	for i := 0; lines.Len() < 3<<20; i++ {
@@ -410,6 +403,7 @@ func union(a, b map[string]string) map[string]bool {
 // prints a line feed as a new line, which could read like another match.
 // The XML output keeps the value.
 func TestNSEOutputLineFeed(t *testing.T) {
+	converterOnly(t)
 	bin := nmapBin(t)
 	r := parse(t, "linefeed.yml", `
 title: line feed in extract
@@ -514,6 +508,9 @@ func nseCheck(t *testing.T, bin string, rules []*rule.Rule, cases []nseCase, str
 		cases[i].fid = fids[cases[i].rule]
 		ports = append(ports, cases[i].port)
 	}
+	if len(ports) == 0 {
+		t.Skip("no test response to run in nmap")
+	}
 	got := map[int]map[string]nseMatch{}
 	for _, group := range nseGroups(rules) {
 		for port, ms := range runNSE(t, bin, group, ports, "athar.probes") {
@@ -546,7 +543,7 @@ func nseCheck(t *testing.T, bin string, rules []*rule.Rule, cases []nseCase, str
 			}
 		}
 	}
-	if matches == 0 {
+	if matches == 0 && os.Getenv(rulesEnv) == "" {
 		t.Errorf("athar.nse matched nothing; the harness is broken")
 	}
 	t.Logf("%d test responses checked with nmap (%d matches), %d skipped", len(cases), matches, skipped)
