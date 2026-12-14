@@ -87,7 +87,7 @@ athar convert -t nuclei -o templates/ rules/
 athar scan -r rules/ -p 80,443,8000-8100 10.0.0.0/24
 ```
 
-To look up a query without installing anything, use the [query browser](https://athar-hq.github.io/Athar/): pick a platform and a service and copy the query, Nuclei template or Nmap script data. It is rebuilt from the rules on every change to `main`.
+To look up a query without installing anything, use the [query browser](https://athar-hq.github.io/Athar/): pick a platform and a service and copy the query, Nuclei template or Nmap script data, or open the query directly on the engine's website. It is rebuilt from the rules on every change to `main`.
 
 For internet-wide hunting the commands can be combined: run a converted query in the engine, filter the export with `athar match`, then pass the remaining hosts to `athar scan` to confirm they are still live. That is one way to use them together, not a required order.
 

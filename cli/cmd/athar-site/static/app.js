@@ -22,6 +22,21 @@ const SCANNER_MEANING = {
   unsupported: 'Nothing meaningful is left, so there is no template.',
 };
 
+// Links that open a query on the engine's website (checked 2026-12-14). The
+// parameters after Hunt.io's query are the ones its portal sets itself.
+const base64 = q => btoa(String.fromCharCode(...new TextEncoder().encode(q)));
+const SEARCH = {
+  fofa: q => 'https://en.fofa.info/result?qbase64=' + encodeURIComponent(base64(q)),
+  shodan: q => 'https://www.shodan.io/search?query=' + encodeURIComponent(q),
+  censys: q => 'https://platform.censys.io/search?q=' + encodeURIComponent(q),
+  zoomeye: q => 'https://www.zoomeye.ai/searchResult?q=' + encodeURIComponent(base64(q)),
+  modat: q => 'https://magnify.modat.io/search?query=' + encodeURIComponent(q),
+  urlscan: q => 'https://urlscan.io/search/#' + encodeURIComponent(q),
+  huntio: q => 'https://portal.hunt.io/sql?' + new URLSearchParams({
+    sql: q, run: true, page: 0, size: 25, sizeWasCapped: false, hl: true, ec: true, tf: 30, hasExplicitTimeframe: false, tab: 'results',
+  }),
+};
+
 const $ = id => document.getElementById(id);
 const state = { t: '', s: '', r: '', q: '', c: '' };
 let index, shown = {};
@@ -150,6 +165,10 @@ function card(r, conv) {
       el('div', { class: 'actions' },
         copyButton(conv.template ? 'Copy' : 'Copy query', () => text),
         conv.file && el('button', { type: 'button', class: 'btn', onclick: () => download(conv.file, text) }, `Download ${conv.file}`),
+        conv.query && SEARCH[t.id] && el('a', {
+          class: 'btn quiet', href: SEARCH[t.id](conv.query), target: '_blank', rel: 'noopener noreferrer',
+          title: `Runs this query on ${t.name} in a new tab. Some searches need an account there.`,
+        }, `Open in ${t.name} ↗`),
         copyButton('Copy link', () => new URL(hash({ r: r.name, q: '', c: '' }), location.href).href, 'btn quiet')),
     ] : [
       list,
@@ -208,7 +227,7 @@ async function renderDetail() {
       el('div', {},
         el('p', { class: 'label' }, `${t.name}  //  ${s.categories.join(', ')}`),
         el('h2', {}, s.name),
-        el('p', {}, `${usable(s, t.id)} of ${plural(s.rules.length, 'rule')} ${t.scanner ? 'convert' : 'have a query'}`)),
+        el('p', {}, `${usable(s, t.id)} of ${plural(s.rules.length, 'rule')} ${t.scanner ? (s.rules.length === 1 ? 'converts' : 'convert') : (s.rules.length === 1 ? 'has a query' : 'have a query')}`)),
       withQuery.length > 1 && copyButton(`Copy all ${withQuery.length} queries`, () =>
         withQuery.map(r => `# ${r.title}\n# ${r.author}, ${ruleURL(r)} (DRL 1.1)\n${conv[r.name].query}\n`).join('\n'))),
     t.id === 'nse' && usable(s, t.id) > 0 ? nseHint() : '',
