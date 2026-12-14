@@ -235,6 +235,7 @@ rules/
 │   ├── aof_pentagi_public_page_dec26.yml           PentAGI Web Interface
 │   ├── aof_pentest_ai_document_dec26.yml           Pentest-AI Dashboard (opt-in)
 │   ├── aof_pentest_copilot_local_ui_dec26.yml      Pentest Copilot Local Frontend
+│   ├── aof_pentest_swarm_dashboard_dec26.yml       Pentest Swarm AI standalone Next.js dashboard
 │   ├── aof_pentest_swarm_local_deck_dec26.yml      Pentest Swarm AI Local Operations Deck
 │   ├── aof_pentestcode_nov26.yml                   PentestCode web interface title
 │   ├── aof_phalanx_warroom_dec26.yml               PHALANX War Room dashboard
