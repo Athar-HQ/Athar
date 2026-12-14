@@ -32,7 +32,7 @@ go build -o athar ./cli/cmd/athar
 
 ## Query browser
 
-[athar-hq.github.io/Athar](https://athar-hq.github.io/Athar/) shows every rule's queries and templates without the CLI. `athar-site` converts all rules and writes a static page: one index of services and rules, and one JSON file per target that the page loads when someone picks that target. The page's HTML, CSS and JavaScript are in [cmd/athar-site/static](cmd/athar-site/static), without a framework or anything loaded from other sites. The [pages workflow](../.github/workflows/pages.yml) verifies the rules and publishes the page on every push to `main`. A new convert target appears by itself; give it a display name in `targetNames`.
+[athar-hq.github.io/Athar](https://athar-hq.github.io/Athar/) shows every rule's queries and templates without the CLI. `athar-site` converts all rules and writes a static page: one index of services and rules, and one JSON file per target that the page loads when someone picks that target. The page's HTML, CSS and JavaScript are in [cmd/athar-site/static](cmd/athar-site/static), without a framework or anything loaded from other sites. The [pages workflow](../.github/workflows/pages.yml) verifies the rules and publishes the page on every push to `main`. A new convert target appears by itself; give it a display name in `targetNames` and, if the engine has links that open a query, its link in `SEARCH` in `app.js`.
 
 To try it locally:
 
