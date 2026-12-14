@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Service fingerprints as ready-made queries for FOFA, Shodan, Censys, ZoomEye, Modat Magnify, urlscan.io and Hunt.io, Nuclei templates and Nmap script data.">
+<title>Athar – service fingerprints as search queries</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="data/index.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">
+    <img src="logo.svg" alt="" width="76" height="76">
+    <div>
+      <h1>ATHAR</h1>
+      <p class="tagline">Portable service fingerprints</p>
+    </div>
+  </div>
+  <div class="intro">
+    <p class="kicker">Query browser</p>
+    <p>Pick your platform, pick a service and copy the query. Every query comes from a tested Athar rule.</p>
+  </div>
+  <nav aria-label="Project">
+    <a href="https://github.com/Athar-HQ/Athar">GitHub</a>
+    <a href="https://github.com/Athar-HQ/Athar/blob/main/spec/athar-spec.md">Rule format</a>
+    <a href="https://github.com/Athar-HQ/Athar/releases/latest">CLI</a>
+  </nav>
+</header>
+<div class="rule" aria-hidden="true"></div>
+
+<div class="platforms" id="platforms">
+  <fieldset><legend>Search engines</legend><div class="chips" id="engines"></div></fieldset>
+  <fieldset><legend>Scanners</legend><div class="chips" id="scanners"></div></fieldset>
+</div>
+
+<main>
+  <section class="list" aria-label="Services">
+    <div class="filters">
+      <input type="search" id="search" placeholder="Search services, rules, tags, authors" aria-label="Search services, rules, tags and authors" autocomplete="off" spellcheck="false">
+      <select id="category" aria-label="Category"></select>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <table>
+      <thead><tr><th scope="col">Service</th><th scope="col" class="cat">Category</th><th scope="col" id="col">Rules</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <section class="detail" id="detail" aria-label="Queries" tabindex="-1"></section>
+</main>
+
+<footer>
+  <p>Rules are licensed under the <a href="https://github.com/Athar-HQ/Athar/blob/main/LICENSE.Detection.Rules.md">Detection Rule License 1.1</a>: keep the author and a link to the rule when you share a query.</p>
+  <p id="build"></p>
+</footer>
+<noscript><p class="message">This page needs JavaScript. The rules are also on <a href="https://github.com/Athar-HQ/Athar/tree/main/rules">GitHub</a>.</p></noscript>
+</body>
+</html>

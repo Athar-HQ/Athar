@@ -30,6 +30,20 @@ go run ./cli/cmd/athar verify -strict rules
 go build -o athar ./cli/cmd/athar
 ```
 
+## Query browser
+
+[athar-hq.github.io/Athar](https://athar-hq.github.io/Athar/) shows every rule's queries and templates without the CLI. `athar-site` converts all rules and writes a static page: one index of services and rules, and one JSON file per target that the page loads when someone picks that target. The page's HTML, CSS and JavaScript are in [cmd/athar-site/static](cmd/athar-site/static), without a framework or anything loaded from other sites. The [pages workflow](../.github/workflows/pages.yml) verifies the rules and publishes the page on every push to `main`. A new convert target appears by itself; give it a display name in `targetNames`.
+
+To try it locally:
+
+```bash
+go run ./cli/cmd/athar-site -o /tmp/athar-site
+```
+
+```bash
+python3 -m http.server -d /tmp/athar-site 8000
+```
+
 ## Release
 
 Push a version tag. The [release workflow](../.github/workflows/release.yml) runs the tests and `athar verify -strict rules`, builds archives for Linux, macOS and Windows (amd64 and arm64) with [scripts/build-release.sh](../scripts/build-release.sh), and publishes them with `checksums.txt` and generated release notes on the [releases page](https://github.com/Athar-HQ/Athar/releases).

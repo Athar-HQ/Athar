@@ -42,6 +42,10 @@ Many hunters already run Nuclei, so `athar convert -t nuclei` writes one templat
 
 Nmap has the widest reach of any scanner, so `athar convert -t nse` came next (decided 2026-11-25). Every rule converting to generated Lua code would be much code to review, so the conversion is data instead: one hand-written script, `athar.nse`, embedded in the CLI, and one data file per rule with the condition (after the superset rule), folded literals, custom probes and what the rule needs from the baseline probe. The script is a second scanner and follows `athar scan` closely: it sends its own requests over Nmap's sockets rather than through `http.lua`, and reads status lines, headers, chunked and gzip bodies, titles, favicons and certificates as Go's libraries do. NSE has no PCRE binding, so regular expressions are compiled by Go's `regexp/syntax` and run in the script on a small Pike VM, which finds the same matches and groups as Go. Custom probes need `--script-args athar.probes`, like `athar scan -probes`. A test runs `athar scan` and the script on the same raw responses and compares every field. `athar.nse` carries an MIT header; the rule data keeps each rule's licence.
 
+### A web page for the converted queries
+
+People who only want a query shouldn't need the CLI (decided 2026-12-14). `athar-site` converts every rule with the same code as `athar convert` and writes a static page, which GitHub Pages serves. Everything is converted at build time, so there is no server and no second converter in JavaScript that could drift from the Go one. The page shows each query's fidelity and notes, the rule's author and a link to the rule, as the DRL asks. Generated files are not committed. Left out for now: converting a rule someone pastes in, and combining several rules into one query.
+
 ### CLI in Go
 
 The reference CLI is written in Go. Rust and Python were the alternatives.
