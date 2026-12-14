@@ -1,0 +1,46 @@
+# Builds the query browser (cli/cmd/athar-site) from the rules on main and
+# publishes it to GitHub Pages. The repository's Pages source must be set to
+# "GitHub Actions".
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push replaces a waiting one, but a running deployment finishes.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Verify rules
+        run: go run ./cli/cmd/athar verify -strict rules
+      - name: Build the page
+        run: go run ./cli/cmd/athar-site -o _site -commit "$GITHUB_SHA"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

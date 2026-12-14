@@ -87,6 +87,8 @@ athar convert -t nuclei -o templates/ rules/
 athar scan -r rules/ -p 80,443,8000-8100 10.0.0.0/24
 ```
 
+To look up a query without installing anything, use the [query browser](https://athar-hq.github.io/Athar/): pick a platform and a service and copy the query, Nuclei template or Nmap script data. It is rebuilt from the rules on every change to `main`.
+
 For internet-wide hunting the commands can be combined: run a converted query in the engine, filter the export with `athar match`, then pass the remaining hosts to `athar scan` to confirm they are still live. That is one way to use them together, not a required order.
 
 The **scanner defines what a rule means**. `match` and `scan` use the same evaluator as `verify`, so an engine query can be loose without making the results wrong.
@@ -127,7 +129,7 @@ One rule matches **one service**: one IP address and one port. Fingerprints that
 ├── go.mod                  Go module for the CLI
 ├── scripts/
 │   └── build-release.sh    builds the release archives
-├── .github/workflows/      CI on every push; release build on version tags
+├── .github/workflows/      CI on every push; release build on version tags; the query page
 └── docs/
     ├── prior-art.md        existing formats and what Athar takes from each
     ├── decisions.md        decided, open and deferred design questions
