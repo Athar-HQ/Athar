@@ -36,6 +36,7 @@ rules/
 │   ├── qdrant_root_nov26.yml                       Qdrant root document, with version
 │   ├── raven_web_dec26.yml                         Raven Web Interface
 │   ├── streamlit_page_nov26.yml                    Streamlit application shell
+│   ├── telefonica_agenthound_web_dec26.yml         Telefónica AgentHound architecture analysis interface
 │   └── tensorboard_page_nov26.yml                  TensorBoard page
 ├── c2/
 │   ├── adaptixc2_404_page_dec26.yml                AdaptixC2 default 404 page
@@ -161,7 +162,9 @@ rules/
 │   ├── unamwebpanel_web_dec26.yml                  UnamWebPanel web interface
 │   └── vpnbrute_panel_dec26.yml                    VPNBrute panel heading
 ├── offensive-tool/
+│   ├── agenthound_analysis_web_dec26.yml           AgentHound analysis server
 │   ├── aof_agenticpentest_web_dec26.yml            AgenticPentest web interface
+│   ├── aof_agentsmith_web_dec26.yml                AgentSmith web interface
 │   ├── aof_ai_infra_guard_favicon_nov26.yml        AI-Infra-Guard favicon
 │   ├── aof_ai_infra_guard_page_nov26.yml           AI-Infra-Guard web console page
 │   ├── aof_ai_pentest_lab_dec26.yml                AI Pentest Lab Platform
@@ -197,6 +200,8 @@ rules/
 │   ├── aof_autocve_favicon_sha256_nov26.yml        favicon, SHA-256
 │   ├── aof_blacksmithai_dec26.yml                  Blacksmith AI dashboard
 │   ├── aof_bugtraceai_nov26.yml                    BugTraceAI-WEB dashboard title
+│   ├── aof_bulwark_favicon_dec26.yml               Bulwark PNG favicon
+│   ├── aof_bulwark_web_dec26.yml                   Bulwark web interface
 │   ├── aof_cairn_nov26.yml                         console title of the Cairn fork CL-STA-1238 used
 │   ├── aof_cairn_body_nov26.yml                    Cairn upstream console
 │   ├── aof_cairn_cert_nov26.yml                    the fork's certificate, common name
@@ -232,6 +237,7 @@ rules/
 │   ├── aof_jiutouniao_web_dec26.yml                Jiutouniao web interface
 │   ├── aof_kestrel_agent_public_page_dec26.yml     Kestrel Agent Dashboard
 │   ├── aof_luan1aoagent_nov26.yml                  LuaN1aoAgent workbench title
+│   ├── aof_lyrie_web_dec26.yml                     Lyrie Agent Command Center
 │   ├── aof_mcp_kali_server_health_dec26.yml        MCP-Kali-Server health response
 │   ├── aof_mergen_mcp_nov26.yml                    Mergen MCP dashboard title
 │   ├── aof_moxy_dec26.yml                          Moxy title and favicon
@@ -251,6 +257,7 @@ rules/
 │   ├── aof_pentest_swarm_dashboard_dec26.yml       Pentest Swarm AI standalone Next.js dashboard
 │   ├── aof_pentest_swarm_local_deck_dec26.yml      Pentest Swarm AI Local Operations Deck
 │   ├── aof_pentestcode_nov26.yml                   PentestCode web interface title
+│   ├── aof_pentestkit_web_dec26.yml                PentestKit live engagement dashboard
 │   ├── aof_phalanx_warroom_dec26.yml               PHALANX War Room dashboard
 │   ├── aof_qtzuu_dec26.yml                         Qtzuu workbench
 │   ├── aof_redamon_nov26.yml                       RedAmon title
