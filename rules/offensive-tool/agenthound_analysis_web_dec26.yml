@@ -11,6 +11,8 @@ references:
 author: '@Syndikalist'
 date: '2026-12-15'
 tags:
+  - attack.resource_development
+  - attack.t1588.002
   - category.offensive-tool
   - security-tool
   - recon
