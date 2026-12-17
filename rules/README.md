@@ -56,7 +56,7 @@ rules/
 │   ├── cobaltstrike_cert_nov26.yml                 Cobalt Strike default certificates
 │   ├── cobaltstrike_cert_sha256_dec26.yml          Cobalt Strike certificate SHA-256 set (21)
 │   ├── cobaltstrike_cert_sha256_nov26.yml          Cobalt Strike certificate fingerprints
-│   ├── cobaltstrike_profile_certs_dec26.yml        Cobalt Strike malleable profile certificates
+│   ├── cobaltstrike_profile_certs_dec26.yml        Public malleable profile certificate identities
 │   ├── covenant_cert_nov26.yml                     Covenant default certificate
 │   ├── covenant_title_nov26.yml                    Covenant web console title
 │   ├── crimsonrat_banner_dec26.yml                 CrimsonRAT command banner
@@ -68,6 +68,7 @@ rules/
 │   ├── desredteam_favicon_nov26.yml                DesRedTeam favicon
 │   ├── desredteam_title_nov26.yml                  DesRedTeam and DesShell title
 │   ├── empire_page_dec26.yml                       Empire listener default page hash
+│   ├── endgame_operator_console_dec26.yml          ENDGAME operator console title and UI selectors
 │   ├── fpspy_body_dec26.yml                        FPSpy "Million OK !!!!" response
 │   ├── fudgec2_login_page_dec26.yml                FudgeC2 web interface
 │   ├── gatesentinel_page_dec26.yml                 GateSentinel default 404 and favicon
@@ -80,6 +81,7 @@ rules/
 │   ├── havoc_page_nov26.yml                        Havoc X-Havoc response header
 │   ├── hypeagent_cert_nov26.yml                    HypeAgent C2 certificate
 │   ├── incalmo_api_root_dec26.yml                  Incalmo C2 API root response
+│   ├── khaos_operator_favicon_dec26.yml            KHAOS operator console title and PNG SHA-256
 │   ├── l3mon_manager_login_dec26.yml               L3MON Manager login page (opt-in)
 │   ├── l3mon_manager_title_dec26.yml               L3MON Manager panel title
 │   ├── lapdogs_shortleash_cert_dec26.yml           LapDogs ShortLeash TLS certificate
@@ -88,11 +90,12 @@ rules/
 │   ├── moobot_page_dec26.yml                       Moobot page hash
 │   ├── mythic_cert_nov26.yml                       Mythic certificate organisation
 │   ├── mythic_favicon_dec26.yml                    Mythic favicon
-│   ├── mythic_http_profile_headers_dec26.yml       Mythic default HTTP profile response headers
+│   ├── mythic_http_profile_headers_dec26.yml       HTTP headers shared by jQuery-style C2 profiles
 │   ├── mythic_login_web_dec26.yml                  Mythic web interface
 │   ├── netsupport_server_header_nov26.yml          NetSupport Gateway server header
 │   ├── nighthawk_response_nov26.yml                Nighthawk C2 default response
 │   ├── nimplant_server_header_nov26.yml            NimPlant listener server header
+│   ├── northstar_operator_login_dec26.yml          NorthStarC2 redirect and opt-in login title
 │   ├── nuages_interface_dec26.yml                  Nuages Dashboard web interface
 │   ├── obsidianstrike_title_nov26.yml              ObsidianStrike C2 title
 │   ├── octoc2_public_page_dec26.yml                OctoC2 Operator Dashboard
@@ -118,10 +121,12 @@ rules/
 │   ├── salt_typhoon_ssh_banner_nov26.yml           Salt Typhoon ClosedSSH banner
 │   ├── sectoprat_banner_dec26.yml                  SectopRAT encryption status banner
 │   ├── sectoprat_http_dec26.yml                    SectopRAT HTTP 404 with wildcard Host header
+│   ├── shad0w_bundled_cert_dec26.yml               SHAD0W bundled TLS leaf SHA-256
 │   ├── sliver_cert_nov26.yml                       Sliver multiplayer certificate
 │   ├── smokedham_page_nov26.yml                    SMOKEDHAM page hashes
 │   ├── sovereign_title_nov26.yml                   Sovereign web console title
 │   ├── spacex1337_title_nov26.yml                  Space X 1337 C2 login title
+│   ├── sparkrat_console_bundle_dec26.yml           SparkRAT console title and release bundle
 │   ├── starkiller_page_dec26.yml                   Starkiller web interface
 │   ├── stratum_c2_public_page_dec26.yml            Stratum C2 Web Interface
 │   ├── stratum_c2_stock_icon_dec26.yml             Stratum C2 Favicon
