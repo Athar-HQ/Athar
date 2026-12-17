@@ -1,0 +1,132 @@
+title: TLS Masquerade Redirect
+id: 9b1b52ff-b07a-47ad-b705-6868c3fa7b00
+status: experimental
+description: |
+  Detects a root HTTP redirect to the Google or Bing homepage or either of two
+  Rickroll video URLs when the responding service presents a self-signed leaf
+  with a documented branded profile identity. This is a low-confidence triage rule.
+  The combined behavior is a hypothesis tested against synthetic fixtures.
+references:
+  - https://github.com/Syndikalist/Athar/blob/f2a889184f5e78856041945989bba84956bba42a/rules/c2/branded_profile_certs_dec26.yml
+  - https://github.com/kgretzky/pwndrop/blob/master/storage/db.go
+author: "@Syndikalist"
+date: 2026-12-17
+tags:
+  - attack.stealth
+  - attack.t1036
+  - category.c2
+target:
+  protocol: http
+  tls: required
+detection:
+  certificate:
+    tls.cert.self_signed: true
+    tls.cert.subject.dn:
+      - CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      - CN=gmail.com,OU=Google Mail,O=Google GMail,L=Mountain View,ST=CA,C=US
+      - CN=www.bing.com,OU=Microsoft IT,O=Microsoft Corporation,L=Redmond,ST=WA,C=US
+      - CN=mail.live.com,OU=Outlook EdgeProxyBAYJune2015,O=Microsoft Corporation,L=Redmond,ST=Washington,C=US
+  redirect:
+    http.status_code: [301, 302, 303, 307, 308]
+    # Restrict host and path. Video IDs are case-sensitive.
+    http.headers.location|re:
+      - '^(?i:https?://(?:www\.)?(?:google\.com|bing\.com))/?$'
+      - '^(?i:https?://(?:www\.)?youtube\.com)/watch\?v=(?:dQw4w9WgXcQ|oHg5SJYRHA0)$'
+      - '^(?i:https?://youtu\.be)/(?:dQw4w9WgXcQ|oHg5SJYRHA0)$'
+  condition: certificate and redirect
+identifies:
+  product: Branded TLS certificate with external redirect
+  category: c2
+confidence: low
+falsepositives:
+  - Authorised labs, honeypots and services that reproduce both behaviors.
+tests:
+  - name: Google homepage
+    expect: match
+    response:
+      http.status_code: 302
+      http.headers.location: https://www.google.com/
+      tls.cert.subject.dn: CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      tls.cert.self_signed: true
+  - name: Bing homepage
+    expect: match
+    response:
+      http.status_code: 307
+      http.headers.location: https://bing.com
+      tls.cert.subject.dn: CN=gmail.com,OU=Google Mail,O=Google GMail,L=Mountain View,ST=CA,C=US
+      tls.cert.self_signed: true
+  - name: Exact Rickroll video
+    expect: match
+    response:
+      http.status_code: 301
+      http.headers.location: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+      tls.cert.subject.dn: CN=www.bing.com,OU=Microsoft IT,O=Microsoft Corporation,L=Redmond,ST=WA,C=US
+      tls.cert.self_signed: true
+  - name: Exact short Rickroll link
+    expect: match
+    response:
+      http.status_code: 308
+      http.headers.location: https://youtu.be/oHg5SJYRHA0
+      tls.cert.subject.dn: CN=mail.live.com,OU=Outlook EdgeProxyBAYJune2015,O=Microsoft Corporation,L=Redmond,ST=Washington,C=US
+      tls.cert.self_signed: true
+  - name: Unrelated public certificate
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: https://www.google.com/
+      tls.cert.subject.dn: CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      tls.cert.self_signed: false
+  - name: Redirect alone
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: https://bing.com/
+  - name: Google hostname suffix trap
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: https://www.google.com.example.org/
+      tls.cert.subject.dn: CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      tls.cert.self_signed: true
+  - name: Userinfo before an unrelated authority
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: https://google.com@example.org/
+      tls.cert.subject.dn: CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      tls.cert.self_signed: true
+  - name: Ordinary Bing search
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: https://www.bing.com/search?q=Athar
+      tls.cert.subject.dn: CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      tls.cert.self_signed: true
+  - name: Response is not a redirect
+    expect: no_match
+    response:
+      http.status_code: 200
+      http.headers.location: https://www.google.com/
+      tls.cert.subject.dn: CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      tls.cert.self_signed: true
+  - name: Different video
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: https://www.youtube.com/watch?v=other
+      tls.cert.subject.dn: CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      tls.cert.self_signed: true
+  - name: Different video ID case
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: https://youtu.be/dqw4w9wgxcq
+      tls.cert.subject.dn: CN=localhost,OU=Windows Defender,O=Microsoft,L=VA,ST=WA,C=US
+      tls.cert.self_signed: true
+  - name: Google redirect with generic localhost cert
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: https://google.com
+      tls.cert.subject.dn: CN=localhost
+      tls.cert.self_signed: true

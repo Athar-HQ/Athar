@@ -14,6 +14,10 @@ references:
 author: "@Syndikalist"
 date: 2026-12-17
 tags:
+  - attack.stealth
+  - attack.t1036
+  - attack.resource_development
+  - attack.t1587.003
   - category.c2
 target:
   protocol: tcp
