@@ -49,6 +49,7 @@ rules/
 │   ├── beavertail_download_dec26.yml               BeaverTail /pdown payload download (active, -probes)
 │   ├── bitrat_subject_cn_dec26.yml                 BitRAT TLS subject common name
 │   ├── branded_profile_certs_dec26.yml             Branded TLS certificate profile identities
+│   ├── branded_tls_external_redirect_dec26.yml     TLS Masquerade Redirect
 │   ├── brute_ratel_c4_reported_cert_dec26.yml      Brute Ratel C4 historical listener certificate
 │   ├── c3_public_page_dec26.yml                    C3 WebController
 │   ├── caldera_title_nov26.yml                     MITRE Caldera web interface title
