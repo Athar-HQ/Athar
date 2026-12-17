@@ -9,6 +9,8 @@ references:
 author: '@Syndikalist'
 date: '2026-12-14'
 tags:
+  - attack.resource_development
+  - attack.t1588.007
   - category.ai-infrastructure
 target:
   protocol: http
