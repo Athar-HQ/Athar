@@ -326,6 +326,7 @@ rules/
 │   ├── mitmproxy_proxy_auth_dec26.yml              mitmproxy proxy authentication realm
 │   ├── mitmproxy_server_header_nov26.yml           mitmproxy server header, with version
 │   ├── mitmproxy_web_ui_dec26.yml                  mitmproxy web interface
+│   ├── monrust6_dashboard_dec26.yml                Monrust 6 reconnaissance dashboard
 │   ├── nettacker_page_dec26.yml                    OWASP Nettacker web interface
 │   ├── nps_error_page_nov26.yml                    nps server error page
 │   ├── nps_web_redirect_nov26.yml                  nps web management redirect
