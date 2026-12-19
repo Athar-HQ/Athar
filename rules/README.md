@@ -16,6 +16,7 @@ rules/
 │   ├── chainlit_page_nov26.yml                     Chainlit application, default Open Graph URL
 │   ├── chromadb_trace_header_nov26.yml             Chroma server trace header
 │   ├── comfyui_title_dec26.yml                     ComfyUI frontend title
+│   ├── deepseek_harness_web_dec26.yml              DeepSeek Harness web interface (opt-in manifest)
 │   ├── deerflow_web_dec26.yml                      DeerFlow Web Interface
 │   ├── flowise_title_dec26.yml                     Flowise console title
 │   ├── gradio_config_nov26.yml                     Gradio application, with version
@@ -328,6 +329,7 @@ rules/
 │   ├── nettacker_page_dec26.yml                    OWASP Nettacker web interface
 │   ├── nps_error_page_nov26.yml                    nps server error page
 │   ├── nps_web_redirect_nov26.yml                  nps web management redirect
+│   ├── pentestgpt_web_gnonymous1_dec26.yml         PentestGPT Web frontend (gnonymous1)
 │   ├── pwndrop_redirect_nov26.yml                  pwndrop default redirect
 │   ├── pywssocks_page_nov26.yml                    Pywssocks server page
 │   ├── rengine_default_cert_dec26.yml              reNgine certificate from the shipped .env
