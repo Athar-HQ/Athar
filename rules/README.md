@@ -252,6 +252,9 @@ rules/
 │   ├── aof_neurosploit_public_page_dec26.yml       NeuroSploit Web Interface
 │   ├── aof_neurosploit_stock_icon_dec26.yml        NeuroSploit Favicon
 │   ├── aof_nyxstrike_nov26.yml                     NyxStrike dashboard title
+│   ├── aof_oktos_favicon_sha256_dec26.yml          Oktos SHA256 Favicon Hash
+│   ├── aof_oktos_favicon_dec26.yml                 Oktos MurmurHash3 Favicon Hash
+│   ├── aof_oktos_title_dec26.yml                   Oktos title
 │   ├── aof_open_kritt_nov26.yml                    open-kritt workspace title
 │   ├── aof_pentagi_cert_nov26.yml                  default certificate, issuer
 │   ├── aof_pentagi_cert_san_nov26.yml              default certificate, DNS name
