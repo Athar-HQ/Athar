@@ -2,7 +2,7 @@ title: Agentic Offensive Framework - Oktos - MurmurHash3 Favicon
 id: 73e1609a-6674-4a21-90c8-ec316fee735f
 status: experimental
 description: |
-  Web console of Oktos, an AI-driven post-exploitation
+  Detects the web console of Oktos, an AI-driven post-exploitation
   platform written in Go that orchestrates a lot of tools.
   Matched by the favicon MurmurHash3 hash (Shodan/FOFA style) of the project's frontend sets ("128846438").
   Finds interfaces whatever their title says. Censys has no MurmurHash3 field;

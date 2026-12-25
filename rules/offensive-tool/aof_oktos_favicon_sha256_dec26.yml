@@ -2,7 +2,7 @@ title: Agentic Offensive Framework - Oktos - SHA256 Favicon
 id: a02d7f81-e3be-40f4-98a0-0938f82802ed
 status: experimental
 description: |
-  Web console of Oktos, an AI-driven post-exploitation
+  Detects the web console of Oktos, an AI-driven post-exploitation
   platform written in Go that orchestrates a lot of tools.
   Matched by the favicon SHA256 hash (Censys/URLScan style) of the project's frontend sets ("19931731ea35d1d1b5724e26062aa67ad4ee59ac4242e14c1e7315e70a92ed08").
   Finds interfaces whatever their title says. Censys has no MurmurHash3 field;

@@ -2,7 +2,7 @@ title: Agentic Offensive Framework - Oktos - Title
 id: 4e967e94-4266-4538-b8ce-ff51760244bb
 status: experimental
 description: |
-  Web console of Oktos, an AI-driven post-exploitation
+  Detects the web console of Oktos, an AI-driven post-exploitation
   platform written in Go that orchestrates a lot of tools.
   Matched by the page title the project's frontend sets ("Oktos · Adaptive Offensive Intelligence.").
   The favicon hash is a separate rule, so that each signal converts to every engine that can search it.
