@@ -193,6 +193,7 @@ rules/
 │   ├── aof_artex_artex_nov26.yml                   ARTEX variant
 │   ├── aof_artex_tls_leaf_dec26.yml                ARTEX reported leaf certificate
 │   ├── aof_artex_basic_auth_nov26.yml              ARTEX behind Basic auth
+│   ├── aof_artex_basic_auth_header_dec26.yml       ARTEX Basic Auth response header
 │   ├── aof_artex_gateway_dec26.yml                 ARTEX access gateway realm or server header
 │   ├── aof_artex_frontend_files_nov26.yml          SHA-256 of the family's frontend stylesheets
 │   ├── aof_artex_llm_console_nov26.yml             LLM-driven console phrase
