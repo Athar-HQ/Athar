@@ -1,0 +1,72 @@
+title: Agentic Offensive Framework - ARTEX Basic Auth Header
+id: 2d11f884-5064-4f68-8dec-53d05c69f812
+related:
+  - id: 5607d053-741c-4d83-9b38-5b3d48e91f45
+    type: similar
+  - id: c58b581c-fe66-4a82-8f23-b03f36b7875d
+    type: similar
+status: experimental
+description: |
+  Detects the ARTEX backend by the X-Artex-Auth header set to basic on an
+  HTTP 401 response. The Basic Auth middleware sets this header before it
+  decides whether to send a WWW-Authenticate challenge.
+references:
+  - https://github.com/RuoJi6/ARTEX/blob/8f7e6fa9c33fc1d472afeecfa9d05f1651e57bec/server/basic_auth.go#L151-L162
+  - https://github.com/failsafe-security/artex/blob/d97ca276f4c7c11072e9631b3e526755f1698984/server/basic_auth.go#L139-L150
+  - https://www.offensive.agency/cluster/artex-ruoji6-basic
+author: "@Syndikalist"
+date: 2026-12-27
+tags:
+  - attack.resource_development
+  - attack.t1588.002
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.status_code: 401
+    http.headers.x-artex-auth: 'basic'
+  condition: selection
+identifies:
+  product: ARTEX
+  family: artex
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - Honeypots or other services that reproduce the ARTEX authentication response.
+tests:
+  # Selected fields from a published indexed response shown by Michael Koczwara.
+  - name: Indexed ARTEX backend with the Restricted realm
+    expect: match
+    response:
+      http.status_code: 401
+      http.headers.x-artex-auth: 'basic'
+      http.headers.www-authenticate: 'Basic realm="Restricted", charset="UTF-8"'
+      http.headers.content-length: '77'
+  # The middleware can omit the challenge while retaining the product header.
+  - name: Backend 401 without a challenge
+    expect: match
+    response:
+      http.status_code: 401
+      http.headers.x-artex-auth: 'basic'
+  - name: Generic Restricted challenge
+    expect: no_match
+    response:
+      http.status_code: 401
+      http.headers.www-authenticate: 'Basic realm="Restricted", charset="UTF-8"'
+      http.headers.cache-control: 'no-store'
+  - name: Documentation page quoting the header
+    expect: no_match
+    response:
+      http.status_code: 401
+      http.body: 'X-Artex-Auth: basic'
+  - name: Successful response carrying the header
+    expect: no_match
+    response:
+      http.status_code: 200
+      http.headers.x-artex-auth: 'basic'
+native:
+  shodan: '"X-Artex-Auth: basic"'
+  modat: 'same_service(protocol="http" transport="tcp" http.headers="X-Artex-Auth: basic")'
