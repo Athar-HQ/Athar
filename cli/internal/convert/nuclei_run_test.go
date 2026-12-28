@@ -748,74 +748,91 @@ type nucleiCase struct {
 	fid                Fidelity
 }
 
-// nucleiCheck converts the rules, serves their tests, runs Nuclei once over
-// all templates and targets, and compares. strict also holds approximate
-// templates to the expected result. flags are added to Nuclei's.
+// scannerShard is how many rules one Nuclei or Nmap run gets. Both run every
+// rule they are given on every target, but a test response is compared with
+// its own rule only. In one run the work grows with the number of rules times
+// the number of test responses, which is the square of the collection; in
+// runs of a fixed size it grows with the collection. The runs go one after
+// the other: side by side the test servers start to drop connections.
+const scannerShard = 20
+
+// shards splits rules into groups of at most size.
+func shards(rules []*rule.Rule, size int) [][]*rule.Rule {
+	var out [][]*rule.Rule
+	for len(rules) > size {
+		out = append(out, rules[:size])
+		rules = rules[size:]
+	}
+	return append(out, rules)
+}
+
+// nucleiCheck converts the rules, serves their tests, runs Nuclei over the
+// templates and their targets, scannerShard rules at a time, and compares.
+// strict also holds approximate templates to the expected result. flags are
+// added to Nuclei's. Extra cases may name any rule, so with them Nuclei runs
+// once over everything.
 func nucleiCheck(t *testing.T, bin string, rules []*rule.Rule, cases []nucleiCase, strict bool, flags ...string) {
 	t.Helper()
-	dir := t.TempDir()
+	groups := shards(rules, scannerShard)
+	if len(cases) > 0 {
+		groups = [][]*rule.Rule{rules}
+	}
+	type run struct {
+		dir     string
+		targets []string
+	}
+	runs := make([]run, len(groups))
+	for i := range cases {
+		runs[0].targets = append(runs[0].targets, cases[i].target)
+	}
 	fids := map[string]Fidelity{}
 	skipped := 0
-	for _, r := range rules {
-		if _, _, err := eval.Compile(r); err != nil {
-			t.Fatalf("%s: %v", r.Path, err)
-		}
-		res, err := Convert(r, nucleiTarget)
-		if err != nil {
-			t.Fatalf("%s: %v", r.Path, err)
-		}
-		if res.Template == "" {
-			continue
-		}
-		fids[res.TemplateID] = res.Fidelity
-		if err := os.WriteFile(filepath.Join(dir, res.TemplateID+".yaml"), []byte(res.Template), 0o644); err != nil {
-			t.Fatal(err)
-		}
-		for _, tc := range r.Tests {
-			srv, ok := serveTest(t, r, tc)
-			if !ok {
-				skipped++
+	for i, group := range groups {
+		runs[i].dir = t.TempDir()
+		for _, r := range group {
+			if _, _, err := eval.Compile(r); err != nil {
+				t.Fatalf("%s: %v", r.Path, err)
+			}
+			res, err := Convert(r, nucleiTarget)
+			if err != nil {
+				t.Fatalf("%s: %v", r.Path, err)
+			}
+			if res.Template == "" {
 				continue
 			}
-			cases = append(cases, nucleiCase{res.TemplateID, filepath.Base(r.Path) + ": " + tc.Name, srv, tc.Expect == "match", tc.Extracted, 0})
+			fids[res.TemplateID] = res.Fidelity
+			if err := os.WriteFile(filepath.Join(runs[i].dir, res.TemplateID+".yaml"), []byte(res.Template), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			for _, tc := range r.Tests {
+				srv, ok := serveTest(t, r, tc)
+				if !ok {
+					skipped++
+					continue
+				}
+				cases = append(cases, nucleiCase{res.TemplateID, filepath.Base(r.Path) + ": " + tc.Name, srv, tc.Expect == "match", tc.Extracted, 0})
+				runs[i].targets = append(runs[i].targets, srv)
+			}
 		}
 	}
-	var targets []string
 	for i := range cases {
 		cases[i].fid = fids[cases[i].rule]
-		targets = append(targets, cases[i].target)
-	}
-	list := filepath.Join(dir, "targets.txt")
-	if err := os.WriteFile(list, []byte(strings.Join(targets, "\n")+"\n"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	cmd := exec.Command(bin, append([]string{"-duc", "-silent", "-nc", "-jsonl", "-t", dir, "-l", list, "-timeout", "5", "-retries", "0"}, flags...)...)
-	out, err := cmd.Output()
-	if err != nil {
-		t.Fatalf("nuclei: %v\n%s", err, out)
 	}
 	hit := map[string]bool{}
 	extracted := map[string][]string{}
-	sc := bufio.NewScanner(strings.NewReader(string(out)))
-	sc.Buffer(nil, 1<<20)
-	for sc.Scan() {
-		var ev struct {
-			TemplateID string   `json:"template-id"`
-			Host       string   `json:"host"`
-			URL        string   `json:"url"`
-			MatchedAt  string   `json:"matched-at"`
-			Extracted  []string `json:"extracted-results"`
-		}
-		if json.Unmarshal(sc.Bytes(), &ev) != nil {
+	for _, r := range runs {
+		if len(r.targets) == 0 {
 			continue
 		}
-		for _, s := range []string{ev.Host, ev.URL, ev.MatchedAt} {
-			if u, err := url.Parse(s); err == nil && u.Host != "" {
-				s = u.Host
-			}
-			if s != "" {
-				hit[ev.TemplateID+" "+s] = true
-				extracted[ev.TemplateID+" "+s] = append(extracted[ev.TemplateID+" "+s], ev.Extracted...)
+		for _, ev := range runNuclei(t, bin, r.dir, r.targets, flags) {
+			for _, s := range []string{ev.Host, ev.URL, ev.MatchedAt} {
+				if u, err := url.Parse(s); err == nil && u.Host != "" {
+					s = u.Host
+				}
+				if s != "" {
+					hit[ev.TemplateID+" "+s] = true
+					extracted[ev.TemplateID+" "+s] = append(extracted[ev.TemplateID+" "+s], ev.Extracted...)
+				}
 			}
 		}
 	}
@@ -850,6 +867,62 @@ func nucleiCheck(t *testing.T, bin string, rules []*rule.Rule, cases []nucleiCas
 		t.Errorf("nuclei matched nothing; the harness is broken")
 	}
 	t.Logf("%d test responses checked with nuclei (%d matches), %d skipped", len(cases), matches, skipped)
+}
+
+// nucleiEvent is one line of Nuclei's -jsonl output.
+type nucleiEvent struct {
+	TemplateID string   `json:"template-id"`
+	Host       string   `json:"host"`
+	URL        string   `json:"url"`
+	MatchedAt  string   `json:"matched-at"`
+	Extracted  []string `json:"extracted-results"`
+}
+
+// runNuclei runs the templates in dir on the targets and returns the matches.
+func runNuclei(t *testing.T, bin, dir string, targets, flags []string) []nucleiEvent {
+	t.Helper()
+	list := filepath.Join(dir, "targets.txt")
+	if err := os.WriteFile(list, []byte(strings.Join(targets, "\n")+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command(bin, append([]string{"-duc", "-silent", "-nc", "-jsonl", "-t", dir, "-l", list, "-timeout", "5", "-retries", "0"}, flags...)...)
+	out, err := cmd.Output()
+	if err != nil {
+		t.Fatalf("nuclei: %v\n%s", err, out)
+	}
+	var events []nucleiEvent
+	sc := bufio.NewScanner(strings.NewReader(string(out)))
+	sc.Buffer(nil, 1<<20)
+	for sc.Scan() {
+		var ev nucleiEvent
+		if json.Unmarshal(sc.Bytes(), &ev) == nil {
+			events = append(events, ev)
+		}
+	}
+	return events
+}
+
+func TestShards(t *testing.T) {
+	rules := make([]*rule.Rule, 7)
+	for i := range rules {
+		rules[i] = &rule.Rule{}
+	}
+	seen := map[*rule.Rule]bool{}
+	groups := shards(rules, 3)
+	for _, g := range groups {
+		if len(g) > 3 {
+			t.Errorf("a group has %d rules, want at most 3", len(g))
+		}
+		for _, r := range g {
+			seen[r] = true
+		}
+	}
+	if len(groups) != 3 || len(seen) != 7 {
+		t.Errorf("shards(7, 3) gave %d groups with %d rules, want 3 with 7", len(groups), len(seen))
+	}
+	if groups := shards(rules, 10); len(groups) != 1 || len(groups[0]) != 7 {
+		t.Errorf("shards(7, 10) gave %d groups, want one with every rule", len(groups))
+	}
 }
 
 // serveTest starts a server that answers like one rule test: the baseline
