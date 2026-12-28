@@ -479,13 +479,23 @@ type nseCase struct {
 	fid        Fidelity
 }
 
-// nseCheck serves the rules' tests, runs Nmap once over all of them and
-// compares. strict also holds approximate conversions to the expected
-// result.
+// nseCheck serves the rules' tests, runs Nmap over them, scannerShard rules
+// and their ports at a time, and compares. strict also holds approximate
+// conversions to the expected result. Extra cases may name any rule, so with
+// them Nmap runs over everything at once.
 func nseCheck(t *testing.T, bin string, rules []*rule.Rule, cases []nseCase, strict bool) {
 	t.Helper()
 	fids := map[string]Fidelity{}
 	skipped := 0
+	size := scannerShard
+	if len(cases) > 0 {
+		size = max(len(rules), 1)
+	}
+	var extra []int
+	for i := range cases {
+		extra = append(extra, cases[i].port)
+	}
+	rulePorts := map[string][]int{}
 	for _, r := range rules {
 		if _, _, err := eval.Compile(r); err != nil {
 			t.Fatalf("%s: %v", r.Path, err)
@@ -507,21 +517,29 @@ func nseCheck(t *testing.T, bin string, rules []*rule.Rule, cases []nseCase, str
 			u, _ := url.Parse(srv)
 			port, _ := strconv.Atoi(u.Port())
 			cases = append(cases, nseCase{r.ID, filepath.Base(r.Path) + ": " + tc.Name, port, tc.Expect == "match", tc.Extracted, 0})
+			rulePorts[r.ID] = append(rulePorts[r.ID], port)
 		}
 	}
-	var ports []int
 	for i := range cases {
 		cases[i].fid = fids[cases[i].rule]
-		ports = append(ports, cases[i].port)
 	}
 	got := map[int]map[string]nseMatch{}
 	for _, group := range nseGroups(rules) {
-		for port, ms := range runNSE(t, bin, group, ports, "athar.probes") {
-			if got[port] == nil {
-				got[port] = map[string]nseMatch{}
+		for _, part := range shards(group, size) {
+			ports := append([]int(nil), extra...)
+			for _, r := range part {
+				ports = append(ports, rulePorts[r.ID]...)
 			}
-			for id, m := range ms {
-				got[port][id] = m
+			if len(ports) == 0 {
+				continue
+			}
+			for port, ms := range runNSE(t, bin, part, ports, "athar.probes") {
+				if got[port] == nil {
+					got[port] = map[string]nseMatch{}
+				}
+				for id, m := range ms {
+					got[port][id] = m
+				}
 			}
 		}
 	}
