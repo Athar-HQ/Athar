@@ -7,19 +7,23 @@ related:
     type: similar
 status: experimental
 description: |
-  Detects CyberStrikeAI consoles by the SHA-256 of either complete stock
+  Detects CyberStrikeAI consoles by the SHA-256 of a complete stock
   favicon. The November 2025 frontend serves the same 629230-byte image at
   both icon paths. The Censys observation in native hashes the first 393216
   bytes of that image.
+  The later CyberAstraa frontend links distinct PNG and ICO files.
 # Source credit: @Syndikalist contributed the November 2025 icon and Censys observation.
 references:
   - https://github.com/AIPentest/CyberStrikeAI
   - https://github.com/CyberAstraa/cyberstrikeai/blob/b5a79ec83afb6b111b4e30baa3207176b76e68c9/web/templates/index.html#L7-L8
   - https://github.com/CyberAstraa/cyberstrikeai/blob/b5a79ec83afb6b111b4e30baa3207176b76e68c9/web/static/logo.png
   - https://github.com/CyberAstraa/cyberstrikeai/blob/b5a79ec83afb6b111b4e30baa3207176b76e68c9/web/static/favicon.ico
-author: "Gameel Ali (@MalGamy12)"
+  - https://github.com/CyberAstraa/cyberstrikeai/blob/27b16e0d546e96c7fdfc9cbe0f6b7fd523858102/web/templates/index.html#L6-L8
+  - https://github.com/CyberAstraa/cyberstrikeai/blob/27b16e0d546e96c7fdfc9cbe0f6b7fd523858102/web/static/logo.png
+  - https://github.com/CyberAstraa/cyberstrikeai/blob/27b16e0d546e96c7fdfc9cbe0f6b7fd523858102/web/static/favicon.ico
+author: "Gameel Ali (@MalGamy12), @Syndikalist"
 date: 2026-11-25
-modified: 2026-12-03
+modified: 2026-12-29
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -33,6 +37,8 @@ detection:
     http.favicon.sha256:
       - 483ddc84a99698971d21d4ac6eb6057fbedb575ab12d7cff51434b305665d4b7
       - 6c57ce6b9753d33cbbf5909f649acc69255c3871c389ff659b8bb2ab9f95f9aa
+      - 835a02a341ad4814ad5645bea3b95012cb1b3ded286dfec0f1e5aa982037353d
+      - 095af144a3eb2c3d5bd4a6cbc5338c2b34819faf7d0b5e4008759b184d4bbba9
   condition: selection_icon
 identifies:
   product: CyberStrikeAI
@@ -58,6 +64,14 @@ tests:
     expect: no_match
     response:
       http.favicon.sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - name: Complete CyberAstraa logo.png
+    expect: match
+    response:
+      http.favicon.sha256: 835a02a341ad4814ad5645bea3b95012cb1b3ded286dfec0f1e5aa982037353d
+  - name: Complete CyberAstraa favicon.ico
+    expect: match
+    response:
+      http.favicon.sha256: 095af144a3eb2c3d5bd4a6cbc5338c2b34819faf7d0b5e4008759b184d4bbba9
 native:
   # @Syndikalist's observed digest, reproduced from the first 384 KiB of the old logo.
   censys: 'host.services.endpoints.http.favicons.hash_sha256 = "32986f3ff929adc53713e2225700cde503b16d102c6072be234747977837018a" or web.endpoints.http.favicons.hash_sha256 = "32986f3ff929adc53713e2225700cde503b16d102c6072be234747977837018a"'

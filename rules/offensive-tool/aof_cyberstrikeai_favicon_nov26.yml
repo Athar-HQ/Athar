@@ -5,18 +5,22 @@ related:
     type: similar
 status: experimental
 description: |
-  Detects CyberStrikeAI consoles by the Shodan-style MurmurHash3 of either
+  Detects CyberStrikeAI consoles by the Shodan-style MurmurHash3 of a
   stock favicon. The November 2025 frontend serves identical image bytes
   at its logo and shortcut-icon paths.
+  The later CyberAstraa frontend links distinct PNG and ICO files.
 # Source credit: @Syndikalist contributed the November 2025 icon.
 references:
   - https://github.com/AIPentest/CyberStrikeAI
   - https://github.com/CyberAstraa/cyberstrikeai/blob/b5a79ec83afb6b111b4e30baa3207176b76e68c9/web/templates/index.html#L7-L8
   - https://github.com/CyberAstraa/cyberstrikeai/blob/b5a79ec83afb6b111b4e30baa3207176b76e68c9/web/static/logo.png
   - https://github.com/CyberAstraa/cyberstrikeai/blob/b5a79ec83afb6b111b4e30baa3207176b76e68c9/web/static/favicon.ico
-author: "Gameel Ali (@MalGamy12)"
+  - https://github.com/CyberAstraa/cyberstrikeai/blob/27b16e0d546e96c7fdfc9cbe0f6b7fd523858102/web/templates/index.html#L6-L8
+  - https://github.com/CyberAstraa/cyberstrikeai/blob/27b16e0d546e96c7fdfc9cbe0f6b7fd523858102/web/static/logo.png
+  - https://github.com/CyberAstraa/cyberstrikeai/blob/27b16e0d546e96c7fdfc9cbe0f6b7fd523858102/web/static/favicon.ico
+author: "Gameel Ali (@MalGamy12), @Syndikalist"
 date: 2026-11-25
-modified: 2026-12-03
+modified: 2026-12-29
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -30,6 +34,8 @@ detection:
     http.favicon.mmh3:
       - -1349384020
       - -1938875522
+      - 993855671
+      - -1389405690
   condition: selection_icon
 identifies:
   product: CyberStrikeAI
@@ -54,5 +60,13 @@ tests:
     response:
       http.title: 'CyberStrikeAI'
       http.favicon.mmh3: 1234567890
+  - name: Complete CyberAstraa logo.png
+    expect: match
+    response:
+      http.favicon.mmh3: 993855671
+  - name: Complete CyberAstraa favicon.ico
+    expect: match
+    response:
+      http.favicon.mmh3: -1389405690
 native:
   fofa: 'icon_hash="-1349384020"'

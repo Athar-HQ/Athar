@@ -1,13 +1,16 @@
 title: Agentic Offensive Framework - Ars0n Framework v2 dashboard
 id: 957fdb31-e41b-4a5a-9bc5-72b2a1c6456f
 status: experimental
-description: Detects the Ars0n Framework v2 beta dashboard by its branded HTML title and bundled AVIF
-  logo declaration.
+description: |
+  Detects the Ars0n Framework v2 dashboard by its branded title and AVIF logo.
+  The later title also requires the project description in the page metadata.
 references:
   - https://github.com/R-s0n/ars0n-framework-v2/blob/863291983fb1e52c47c99cbffdb27759ce196ccf/client/index.html#L5-L18
   - https://github.com/R-s0n/ars0n-framework-v2/blob/863291983fb1e52c47c99cbffdb27759ce196ccf/client/nginx.conf#L35
+  - https://github.com/R-s0n/ars0n-framework-v2/blob/90637dde35b0c4735cf999ba13804778c4d248c8/client/index.html#L5-L19
 author: '@Syndikalist'
 date: '2026-12-14'
+modified: 2026-12-29
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -23,7 +26,10 @@ detection:
     http.title: The Ars0n Framework v2 Beta
   selection_logo:
     http.body|contains: href="/images/logo.avif"
-  condition: selection_title and selection_logo
+  selection_current:
+    http.title: Ars0n Framework v2
+    http.body|contains: 'content="Ars0n Framework v2 - Open-source bug bounty and application security recon platform"'
+  condition: selection_logo and (selection_title or selection_current)
 identifies:
   product: Ars0n Framework v2
   family: ars0n-framework-v2
@@ -53,3 +59,20 @@ tests:
     response:
       http.title: React App
       http.body: <link rel="manifest" href="/manifest.json" />
+  - name: Dashboard with updated title and project metadata
+    expect: match
+    raw: |-
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <title>Ars0n Framework v2</title>
+      <link rel="icon" href="/images/logo.avif" />
+      <meta name="description" content="Ars0n Framework v2 - Open-source bug bounty and application security recon platform" />
+  - name: Reused title and logo without project metadata
+    expect: no_match
+    raw: |-
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <title>Ars0n Framework v2</title>
+      <link rel="icon" href="/images/logo.avif" />

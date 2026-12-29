@@ -8,8 +8,10 @@ description: |
 references:
   - https://github.com/JoasASantos/NeuroSploit/blob/983b00a1dca082b1646770c87397e396d5e1a130/web/public/index.html
   - https://github.com/JoasASantos/NeuroSploit/blob/983b00a1dca082b1646770c87397e396d5e1a130/web/server.js
+  - https://github.com/JoasASantos/NeuroSploit/blob/2fc76c62a813ac4d93b71a98f28d9dde4ac42843/web/public/index.html
 author: "@Syndikalist"
 date: '2026-12-02'
+modified: 2026-12-29
 tags:
   - category.offensive-tool
   - aof
@@ -20,10 +22,13 @@ detection:
   selection_page:
     http.title: NeuroSploit
     http.body|contains|all:
-      - href="logo.svg"
       - /vendor/xterm.css
       - class="brand-sub">Autonomous offensive security
-  condition: selection_page
+  selection_logo:
+    http.body|contains:
+      - href="logo.svg"
+      - href="/logo.svg"
+  condition: selection_page and selection_logo
 identifies:
   product: NeuroSploit
   family: neurosploit
@@ -73,3 +78,23 @@ tests:
       /vendor/xterm.css
 
       </body></html>
+  - name: Root-relative stock logo
+    expect: match
+    raw: |-
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <title>NeuroSploit</title>
+      <link rel="icon" href="/logo.svg">
+      <link rel="stylesheet" href="/vendor/xterm.css">
+      <span class="brand-sub">Autonomous offensive security</span>
+  - name: Unrelated logo in vendor directory
+    expect: no_match
+    raw: |-
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <title>NeuroSploit</title>
+      <link rel="icon" href="/vendor/logo.svg">
+      <link rel="stylesheet" href="/vendor/xterm.css">
+      <span class="brand-sub">Autonomous offensive security</span>
