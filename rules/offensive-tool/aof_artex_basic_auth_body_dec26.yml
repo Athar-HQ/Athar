@@ -1,0 +1,78 @@
+title: Agentic Offensive Framework - ARTEX Basic Auth Error Body
+id: 491df17d-d428-4a2a-a490-3371f76b81d8
+related:
+  - id: 5607d053-741c-4d83-9b38-5b3d48e91f45
+    type: similar
+  - id: c58b581c-fe66-4a82-8f23-b03f36b7875d
+    type: similar
+status: experimental
+description: |
+  Detects an ARTEX-family HTTP 401 by the SHA-256 of its Chinese Basic Auth
+  error. The MoLeft handler passes the message to writeErr, whose Go JSON
+  encoder emits 48 UTF-8 bytes including a final LF. The digest is specific
+  to that encoding and remains usable when the challenge realm changes.
+references:
+  - https://github.com/MoLeft/ARTEX/blob/74e5e2c04542837695ade75491593d55bb8c49c8/server/basic_auth.go#L132-L143
+  - https://github.com/MoLeft/ARTEX/blob/74e5e2c04542837695ade75491593d55bb8c49c8/server/server.go#L4741-L4749
+  - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/server/basic_auth.go#L152-L154
+author: "@Syndikalist"
+date: 2026-12-29
+tags:
+  - attack.resource_development
+  - attack.t1588.002
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.status_code: 401
+    http.body.sha256: cf73f23de19d23c7574ad7afcd9f12332869c5345cb2d20a1b7446f583014cee
+  condition: selection
+identifies:
+  product: ARTEX
+  family: artex
+  category: offensive-tool
+confidence: medium
+falsepositives:
+  - Services or honeypots that return an exact copy of the encoded error.
+tests:
+  # Source-derived body reproduced with the pinned Go error writer. Keep the final LF.
+  - name: Restricted challenge with the upstream JSON error
+    expect: match
+    raw: |
+      HTTP/1.1 401 Unauthorized
+      Content-Type: application/json
+      WWW-Authenticate: Basic realm="Restricted", charset="UTF-8"
+      Content-Length: 48
+
+      {"error":"请先完成 HTTP Basic Auth 验证"}
+  - name: Same error with a custom challenge realm
+    expect: match
+    raw: |
+      HTTP/1.1 401 Unauthorized
+      WWW-Authenticate: Basic realm="prtseek", charset="UTF-8"
+
+      {"error":"请先完成 HTTP Basic Auth 验证"}
+  - name: Unrelated JSON error of the same length
+    expect: no_match
+    raw: |
+      HTTP/1.1 401 Unauthorized
+      Content-Type: application/json
+      Content-Length: 48
+
+      {"error":"Session expired. Please sign in now"}
+  - name: Successful response quoting the upstream error
+    expect: no_match
+    raw: |
+      HTTP/1.1 200 OK
+      Content-Type: application/json
+
+      {"error":"请先完成 HTTP Basic Auth 验证"}
+  - name: Indexed response with only the length and challenge
+    expect: no_match
+    response:
+      http.status_code: 401
+      http.headers.content-length: '48'
+      http.headers.www-authenticate: 'Basic realm="Restricted", charset="UTF-8"'
