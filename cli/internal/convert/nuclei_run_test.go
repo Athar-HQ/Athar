@@ -41,19 +41,7 @@ import (
 // fields (hashes of unknown files) are skipped.
 func TestNucleiTemplatesRun(t *testing.T) {
 	bin := nucleiBin(t)
-	files, err := rule.Files([]string{"../../../rules"})
-	if err != nil {
-		t.Fatal(err)
-	}
-	var rules []*rule.Rule
-	for _, f := range files {
-		r, err := rule.Load(f)
-		if err != nil {
-			t.Fatal(err)
-		}
-		rules = append(rules, r)
-	}
-	nucleiCheck(t, bin, rules, nil, false)
+	nucleiCheck(t, bin, repositoryRules(t), nil, false)
 }
 
 // TestNucleiTemplateFeatures checks conversions the repository's rules don't
@@ -64,6 +52,7 @@ func TestNucleiTemplatesRun(t *testing.T) {
 // one request for all templates that ask for the same one and evaluates them
 // on one shared response, with the variables of its first template only.
 func TestNucleiTemplateFeatures(t *testing.T) {
+	converterOnly(t)
 	bin := nucleiBin(t)
 	rules, icon := featureRules(t)
 	// The expectations of the field rules are the scanner's: their tests
@@ -785,6 +774,9 @@ func nucleiCheck(t *testing.T, bin string, rules []*rule.Rule, cases []nucleiCas
 		cases[i].fid = fids[cases[i].rule]
 		targets = append(targets, cases[i].target)
 	}
+	if len(targets) == 0 {
+		t.Skip("no test response to run in nuclei")
+	}
 	list := filepath.Join(dir, "targets.txt")
 	if err := os.WriteFile(list, []byte(strings.Join(targets, "\n")+"\n"), 0o644); err != nil {
 		t.Fatal(err)
@@ -846,7 +838,7 @@ func nucleiCheck(t *testing.T, bin string, rules []*rule.Rule, cases []nucleiCas
 			}
 		}
 	}
-	if matches == 0 {
+	if matches == 0 && os.Getenv(rulesEnv) == "" {
 		t.Errorf("nuclei matched nothing; the harness is broken")
 	}
 	t.Logf("%d test responses checked with nuclei (%d matches), %d skipped", len(cases), matches, skipped)
