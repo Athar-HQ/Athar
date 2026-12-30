@@ -1,0 +1,55 @@
+title: Agentic Offensive Framework - NeuroArtex Console
+id: d2b4f752-e072-48b4-99d9-3a4dd36c3121
+related:
+  - id: 0ce69e91-baee-4475-81ee-4b8eca1a6c3b
+    type: variant-of
+status: experimental
+description: |
+  Detects the NeuroArtex fork of ARTEX by the English console title and
+  description supplied by its Next.js root layout.
+references:
+  - https://github.com/JoasASantos/NeuroArtex/blob/b9fba66134559b54f31a5492dd86a3e39b6b4ec8/web/src/config/app-config.ts#L7-L15
+  - https://github.com/JoasASantos/NeuroArtex/blob/b9fba66134559b54f31a5492dd86a3e39b6b4ec8/web/src/app/layout.tsx#L16-L21
+author: "@Syndikalist"
+date: 2026-12-30
+tags:
+  - attack.resource_development
+  - attack.t1588.002
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection_title:
+    http.title: 'NeuroArtex — Autonomous Red Team & Penetration Testing Console'
+  selection_description:
+    http.body|contains: 'content="Next-gen autonomous red team platform with C2 integration, mobile pentest, worker orchestration, and multi-agent AI"'
+  condition: selection_title and selection_description
+identifies:
+  product: NeuroArtex
+  family: artex
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - Static mirrors or demonstrations serving the same console metadata.
+tests:
+  # Reduced HTML reconstructed from the pinned Next.js metadata.
+  - name: English console metadata
+    expect: match
+    raw: |
+      HTTP/1.1 200 OK
+      Content-Type: text/html; charset=utf-8
+
+      <title>NeuroArtex — Autonomous Red Team &amp; Penetration Testing Console</title>
+      <meta name="description" content="Next-gen autonomous red team platform with C2 integration, mobile pentest, worker orchestration, and multi-agent AI"/>
+  - name: Copied title on a documentation page
+    expect: no_match
+    response:
+      http.title: 'NeuroArtex — Autonomous Red Team & Penetration Testing Console'
+      http.body: '<meta name="description" content="Installation guide"/>'
+  - name: Parent ARTEX console title with reused description
+    expect: no_match
+    response:
+      http.title: 'ARTEX — Autonomous Penetration Testing Console'
+      http.body: '<meta name="description" content="Next-gen autonomous red team platform with C2 integration, mobile pentest, worker orchestration, and multi-agent AI"/>'

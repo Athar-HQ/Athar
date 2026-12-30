@@ -7,6 +7,7 @@ description: |
   SHRIKE, SKARN, GOOGTEX and others), by localized console title suffixes and exact branded titles.
   The rule extracts the brand preceding the separator.
 references:
+  - https://github.com/JoasASantos/NeuroArtex/blob/b9fba66134559b54f31a5492dd86a3e39b6b4ec8/web/src/config/app-config.ts#L11-L14
   - https://github.com/bdg9412/artex-ko-plus/blob/556495c52ce724f02858b02d0efd61af93dcac1b/web/src/config/app-config.ts
   - https://github.com/khadafigans/Bob-Research-Labs/blob/bde49f228b7a4d8b201388e67434eb8d17e05bf7/web/src/config/app-config.ts
   - https://github.com/jiwoochris/artex-global/blob/06b36d7219244c5e2b6467394f60eca160c785cf/web/src/config/app-config.ts
@@ -14,9 +15,9 @@ references:
   - https://hunt.io/blog/artex-south-korea-bank-infrastructure
   - https://x.com/MalGamy12/status/2115089738403037207
   - https://x.com/SansLimit3/status/2118049610996564345
-author: Gameel Ali (@MalGamy12)
+author: "Gameel Ali (@MalGamy12), @Syndikalist"
 date: 2026-11-24
-modified: 2026-12-12
+modified: 2026-12-30
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -37,6 +38,7 @@ detection:
         - '自律型ペネトレーションテストコンソール'
         - 'Consola de Pruebas de Penetración Autónomas'
     - http.title:
+        - 'NeuroArtex — Autonomous Red Team & Penetration Testing Console'
         - 'ARTEX — Autonomous Pentest Console'
         - 'AntiFox — Autonomous Pentest Console'
         - 'ARTEX — Autonomous security assessment console'
@@ -54,12 +56,21 @@ identifies:
 extract:
   brand:
     field: http.title
-    regex: '^(?P<brand>.+?)\s*[—–\-:·]\s*(?:Agent Security Workbench$|Autonomous security assessment console|自律型ペネトレーションテスト管理画面|Bảng điều khiển kiểm thử xâm nhập tự động|自主渗透测试控制台|자율 침투 테스트 콘솔|自律型ペネトレーションテストコンソール|(?i:We''re coming to root your server!|攻防安全运营|공격·방어 보안 운영|Autonomous Pentest Console|Consola de Pruebas de Penetración Autónomas|Autonomous Penetration Testing Console|Console de teste de penetração autônomo|Консоль автономного пентеста))'
+    regex: '^(?P<brand>.+?)\s*[—–\-:·]\s*(?:Agent Security Workbench$|Autonomous security assessment console|自律型ペネトレーションテスト管理画面|Bảng điều khiển kiểm thử xâm nhập tự động|自主渗透测试控制台|자율 침투 테스트 콘솔|自律型ペネトレーションテストコンソール|(?i:We''re coming to root your server!|攻防安全运营|공격·방어 보안 운영|Autonomous Red Team & Penetration Testing Console|Autonomous Pentest Console|Consola de Pruebas de Penetración Autónomas|Autonomous Penetration Testing Console|Console de teste de penetração autônomo|Консоль автономного пентеста))'
 confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
   - Unrelated products whose title uses the same descriptive phrase
 tests:
+  - name: NeuroArtex English title
+    expect: match
+    response:
+      http.title: 'NeuroArtex — Autonomous Red Team & Penetration Testing Console'
+    extracted: { brand: NeuroArtex }
+  - name: Unrelated red team console
+    expect: no_match
+    response:
+      http.title: 'Example — Autonomous Red Team & Penetration Testing Console'
   - name: Bob Research Labs 1 title
     expect: match
     response:

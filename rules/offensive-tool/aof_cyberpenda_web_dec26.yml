@@ -1,0 +1,54 @@
+title: Agentic Offensive Framework - CyberPenda Dashboard
+id: 57b3b008-4b18-4e93-bf07-0f60af911c96
+status: experimental
+description: |
+  Detects the CyberPenda frontend by its exact HTML title and the SHA-256
+  of the complete SVG favicon linked from the dashboard. The upstream
+  read-only demo can serve the same frontend without a running backend.
+references:
+  - https://github.com/n1majne3/CyberPenda/blob/53ab50d6c7856dc981673e073ac95e41d44f7b75/web/index.html#L4-L10
+  - https://github.com/n1majne3/CyberPenda/blob/53ab50d6c7856dc981673e073ac95e41d44f7b75/web/public/favicon.svg
+  - https://github.com/n1majne3/CyberPenda/blob/53ab50d6c7856dc981673e073ac95e41d44f7b75/README.md
+author: "@Syndikalist"
+date: 2026-12-30
+tags:
+  - attack.resource_development
+  - attack.t1588.002
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection_dashboard:
+    http.title: CyberPenda
+    http.favicon.sha256: 74a8776f01e94ec84a44760a30ba53a35d26a58ce52765d261b6fffbe81f3092
+  condition: selection_dashboard
+identifies:
+  product: CyberPenda
+  family: cyberpenda
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - The upstream read-only demo or a static mirror can reproduce both signals.
+tests:
+  # Reduced upstream HTML. The digest is over all 971 bytes of web/public/favicon.svg.
+  - name: Stock dashboard and linked SVG
+    expect: match
+    raw: |
+      HTTP/1.1 200 OK
+      Content-Type: text/html
+
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      <title>CyberPenda</title>
+    response:
+      http.favicon.sha256: 74a8776f01e94ec84a44760a30ba53a35d26a58ce52765d261b6fffbe81f3092
+  - name: Project page with the same title but no icon evidence
+    expect: no_match
+    response:
+      http.title: CyberPenda
+  - name: Documentation reusing the stock icon
+    expect: no_match
+    response:
+      http.title: CyberPenda Documentation
+      http.favicon.sha256: 74a8776f01e94ec84a44760a30ba53a35d26a58ce52765d261b6fffbe81f3092
