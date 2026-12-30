@@ -196,6 +196,7 @@ rules/
 │   ├── aof_artex_gateway_dec26.yml                 ARTEX access gateway realm or server header
 │   ├── aof_artex_frontend_files_nov26.yml          SHA-256 of the family's frontend stylesheets
 │   ├── aof_artex_llm_console_nov26.yml             LLM-driven console phrase
+│   ├── aof_artex_neuroartex_dec26.yml              NeuroArtex console metadata
 │   ├── aof_artex_opx_nov26.yml                     OPX rebrand with an operations console title
 │   ├── aof_artex_rebrands_nov26.yml                family without ARTEX's title or favicon
 │   ├── aof_artex_redirect_stub_nov26.yml           ARTEX page that redirects to the console
@@ -221,6 +222,7 @@ rules/
 │   ├── aof_clearwing_public_page_dec26.yml         Clearwing Web Interface
 │   ├── aof_cyber_harness_nov26.yml                 cyber-harness workbench title and theme key
 │   ├── aof_chufeng_agent_core_web_dec26.yml        Chufeng Agent Core web interface
+│   ├── aof_cyberpenda_web_dec26.yml                CyberPenda dashboard title and SVG favicon
 │   ├── aof_cyberstrike_web_dec26.yml               CyberStrike web interface
 │   ├── aof_cyberstrikeai_nov26.yml                 CyberStrikeAI title
 │   ├── aof_cyberstrikeai_cert_nov26.yml            default certificate
