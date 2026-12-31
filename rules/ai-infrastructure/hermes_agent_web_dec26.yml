@@ -2,16 +2,20 @@ title: AI Infrastructure - Hermes Agent web interface
 id: 364183c0-da72-4e0c-9602-516dcc1c06a3
 status: experimental
 description: |
-  Detects the Hermes Agent dashboard by its exact page title and the SHA-256
-  of its bundled favicon.
-# Source credit: offensive.agency / ONYPHE (catalog lead, CC BY 4.0).
+  Detects the Hermes Agent dashboard and its sign-in or token-gated pages by
+  their exact titles together with the SHA-256 of the shipped dashboard icon.
 references:
+  - https://github.com/NousResearch/hermes-agent/blob/159d419e37dc52f861069a26af5737eaf47cfbbc/hermes_cli/dashboard_auth/login_page.py#L26
+  - https://github.com/NousResearch/hermes-agent/blob/159d419e37dc52f861069a26af5737eaf47cfbbc/hermes_cli/dashboard_auth/login_page.py#L359
+  - https://github.com/NousResearch/hermes-agent/blob/159d419e37dc52f861069a26af5737eaf47cfbbc/hermes_cli/dashboard_auth/login_page.py#L376
+  - https://github.com/NousResearch/hermes-agent/blob/159d419e37dc52f861069a26af5737eaf47cfbbc/web/public/favicon.ico
   - https://github.com/NousResearch/hermes-agent/blob/13bed071c448c7b2d63a89cc1db1eae2005aaf35/web/index.html
   - https://github.com/NousResearch/hermes-agent/blob/13bed071c448c7b2d63a89cc1db1eae2005aaf35/web/public/favicon.ico
   - https://www.offensive.agency/agent/hermes-agent
   - https://creativecommons.org/licenses/by/4.0/
 author: "@Syndikalist"
 date: '2026-12-04'
+modified: 2026-12-30
 tags:
   - category.ai-infrastructure
 target:
@@ -19,7 +23,11 @@ target:
   tls: auto
 detection:
   selection:
-    http.title: Hermes Agent - Dashboard
+    http.title:
+      - "Hermes Agent - Dashboard"
+      - "Sign in — Hermes Agent"
+      - "Sign-in unavailable — Hermes Agent"
+      - "Token-gated dashboard — Hermes Agent"
     http.favicon.sha256: a5765ffc24a7f1f149ffe0732e2a67e78d3fb578f563271de7ad19aa188fda7a
   condition: selection
 identifies:
@@ -30,6 +38,26 @@ confidence: high
 falsepositives:
   - A mirror or static copy of the interface can match.
 tests:
+  # Additional fixtures derived from the cited upstream artifacts.
+  - name: Sign in — Hermes Agent
+    expect: match
+    response:
+      http.title: Sign in — Hermes Agent
+      http.favicon.sha256: a5765ffc24a7f1f149ffe0732e2a67e78d3fb578f563271de7ad19aa188fda7a
+  - name: Sign-in unavailable — Hermes Agent
+    expect: match
+    response:
+      http.title: Sign-in unavailable — Hermes Agent
+      http.favicon.sha256: a5765ffc24a7f1f149ffe0732e2a67e78d3fb578f563271de7ad19aa188fda7a
+  - name: Token-gated dashboard — Hermes Agent
+    expect: match
+    response:
+      http.title: Token-gated dashboard — Hermes Agent
+      http.favicon.sha256: a5765ffc24a7f1f149ffe0732e2a67e78d3fb578f563271de7ad19aa188fda7a
+  - name: Sign-in title alone
+    expect: no_match
+    response:
+      http.title: Sign in — Hermes Agent
   # Fixtures use published page markers or source assets. HTTP field combinations are reconstructed.
   - name: Upstream page and corroborating marker
     expect: match
