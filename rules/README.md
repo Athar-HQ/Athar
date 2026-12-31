@@ -43,6 +43,7 @@ rules/
 │   ├── adaptixc2_404_page_dec26.yml                AdaptixC2 default 404 page
 │   ├── adaptixc2_page_nov26.yml                    AdaptixC2 page
 │   ├── adaptixc2_server_header_dec26.yml           AdaptixC2 teamserver header
+│   ├── adaptixc2_version_header_dec26.yml          AdaptixC2 error response version
 │   ├── airstrike_public_page_dec26.yml             AirStrike Web Interface
 │   ├── ares_server_header_dec26.yml                Ares RAT Server header
 │   ├── asyncrat_cert_nov26.yml                     AsyncRAT default server certificate
@@ -52,6 +53,7 @@ rules/
 │   ├── branded_profile_certs_dec26.yml             Branded TLS certificate profile identities
 │   ├── brute_ratel_c4_reported_cert_dec26.yml      Brute Ratel C4 historical listener certificate
 │   ├── c3_public_page_dec26.yml                    C3 WebController
+│   ├── caldera_login_icon_dec26.yml                CALDERA login and favicon
 │   ├── caldera_title_nov26.yml                     MITRE Caldera web interface title
 │   ├── captivecrunch_dashboard_realm_dec26.yml     CaptiveCrunch Blue Team Dashboard authentication realm
 │   ├── chaos_rat_page_dec26.yml                    CHAOS RAT web page hash
@@ -60,6 +62,7 @@ rules/
 │   ├── cobaltstrike_cert_sha256_nov26.yml          Cobalt Strike certificate fingerprints
 │   ├── cobaltstrike_profile_certs_dec26.yml        Public malleable profile certificate identities
 │   ├── covenant_cert_nov26.yml                     Covenant default certificate
+│   ├── covenant_shipped_icon_dec26.yml             Covenant favicon
 │   ├── covenant_title_nov26.yml                    Covenant web console title
 │   ├── crimsonrat_banner_dec26.yml                 CrimsonRAT command banner
 │   ├── cyberc2_title_nov26.yml                     CyberC2 title
@@ -87,6 +90,7 @@ rules/
 │   ├── l3mon_manager_login_dec26.yml               L3MON Manager login page (opt-in)
 │   ├── l3mon_manager_title_dec26.yml               L3MON Manager panel title
 │   ├── lapdogs_shortleash_cert_dec26.yml           LapDogs ShortLeash TLS certificate
+│   ├── lazyown_console_icon_dec26.yml              LazyOwn web asset
 │   ├── merlin_testing_cert_dec26.yml               Merlin public testing certificate
 │   ├── metasploit_cert_nov26.yml                   Metasploit self-signed CA certificate
 │   ├── moobot_page_dec26.yml                       Moobot page hash
@@ -109,6 +113,7 @@ rules/
 │   ├── pivotc2_cert_nov26.yml                      Pivot-C2 certificate
 │   ├── polaredge_wwie_cert_dec26.yml               PolarEdge-associated wwie certificate
 │   ├── poshc2_cert_nov26.yml                       PoshC2 default certificate issuer
+│   ├── poshc2_subject_dec26.yml                    PoshC2 certificate subject
 │   ├── powerhub_interface_dec26.yml                PowerHub web interface
 │   ├── pupy_cert_nov26.yml                         Pupy RAT certificate pattern
 │   ├── purerat_cert_nov26.yml                      PureRAT agent certificate
@@ -159,6 +164,8 @@ rules/
 │   └── octoprint_version_nov26.yml                 OctoPrint version attribute, with version
 ├── malware-panel/
 │   ├── amatera_title_dec26.yml                     Amatera Stealer panel title
+│   ├── bofamet_login_dec26.yml                     BOFAMET login page
+│   ├── cyber_stealer_login_dec26.yml               Cyber Stealer login page
 │   ├── hades_panel_dec26.yml                       Hades ransomware user control panel
 │   ├── hookbot_favicon_nov26.yml                   HookBot panel favicon
 │   ├── hookbot_title_nov26.yml                     HookBot panel
@@ -170,6 +177,7 @@ rules/
 │   └── vpnbrute_panel_dec26.yml                    VPNBrute panel heading
 ├── offensive-tool/
 │   ├── agenthound_analysis_web_dec26.yml           AgentHound analysis server
+│   ├── aof_366pentest_dec26.yml                    366Pentest web console
 │   ├── aof_agenticpentest_web_dec26.yml            AgenticPentest web interface
 │   ├── aof_agentsmith_web_dec26.yml                AgentSmith web interface
 │   ├── aof_ai_infra_guard_favicon_nov26.yml        AI-Infra-Guard favicon
@@ -177,12 +185,24 @@ rules/
 │   ├── aof_ai_pentest_lab_dec26.yml                AI Pentest Lab Platform
 │   ├── aof_ai_redteamengine_web_dec26.yml          AI Red Team Engine web interface
 │   ├── aof_aida_nov26.yml                          AIDA dashboard title
+│   ├── aof_aida_shipped_icon_dec26.yml             AIDA favicon
 │   ├── aof_airecon_web_dec26.yml                   AIRecon web interface
+│   ├── aof_anon15_dec26.yml                        Anonymous V1.5 web console
+│   ├── aof_anonymous_v2_dec26.yml                  Anonymous V2 web console
+│   ├── aof_ares_dashboard_dec26.yml                ARES Dashboard web console
+│   ├── aof_aria_x_auth_dec26.yml                   ARIA-X Bearer challenge
+│   ├── aof_aria_x_dec26.yml                        ARIA-X web console
+│   ├── aof_arikexploit_dec26.yml                   ArikExploit-AI web console
 │   ├── aof_ars0n_v2_dashboard_dec26.yml            Ars0n Framework v2 web interface
 │   ├── aof_artex_aegisloop_dec26.yml               AegisLoop
+│   ├── aof_artex_artifex_dec26.yml                 ARTIFEX console title
 │   ├── aof_artex_bob_research_labs_dec26.yml       Bob Research Labs
 │   ├── aof_artex_cc_web_dec26.yml                  ARTEX-CC web interface
 │   ├── aof_aiscan_n_login_dec26.yml                AiScan-N web login
+│   ├── aof_artex_codescan_dec26.yml                CodeScan-Artex console title
+│   ├── aof_artex_codescan_icon_dec26.yml           ARTEX family (CodeScan-Artex icon) favicon
+│   ├── aof_artex_diting_dec26.yml                  DITING console title
+│   ├── aof_artex_diting_icon_dec26.yml             ARTEX family (DITING icon) favicon
 │   ├── aof_artex_favicon_png_dec26.yml             ARTEX complete PNG favicon
 │   ├── aof_artex_favicon_truncated_censys_dec26.yml ARTEX truncated favicon (Censys)
 │   ├── aof_artex_nov26.yml                         family rule
@@ -191,6 +211,9 @@ rules/
 │   ├── aof_artex_antifox_favicon_sha256_nov26.yml  AntiFox favicon, SHA-256
 │   ├── aof_artex_artex_favicon_nov26.yml           ARTEX favicon
 │   ├── aof_artex_artex_nov26.yml                   ARTEX variant
+│   ├── aof_artex_prtseek_dec26.yml                 prtseek console title
+│   ├── aof_artex_prtseek_icon_dec26.yml            ARTEX family (prtseek icon) favicon
+│   ├── aof_artex_swarm_root_dec26.yml              ARTEX swarm console root
 │   ├── aof_artex_tls_leaf_dec26.yml                ARTEX reported leaf certificate
 │   ├── aof_artex_basic_auth_nov26.yml              ARTEX behind Basic auth
 │   ├── aof_artex_gateway_dec26.yml                 ARTEX access gateway realm or server header
@@ -205,10 +228,13 @@ rules/
 │   ├── aof_autocve_nov26.yml                       AutoCVE title
 │   ├── aof_autocve_favicon_nov26.yml               favicon, MurmurHash3
 │   ├── aof_autocve_favicon_sha256_nov26.yml        favicon, SHA-256
+│   ├── aof_blacksmith_shipped_icon_dec26.yml       Blacksmith AI favicon
 │   ├── aof_blacksmithai_dec26.yml                  Blacksmith AI dashboard
+│   ├── aof_bugstrike_dec26.yml                     BugStrike web console
 │   ├── aof_bugtraceai_nov26.yml                    BugTraceAI-WEB dashboard title
 │   ├── aof_bulwark_favicon_dec26.yml               Bulwark PNG favicon
 │   ├── aof_bulwark_web_dec26.yml                   Bulwark web interface
+│   ├── aof_cairn_animations_dec26.yml              Cairn console animations
 │   ├── aof_cairn_nov26.yml                         console title of the Cairn fork CL-STA-1238 used
 │   ├── aof_cairn_body_nov26.yml                    Cairn upstream console
 │   ├── aof_cairn_cert_nov26.yml                    the fork's certificate, common name
@@ -219,6 +245,7 @@ rules/
 │   ├── aof_cat_favicon_dec26.yml                   Cat favicons
 │   ├── aof_chying_agent_dec26.yml                  CHYing-agent dashboard
 │   ├── aof_clearwing_public_page_dec26.yml         Clearwing Web Interface
+│   ├── aof_codesight_dec26.yml                     烛幽 CodeSight web console
 │   ├── aof_cyber_harness_nov26.yml                 cyber-harness workbench title and theme key
 │   ├── aof_chufeng_agent_core_web_dec26.yml        Chufeng Agent Core web interface
 │   ├── aof_cyberstrike_web_dec26.yml               CyberStrike web interface
@@ -232,7 +259,9 @@ rules/
 │   ├── aof_deepaudit_nov26.yml                     DeepAudit title
 │   ├── aof_deepaudit_favicon_nov26.yml             favicon, MurmurHash3
 │   ├── aof_deepaudit_favicon_sha256_nov26.yml      favicon, SHA-256
+│   ├── aof_flotilla_dec26.yml                      Flotilla web console
 │   ├── aof_flounder_dec26.yml                      Flounder dashboard
+│   ├── aof_flounder_shipped_icon_dec26.yml         Flounder favicon
 │   ├── aof_hackdog_dec26.yml                       HACK DOG console
 │   ├── aof_hackdog_favicon_dec26.yml               HACK DOG favicons
 │   ├── aof_hackerai_favicon_dec26.yml              HackerAI family favicon
@@ -242,20 +271,29 @@ rules/
 │   ├── aof_heimdall_agent_dec26.yml                Heimdall Agent dashboard
 │   ├── aof_hexstrike_ai_document_dec26.yml         HexStrike AI Tools API (opt-in)
 │   ├── aof_jiutouniao_web_dec26.yml                Jiutouniao web interface
+│   ├── aof_k7so_dec26.yml                          K7so web console
 │   ├── aof_kestrel_agent_public_page_dec26.yml     Kestrel Agent Dashboard
+│   ├── aof_linksec_dec26.yml                       LinkSec·AutoTest AI web console
 │   ├── aof_luan1aoagent_nov26.yml                  LuaN1aoAgent workbench title
 │   ├── aof_lyrie_web_dec26.yml                     Lyrie Agent Command Center
 │   ├── aof_mcp_kali_server_health_dec26.yml        MCP-Kali-Server health response
 │   ├── aof_mergen_mcp_nov26.yml                    Mergen MCP dashboard title
+│   ├── aof_minihunt_dec26.yml                      Minihunt web console
 │   ├── aof_moxy_dec26.yml                          Moxy title and favicon
 │   ├── aof_muteki_web_dec26.yml                    Muteki web interface
 │   ├── aof_neurosploit_public_page_dec26.yml       NeuroSploit Web Interface
 │   ├── aof_neurosploit_stock_icon_dec26.yml        NeuroSploit Favicon
+│   ├── aof_null_agent_dec26.yml                    null-agent web console
+│   ├── aof_nyxstrike_dashboard_icon_dec26.yml      NyxStrike favicon
 │   ├── aof_nyxstrike_nov26.yml                     NyxStrike dashboard title
+│   ├── aof_ocellus_dec26.yml                       Ocellus web console
+│   ├── aof_odyssey_harness_dec26.yml               Odyssey web console
 │   ├── aof_oktos_favicon_sha256_dec26.yml          Oktos SHA256 Favicon Hash
 │   ├── aof_oktos_favicon_dec26.yml                 Oktos MurmurHash3 Favicon Hash
 │   ├── aof_oktos_title_dec26.yml                   Oktos title
 │   ├── aof_open_kritt_nov26.yml                    open-kritt workspace title
+│   ├── aof_open_kritt_shipped_icon_dec26.yml       open·kritt favicon
+│   ├── aof_openhack_dec26.yml                      OpenHack web console
 │   ├── aof_pentagi_cert_nov26.yml                  default certificate, issuer
 │   ├── aof_pentagi_cert_san_nov26.yml              default certificate, DNS name
 │   ├── aof_pentagi_favicon_nov26.yml               favicons, MurmurHash3
@@ -264,18 +302,28 @@ rules/
 │   ├── aof_pentest_ai_document_dec26.yml           Pentest-AI Dashboard (opt-in)
 │   ├── aof_pentest_copilot_local_ui_dec26.yml      Pentest Copilot Local Frontend
 │   ├── aof_pentest_harness_dec26.yml               Pentest Harness dashboard
+│   ├── aof_pentest_harness_shipped_icon_dec26.yml  Pentest Harness favicon
 │   ├── aof_pentest_swarm_dashboard_dec26.yml       Pentest Swarm AI standalone Next.js dashboard
 │   ├── aof_pentest_swarm_local_deck_dec26.yml      Pentest Swarm AI Local Operations Deck
 │   ├── aof_pentestcode_nov26.yml                   PentestCode web interface title
 │   ├── aof_pentestkit_web_dec26.yml                PentestKit live engagement dashboard
 │   ├── aof_phalanx_warroom_dec26.yml               PHALANX War Room dashboard
+│   ├── aof_prtseek_basic_auth_dec26.yml            prtseek Basic Auth challenge
+│   ├── aof_purpleprobe_dec26.yml                   PurpleProbe web console
+│   ├── aof_pwncortex_dec26.yml                     PwnCortex web console
 │   ├── aof_qtzuu_dec26.yml                         Qtzuu workbench
+│   ├── aof_red_blade_dec26.yml                     Red Blade console branding
 │   ├── aof_redamon_nov26.yml                       RedAmon title
 │   ├── aof_redamon_favicon_nov26.yml               favicons, MurmurHash3
 │   ├── aof_redamon_favicon_sha256_nov26.yml        favicons, SHA-256
+│   ├── aof_redamon_theme_dec26.yml                 RedAmon rendered page metadata
 │   ├── aof_redcell_nov26.yml                       RedCell console title
 │   ├── aof_redwitness_web_dec26.yml                RedWitness
+│   ├── aof_rek_dec26.yml                           REK web console
+│   ├── aof_saker_dec26.yml                         Saker web console
 │   ├── aof_sapper_v2_web_dec26.yml                 sapper-v2 web interface
+│   ├── aof_smith_pentester_dec26.yml               Agent-Smith Pentester Platform web console
+│   ├── aof_sophon_dec26.yml                        Sophon web console
 │   ├── aof_sqlmap_skynet_dashboard_dec26.yml       SQLMap Skynet web interface
 │   ├── aof_strikeagent_atkbrain_web_dec26.yml      StrikeAgent AtkBrain-Flash web interface
 │   ├── aof_strix_nov26.yml                         Strix results viewer title
@@ -287,10 +335,13 @@ rules/
 │   ├── aof_vulnclaw_installed_ui_dec26.yml         VulnClaw Installed Web UI
 │   ├── aof_vulnclaw_public_page_dec26.yml          VulnClaw Web Interface
 │   ├── aof_vulnerator_ai_web_dec26.yml             Vulnerator AI web interface
+│   ├── aof_vulnerator_browser_dec26.yml            Vulnerator AI web console
 │   ├── aof_vulnhunter_body_nov26.yml               VulnHunter body mention
 │   ├── aof_vulnhunter_favicon_nov26.yml            VulnHunter favicon
 │   ├── aof_vulnhunter_title_nov26.yml              VulnHunter title and body
+│   ├── aof_whale_dec26.yml                         Whale console branding
 │   ├── aof_wormxgpt_web_dec26.yml                  WormXGPT web interface
+│   ├── aof_x_it_dec26.yml                          X-IT web console
 │   ├── aof_xalgorix_nov26.yml                      Xalgorix dashboard title or theme key and favicon
 │   ├── 3proxy_admin_title_nov26.yml                3proxy web administration page title
 │   ├── aof_z3r0_web_dec26.yml                      Z3r0 web interface
@@ -369,6 +420,7 @@ rules/
 │   ├── gophish_redirect_nov26.yml                  Gophish admin login redirect
 │   ├── modlishka_cert_nov26.yml                    Modlishka generated certificate
 │   ├── odyssey_fake_homebrew_dec26.yml             Odyssey Stealer fake Homebrew page
+│   ├── oxf_login_dec26.yml                         OXF login page
 │   └── quantum_route_redirect_title_dec26.yml      Quantum Route Redirect admin panel title
 ├── remote-access/
 │   ├── bitvise_ssh_server_banner_dec26.yml         Bitvise SSH Server greeting
