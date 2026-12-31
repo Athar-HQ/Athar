@@ -1,0 +1,34 @@
+title: Offensive Tool - Blacksmith AI favicon
+id: 5e23b2ee-a630-484b-b57f-57d027eda25f
+status: experimental
+description: Detects Blacksmith AI frontend assets by the SHA-256 of the complete shipped favicon.
+references:
+  - https://github.com/yohannesgk/blacksmith/blob/2a83cd227b66473b17c9ebd389cea61b1bf139fb/frontend/src/app/favicon.ico
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256: 3b6d492a011f8d80a1c1c748c1fbab5883f3a3da0b7303d966fb6aab1d6d271e
+  condition: selection
+identifies:
+  product: Blacksmith AI
+  category: offensive-tool
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: frontend/src/app/favicon.ico
+    expect: match
+    response:
+      http.favicon.sha256: 3b6d492a011f8d80a1c1c748c1fbab5883f3a3da0b7303d966fb6aab1d6d271e
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: Blacksmith AI

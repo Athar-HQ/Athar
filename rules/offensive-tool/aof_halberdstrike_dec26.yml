@@ -1,13 +1,16 @@
 title: Offensive Tool - HalberdStrike dashboard
 id: 52a1d304-708f-4c9c-a442-cb53eafeb3a5
 status: experimental
-description: Detects the HalberdStrike web interface by the exact dashboard title in index.html.
+description: |
+  Detects the HalberdStrike dashboard or login page by its exact upstream HTML title.
 references:
+  - https://github.com/kuaiyelink/HalberdStrike/blob/7553c70662bfed948b2312b97c8647a02712604a/src/web/templates/login.html#L6
   - https://github.com/kuaiyelink/HalberdStrike/blob/7553c70662bfed948b2312b97c8647a02712604a/src/web/templates/index.html#L6
   - https://github.com/kuaiyelink/HalberdStrike/blob/7553c70662bfed948b2312b97c8647a02712604a/src/web/templates/index.html#L9
   - https://github.com/kuaiyelink/HalberdStrike/blob/7553c70662bfed948b2312b97c8647a02712604a/src/web/templates/index.html#L687
 author: '@Syndikalist'
 date: '2026-12-15'
+modified: 2026-12-30
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -18,7 +21,9 @@ target:
   tls: auto
 detection:
   selection_page:
-    http.title: HalberdStrike 控制台
+    http.title:
+      - "HalberdStrike 控制台"
+      - "HalberdStrike - 登录"
   condition: selection_page
 identifies:
   product: HalberdStrike
@@ -27,6 +32,15 @@ confidence: medium
 falsepositives:
   - A mirror, demo, or independently hosted copy of the same interface can reproduce its fingerprint.
 tests:
+  # Additional fixtures derived from the cited upstream artifacts.
+  - name: HalberdStrike - 登录
+    expect: match
+    response:
+      http.title: HalberdStrike - 登录
+  - name: Different interface
+    expect: no_match
+    response:
+      http.title: 登录
   # Controlled fixtures derived from the pinned source.
   - name: Branded dashboard
     expect: match

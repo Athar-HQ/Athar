@@ -1,0 +1,42 @@
+title: Offensive Tool - null-agent web console
+id: d1db1187-63fc-4498-aa61-818661923612
+status: experimental
+description: Detects null-agent by its exact title and SHA-256 of the shipped favicon.
+references:
+  - https://github.com/Null-Square/null-agent/blob/95ce9ab3c9ef3a65c22d7de033ff1849067871a9/services/frontend/index.html#L6
+  - https://github.com/Null-Square/null-agent/blob/95ce9ab3c9ef3a65c22d7de033ff1849067871a9/services/frontend/public/favicon.png
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: Null AI
+    http.favicon.sha256: 16f791dbffa9221b81028225199c364ba4c972a4fa0b969743b1874fa3ea717b
+  condition: selection
+identifies:
+  product: null-agent
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream console
+    expect: match
+    response:
+      http.title: Null AI
+      http.favicon.sha256: 16f791dbffa9221b81028225199c364ba4c972a4fa0b969743b1874fa3ea717b
+  - name: Neighboring interface
+    expect: no_match
+    response:
+      http.title: 'Null'
+      http.favicon.sha256: 16f791dbffa9221b81028225199c364ba4c972a4fa0b969743b1874fa3ea717b
+  - name: Title without the corroborating artifact
+    expect: no_match
+    response:
+      http.title: Null AI

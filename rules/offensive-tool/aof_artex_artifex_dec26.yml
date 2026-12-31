@@ -1,0 +1,49 @@
+title: Offensive Tool - ARTIFEX console title
+id: 92794b08-5a00-486b-b656-50ffb1c0cc3b
+related:
+  - id: 0ce69e91-baee-4475-81ee-4b8eca1a6c3b
+    type: variant-of
+status: experimental
+description: Detects ARTIFEX in the ARTEX family by the exact console title.
+# Research credit: Michael Koczwara (@MichalKoczwara), ARTEX Intelligence Observatory, for clone research. Per-fork evidence is pinned below.
+references:
+  - https://github.com/h121h/ARTIFEX/blob/e5e6cefdf135405c6c0452403022143ec450e82d/web/src/i18n/messages/interface.ts#L5296
+  - https://github.com/h121h/ARTIFEX/blob/e5e6cefdf135405c6c0452403022143ec450e82d/web/src/i18n/messages/interface.ts#L2412
+  - https://github.com/h121h/ARTIFEX/blob/e5e6cefdf135405c6c0452403022143ec450e82d/web/src/config/app-config.ts#L11
+  - https://github.com/h121h/ARTIFEX/blob/e5e6cefdf135405c6c0452403022143ec450e82d/web/src/app/layout.tsx#L17
+  - https://artex-intelligence.michalkoczwara.workers.dev/
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title:
+      - ARTIFEX — 自主滲透測試主控台
+      - ARTIFEX — Autonomous Penetration Testing Console
+  condition: selection
+identifies:
+  product: ARTIFEX
+  category: offensive-tool
+  family: artex
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures from the cited translation source.
+  - name: ARTIFEX — 自主滲透測試主控台
+    expect: match
+    response:
+      http.title: ARTIFEX — 自主滲透測試主控台
+  - name: English console
+    expect: match
+    response:
+      http.title: ARTIFEX — Autonomous Penetration Testing Console
+  - name: Another ARTEX family console
+    expect: no_match
+    response:
+      http.title: ARTEX — Autonomous Penetration Testing Console

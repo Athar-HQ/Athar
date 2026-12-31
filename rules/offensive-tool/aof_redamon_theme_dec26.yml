@@ -1,0 +1,44 @@
+title: Offensive Tool - RedAmon rendered page metadata
+id: b0d03bd2-770b-4d5a-a333-a01fbba07356
+status: experimental
+description: Detects rendered RedAmon frontend pages by the theme storage key and dashboard description
+  emitted by its root layout.
+references:
+  - https://github.com/samugit83/redamon/blob/00d4005daa25dbf332bf800aa110eee29b5caf48/webapp/src/app/layout.tsx#L67
+  - https://github.com/samugit83/redamon/blob/00d4005daa25dbf332bf800aa110eee29b5caf48/webapp/src/app/layout.tsx#L29
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.body|contains|all:
+      - localStorage.getItem('redamon-theme')
+      - Security reconnaissance and vulnerability assessment dashboard
+  condition: selection
+identifies:
+  product: RedAmon
+  category: offensive-tool
+  family: redamon
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Rendered layout
+    expect: match
+    response:
+      http.body: Security reconnaissance and vulnerability assessment dashboard localStorage.getItem('redamon-theme')
+  - name: Generic dashboard description
+    expect: no_match
+    response:
+      http.body: Security reconnaissance and vulnerability assessment dashboard
+  - name: Empty root redirect
+    expect: no_match
+    response:
+      http.status_code: 302
+      http.headers.location: /login

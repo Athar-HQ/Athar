@@ -1,0 +1,35 @@
+title: Offensive Tool - AIDA favicon
+id: 55eff2dc-1989-4ae5-a82f-785a0313a693
+status: experimental
+description: Detects AIDA frontend assets by the SHA-256 of the complete shipped favicon.
+references:
+  - https://github.com/Vasco0x4/AIDA/blob/1b7732c9a9fafb1f91e9da4ab61c3738e28f76b8/frontend/public/favicon.svg
+  - https://github.com/Vasco0x4/AIDA/blob/1b7732c9a9fafb1f91e9da4ab61c3738e28f76b8/frontend/index.html#L5
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256: 797dc6db99919c03d7b6bba79348cfc7f8ddb64dbd9b89b59f432a82aa78c76b
+  condition: selection
+identifies:
+  product: AIDA
+  category: offensive-tool
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: frontend/public/favicon.svg
+    expect: match
+    response:
+      http.favicon.sha256: 797dc6db99919c03d7b6bba79348cfc7f8ddb64dbd9b89b59f432a82aa78c76b
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: AIDA

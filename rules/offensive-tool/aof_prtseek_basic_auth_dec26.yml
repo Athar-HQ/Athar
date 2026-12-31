@@ -1,0 +1,40 @@
+title: Offensive Tool - prtseek Basic Auth challenge
+id: 806f1678-1b1f-4cd0-a55d-bfd8ed6887c8
+status: experimental
+description: Detects the prtseek authentication gate by HTTP 401 and the exact branded Basic challenge.
+# Research credit: Michael Koczwara (@MichalKoczwara), ARTEX Intelligence Observatory, for clone research. Per-fork evidence is pinned below.
+references:
+  - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/server/basic_auth.go#L152
+  - https://artex-intelligence.michalkoczwara.workers.dev/
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.status_code: 401
+    http.headers.www-authenticate: Basic realm="prtseek", charset="UTF-8"
+  condition: selection
+identifies:
+  product: prtseek
+  category: offensive-tool
+  family: artex
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream challenge
+    expect: match
+    response:
+      http.status_code: 401
+      http.headers.www-authenticate: Basic realm="prtseek", charset="UTF-8"
+  - name: Generic protected service
+    expect: no_match
+    response:
+      http.status_code: 401
+      http.headers.www-authenticate: Basic realm="Restricted", charset="UTF-8"

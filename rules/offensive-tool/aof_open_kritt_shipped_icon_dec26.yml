@@ -1,0 +1,54 @@
+title: Offensive Tool - open·kritt favicon
+id: dc25322f-20d4-4c8b-b0c6-72e5f06b0618
+status: experimental
+description: Detects open·kritt frontend assets by the SHA-256 of the complete shipped favicon files.
+references:
+  - https://github.com/Kritt-ai/open-kritt/blob/ab240adc8d5731a45f8a8218ff03a6a3ac382e6e/frontend/public/favicon.svg
+  - https://github.com/Kritt-ai/open-kritt/blob/ab240adc8d5731a45f8a8218ff03a6a3ac382e6e/frontend/public/favicon.ico
+  - https://github.com/Kritt-ai/open-kritt/blob/ab240adc8d5731a45f8a8218ff03a6a3ac382e6e/frontend/public/favicon-32.png
+  - https://github.com/Kritt-ai/open-kritt/blob/ab240adc8d5731a45f8a8218ff03a6a3ac382e6e/frontend/public/favicon-16.png
+  - https://github.com/Kritt-ai/open-kritt/blob/ab240adc8d5731a45f8a8218ff03a6a3ac382e6e/frontend/index.html#L6
+  - https://github.com/Kritt-ai/open-kritt/blob/ab240adc8d5731a45f8a8218ff03a6a3ac382e6e/docs-site/favicon.svg
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256:
+      - 92c4168cb776b7a0a100931a6f20efc4874be48815d8db4a9f00affa6f3ba899
+      - d2e3343a4f3c31ec0a4bdacc15677f6409476bd1502bcae719c0916265956a29
+      - 9504fb3f72cfcb7a96c09291c12a0600ade118001d03d12691a6a4df4eafc800
+  condition: selection
+identifies:
+  product: open·kritt
+  category: offensive-tool
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Complete source files, including the documentation-site negative.
+  - name: frontend/public/favicon.ico
+    expect: match
+    response:
+      http.favicon.sha256: 92c4168cb776b7a0a100931a6f20efc4874be48815d8db4a9f00affa6f3ba899
+  - name: frontend/public/favicon-32.png
+    expect: match
+    response:
+      http.favicon.sha256: d2e3343a4f3c31ec0a4bdacc15677f6409476bd1502bcae719c0916265956a29
+  - name: frontend/public/favicon-16.png
+    expect: match
+    response:
+      http.favicon.sha256: 9504fb3f72cfcb7a96c09291c12a0600ade118001d03d12691a6a4df4eafc800
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: open·kritt
+  - name: Documentation site SVG
+    expect: no_match
+    response:
+      http.favicon.sha256: c8bc9abe1567b51eef670f4d2a4c514a291300869f634d032991a895433c3a23

@@ -1,0 +1,34 @@
+title: Offensive Tool - X-IT web console
+id: 59f0146f-2331-450e-ab1a-b4723be02033
+status: experimental
+description: Detects X-IT by its exact upstream web interface title.
+references:
+  - https://github.com/piratesshield/X-IT/blob/4aac846e4beeafc6b0dc973934645d24ed99ea28/frontend/index.html#L6
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: X-IT — red-team console
+  condition: selection
+identifies:
+  product: X-IT
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream console
+    expect: match
+    response:
+      http.title: X-IT — red-team console
+  - name: Neighboring interface
+    expect: no_match
+    response:
+      http.title: ARTEX — Autonomous Pentest Console

@@ -1,0 +1,45 @@
+title: Offensive Tool - ARTEX family (DITING icon) favicon
+id: a42ca196-49a7-4cd5-ad3f-ed936bac88d4
+status: experimental
+description: Detects ARTEX family (DITING icon) frontend assets by the SHA-256 of the complete shipped
+  favicon files.
+# Research credit: Michael Koczwara (@MichalKoczwara), ARTEX Intelligence Observatory, for clone research. Per-fork evidence is pinned below.
+references:
+  - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/web/src/app/favicon.ico
+  - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/web/src/app/icon.png
+  - https://artex-intelligence.michalkoczwara.workers.dev/
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256:
+      - b3d7607c2c58e70c05574f2ca1087a12f4422a19b6c6365cb4715f2a7f419f2b
+      - d91807e39fda004067338733775c3ac8d4867baa339fb9a8cd63335c18cbeba0
+  condition: selection
+identifies:
+  product: ARTEX family (DITING icon)
+  category: offensive-tool
+  family: artex
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: web/src/app/favicon.ico
+    expect: match
+    response:
+      http.favicon.sha256: b3d7607c2c58e70c05574f2ca1087a12f4422a19b6c6365cb4715f2a7f419f2b
+  - name: web/src/app/icon.png
+    expect: match
+    response:
+      http.favicon.sha256: d91807e39fda004067338733775c3ac8d4867baa339fb9a8cd63335c18cbeba0
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: ARTEX family (DITING icon)

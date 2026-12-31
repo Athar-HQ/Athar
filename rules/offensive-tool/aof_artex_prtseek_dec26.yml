@@ -1,0 +1,41 @@
+title: Offensive Tool - prtseek console title
+id: 95c3b26a-3089-4b52-882c-b90bf357a593
+related:
+  - id: 0ce69e91-baee-4475-81ee-4b8eca1a6c3b
+    type: variant-of
+status: experimental
+description: Detects prtseek in the ARTEX family by the exact console title.
+# Research credit: Michael Koczwara (@MichalKoczwara), ARTEX Intelligence Observatory, for clone research. Per-fork evidence is pinned below.
+references:
+  - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/web/src/config/app-config.ts#L10
+  - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/web/src/app/layout.tsx#L18
+  - https://artex-intelligence.michalkoczwara.workers.dev/
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: prtseek — 研究终端
+  condition: selection
+identifies:
+  product: prtseek
+  category: offensive-tool
+  family: artex
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: prtseek — 研究终端
+    expect: match
+    response:
+      http.title: prtseek — 研究终端
+  - name: Another ARTEX family console
+    expect: no_match
+    response:
+      http.title: ARTEX — Autonomous Penetration Testing Console

@@ -11,17 +11,19 @@ description: |
   -576220750). Titles that start with "ScopeWeaver" are excluded: that fork
   ships the same favicon, and the ScopeWeaver rule covers it. The favicon hash
   is the one the published variant hunt excludes as the original.
+  The two Odin-reported ARTEX titles also match exactly.
   The shortened English ARTEX title and the em dash assessment title also match.
   Three additional ARTEX-branded console titles match exactly as reported by Hunt.io.
   The Censys-reported ARTEX v2 workbench title also matches exactly.
 references:
+  - https://brandefense.io/odin-research/reports/operation-ledgerswarm-one-operator-s-ai-agent-campaign-against-payments/
   - https://github.com/jiwoochris/artex-global/blob/06b36d7219244c5e2b6467394f60eca160c785cf/web/src/config/app-config.ts
   - https://censys.com/blog/artex-agentic-asbestos/
   - https://hunt.io/blog/artex-south-korea-bank-infrastructure
   - https://x.com/MalGamy12/status/2115089738403037207
-author: Gameel Ali (@MalGamy12)
+author: "Gameel Ali (@MalGamy12), @Syndikalist"
 date: 2026-11-24
-modified: 2026-12-12
+modified: 2026-12-30
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -42,6 +44,8 @@ detection:
         - '自律型ペネトレーションテストコンソール'
         - 'Consola de Pruebas de Penetración Autónomas'
     - http.title:
+        - 'ARTEX - Autonomous Red-Team Expert'
+        - 'ARTEX - 攻防安全运营'
         - 'ARTEX — Autonomous Pentest Console'
         - 'ARTEX — Autonomous security assessment console'
         - 'ARTEX v2 · Agent Security Workbench'
@@ -63,6 +67,15 @@ confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
 tests:
+  # Additional fixtures derived from the cited upstream artifacts.
+  - name: ARTEX - Autonomous Red-Team Expert
+    expect: match
+    response:
+      http.title: ARTEX - Autonomous Red-Team Expert
+  - name: ARTEX - 攻防安全运营
+    expect: match
+    response:
+      http.title: ARTEX - 攻防安全运营
   - name: Censys ARTEX v2 title
     expect: match
     response:
