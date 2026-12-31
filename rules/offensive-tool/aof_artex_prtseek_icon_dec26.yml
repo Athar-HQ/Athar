@@ -3,11 +3,10 @@ id: 6e40cd46-235a-4a85-bda3-770f25381864
 status: experimental
 description: Detects ARTEX family (prtseek icon) frontend assets by the SHA-256 of the complete shipped
   favicon files.
-# Research credit: Michael Koczwara (@MichalKoczwara), ARTEX Intelligence Observatory, for clone research. Per-fork evidence is pinned below.
+# ARTEX clone research inspired by Michał Koczwara (@MichalKoczwara).
 references:
   - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/web/src/app/favicon.ico
   - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/web/src/app/icon.png
-  - https://artex-intelligence.michalkoczwara.workers.dev/
 author: '@Syndikalist'
 date: '2026-12-30'
 tags:

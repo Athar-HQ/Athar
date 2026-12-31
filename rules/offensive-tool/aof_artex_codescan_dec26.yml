@@ -5,11 +5,10 @@ related:
     type: variant-of
 status: experimental
 description: Detects CodeScan-Artex in the ARTEX family by the exact console title.
-# Research credit: Michael Koczwara (@MichalKoczwara), ARTEX Intelligence Observatory, for clone research. Per-fork evidence is pinned below.
+# ARTEX clone research inspired by Michał Koczwara (@MichalKoczwara).
 references:
   - https://github.com/Ernket/CodeScan-Artex/blob/a89b06b8dfce716272f0c124f97f3d8462285d8c/web/src/config/app-config.ts#L10
   - https://github.com/Ernket/CodeScan-Artex/blob/a89b06b8dfce716272f0c124f97f3d8462285d8c/web/src/app/layout.tsx#L16
-  - https://artex-intelligence.michalkoczwara.workers.dev/
 author: '@Syndikalist'
 date: '2026-12-30'
 tags:

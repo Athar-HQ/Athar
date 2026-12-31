@@ -5,12 +5,11 @@ related:
     type: variant-of
 status: experimental
 description: Detects DITING in the ARTEX family by the exact console and bootstrap titles.
-# Research credit: Michael Koczwara (@MichalKoczwara), ARTEX Intelligence Observatory, for clone research. Per-fork evidence is pinned below.
+# ARTEX clone research inspired by Michał Koczwara (@MichalKoczwara).
 references:
   - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/web/src/config/app-config.ts#L10
   - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/bootstrap/page.html#L2
   - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/web/src/app/layout.tsx#L17
-  - https://artex-intelligence.michalkoczwara.workers.dev/
 author: '@Syndikalist'
 date: '2026-12-30'
 tags:
