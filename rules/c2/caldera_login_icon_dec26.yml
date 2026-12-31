@@ -1,0 +1,39 @@
+title: C2 - CALDERA login and favicon
+id: 3df83df8-dece-41c7-b60b-6de002236f40
+status: experimental
+description: Detects the CALDERA login page when the exact title accompanies the SHA-256 of the framework
+  favicon.
+references:
+  - https://github.com/mitre/caldera/blob/c4981e35ff385406e1a41b873a3547e39b42927b/templates/login.html#L3-L4
+  - https://github.com/mitre/caldera/blob/63f0c1623efc32756bb6e4ce3a0e4464e3227c18/static/img/favicon.png
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.c2
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: Login | CALDERA
+    http.favicon.sha256: 3e858fe843c6781bf086e58f1797bc177ea9d1a357a26e190123f0124f46253d
+  condition: selection
+identifies:
+  product: CALDERA
+  category: c2
+  family: caldera
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Reported login and upstream image
+    expect: match
+    response:
+      http.title: Login | CALDERA
+      http.favicon.sha256: 3e858fe843c6781bf086e58f1797bc177ea9d1a357a26e190123f0124f46253d
+  - name: Generic login with copied image
+    expect: no_match
+    response:
+      http.title: Login
+      http.favicon.sha256: 3e858fe843c6781bf086e58f1797bc177ea9d1a357a26e190123f0124f46253d

@@ -1,0 +1,48 @@
+title: Phishing Kit - OXF login page
+id: 5a4e4bcf-3c19-402e-8071-d8b58cb1873b
+status: experimental
+description: Detects OXF through the branded HTTP 200 response on /login with an opt-in GET probe.
+references:
+  - https://github.com/projectdiscovery/nuclei-templates/blob/83c103e4d418bc85dbb91d9274e33b9ebd24cab1/http/exposed-panels/c2/oxf-phaas-panel.yaml#L20
+author: pussycat0x, @Syndikalist
+date: '2026-12-30'
+tags:
+  - category.phishing-kit
+target:
+  protocol: http
+  tls: auto
+probes:
+  login:
+    protocol: http
+    request:
+      method: GET
+      path: /login
+detection:
+  selection:
+    probe: login
+    http.status_code: 200
+    http.title: Login · OXF Panel
+  condition: selection
+identifies:
+  product: OXF
+  category: phishing-kit
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Branded login
+    expect: match
+    probes:
+      login: &id001
+        http.status_code: 200
+        http.title: Login · OXF Panel
+  - name: Similar login page
+    expect: no_match
+    probes:
+      login:
+        http.status_code: 200
+        http.title: Login
+  - name: Matching text only at the origin root
+    expect: no_match
+    response: *id001

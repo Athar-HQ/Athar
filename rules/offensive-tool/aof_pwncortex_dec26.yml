@@ -1,0 +1,42 @@
+title: Offensive Tool - PwnCortex web console
+id: 9c11b99f-0efd-49b3-8ebe-ecdbf45c25f6
+status: experimental
+description: Detects PwnCortex by its exact title and SHA-256 of the shipped favicon.
+references:
+  - https://github.com/brennocm/pwncortex/blob/e61c43ddf7cd9b45abc4da1555ea1870c9345e31/src/web/index.html#L8
+  - https://github.com/brennocm/pwncortex/blob/e61c43ddf7cd9b45abc4da1555ea1870c9345e31/src/web/public/favicon.svg
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: PwnCortex
+    http.favicon.sha256: 0994f3eda9704ae867d2714bb2faeb5a8258b5faea4b98ec3061d05b5b1514e4
+  condition: selection
+identifies:
+  product: PwnCortex
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream console
+    expect: match
+    response:
+      http.title: PwnCortex
+      http.favicon.sha256: 0994f3eda9704ae867d2714bb2faeb5a8258b5faea4b98ec3061d05b5b1514e4
+  - name: Neighboring interface
+    expect: no_match
+    response:
+      http.title: Cortex
+      http.favicon.sha256: 0994f3eda9704ae867d2714bb2faeb5a8258b5faea4b98ec3061d05b5b1514e4
+  - name: Title without the corroborating artifact
+    expect: no_match
+    response:
+      http.title: PwnCortex

@@ -1,0 +1,36 @@
+title: Offensive Tool - Whale console branding
+id: 06b22528-01a8-41df-8506-92742f7aaa02
+status: experimental
+description: Detects Whale console branding in the page body as documented in Spectrum Security’s published
+  observation.
+# Research credit: Spectrum Security. Positive is a reduced report-derived fixture.
+references:
+  - https://www.spectrum.security/blog/offensive-ai-tools-in-the-wild
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.body|contains: LLM 驱动的鲸鱼红队渗透测试系统控制台
+  condition: selection
+identifies:
+  product: Whale
+  category: offensive-tool
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Reported console wording
+    expect: match
+    response:
+      http.body: LLM 驱动的鲸鱼红队渗透测试系统控制台
+  - name: Generic red-team page
+    expect: no_match
+    response:
+      http.body: 渗透测试系统控制台

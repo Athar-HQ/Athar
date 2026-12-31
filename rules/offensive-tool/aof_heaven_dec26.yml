@@ -3,9 +3,11 @@ id: 3434c0eb-ad9a-4d34-b93c-41570a568a04
 status: experimental
 description: Detects the HEAVEN web interface by the exact dashboard title in index.html.
 references:
+  - https://github.com/nishu2402/HEAVEN-Autonomous-Penetration-Testing/blob/1ec54448b904439762f83ac29705188dd5440538/heaven-ui/index.html#L8
   - https://github.com/nishu2402/HEAVEN-Autonomous-Penetration-Testing/blob/4cd93d206bafd5599216ac1a5e70500a9198b667/heaven-ui/index.html#L8
 author: '@Syndikalist'
 date: '2026-12-15'
+modified: 2026-12-30
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -16,7 +18,9 @@ target:
   tls: auto
 detection:
   selection_page:
-    http.title: 'HEAVEN: Command Centre'
+    http.title:
+      - 'HEAVEN: Command Centre'
+      - 'HEAVEN — Command Centre'
   condition: selection_page
 identifies:
   product: HEAVEN
@@ -25,6 +29,11 @@ confidence: medium
 falsepositives:
   - A mirror, demo, or independently hosted copy of the same interface can reproduce its fingerprint.
 tests:
+  # Additional fixtures derived from the cited upstream artifacts.
+  - name: Earlier title punctuation
+    expect: match
+    response:
+      http.title: HEAVEN — Command Centre
   # Controlled fixtures derived from the pinned source.
   - name: Branded dashboard
     expect: match

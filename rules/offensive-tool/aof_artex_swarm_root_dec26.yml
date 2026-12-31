@@ -1,0 +1,37 @@
+title: Offensive Tool - ARTEX swarm console root
+id: aab4b136-4161-40fe-8689-6161a112604b
+status: experimental
+description: Detects the ARTEX console HTML by its branded swarm root element, reported by Odin by Brandefense.
+# Research credit: Odin by Brandefense. The fixture reconstructs the element from the reported marker.
+references:
+  - https://brandefense.io/odin-research/reports/operation-ledgerswarm-one-operator-s-ai-agent-campaign-against-payments/
+  - https://brandefense.io/wp-content/uploads/odin-research/68/Odin-Report-68-Public-Edition-v1.1.pdf
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.body|contains: <div id="artex-swarm-root"
+  condition: selection
+identifies:
+  product: ARTEX
+  category: offensive-tool
+  family: artex
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Reported root element
+    expect: match
+    response:
+      http.body: <div id="artex-swarm-root"></div>
+  - name: Article mentioning the marker
+    expect: no_match
+    response:
+      http.body: The console has an artex-swarm-root element.

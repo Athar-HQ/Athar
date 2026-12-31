@@ -1,0 +1,42 @@
+title: Offensive Tool - REK web console
+id: 3cee7d4d-37b7-4084-857d-37b91e93a8f7
+status: experimental
+description: Detects REK by its exact title and a branded marker in the page.
+references:
+  - https://github.com/workflow-builder/rek/blob/a1d7ea5eba8eee93d5db3233ce64f1d2347fe148/rek_agent/web_static/index.html#L6
+  - https://github.com/workflow-builder/rek/blob/a1d7ea5eba8eee93d5db3233ce64f1d2347fe148/rek_agent/web_static/index.html#L301
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: REK · Mission Control
+    http.body|contains: REK never submits reports automatically.
+  condition: selection
+identifies:
+  product: REK
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream console
+    expect: match
+    response:
+      http.title: REK · Mission Control
+      http.body: REK never submits reports automatically.
+  - name: Neighboring interface
+    expect: no_match
+    response:
+      http.title: Mission Control
+      http.body: REK never submits reports automatically.
+  - name: Title without the corroborating artifact
+    expect: no_match
+    response:
+      http.title: REK · Mission Control

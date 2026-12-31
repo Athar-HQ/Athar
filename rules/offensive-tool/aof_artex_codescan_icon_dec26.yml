@@ -1,0 +1,37 @@
+title: Offensive Tool - ARTEX family (CodeScan-Artex icon) favicon
+id: 0cee2330-5982-419d-b59b-612c39ac03a1
+status: experimental
+description: Detects ARTEX family (CodeScan-Artex icon) frontend assets by the SHA-256 of the complete
+  shipped favicon.
+# ARTEX clone research inspired by Michał Koczwara (@MichalKoczwara).
+references:
+  - https://github.com/Ernket/CodeScan-Artex/blob/a89b06b8dfce716272f0c124f97f3d8462285d8c/web/src/app/favicon.ico
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256: cf46f7fc21f1d791376ead2e09c011c178ef51430d15ed65424814ed50e2b10c
+  condition: selection
+identifies:
+  product: ARTEX family (CodeScan-Artex icon)
+  category: offensive-tool
+  family: artex
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: web/src/app/favicon.ico
+    expect: match
+    response:
+      http.favicon.sha256: cf46f7fc21f1d791376ead2e09c011c178ef51430d15ed65424814ed50e2b10c
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: ARTEX family (CodeScan-Artex icon)

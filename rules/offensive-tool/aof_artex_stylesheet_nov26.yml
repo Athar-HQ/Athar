@@ -16,9 +16,10 @@ description: |
 references:
   - https://urlscan.io/search/#hash%3Aff75f55ed6baeb22cee166fd7281a5f3b9243678b9b04ae41c8a84ae39cc02f5
   - https://github.com/BaaRai/ARTEX/releases/tag/v0.7.2
+  - https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3
 author: Gameel Ali (@MalGamy12)
 date: 2026-11-25
-modified: 2026-12-15
+modified: 2026-12-31
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -43,6 +44,7 @@ detection:
       - '/_next/static/chunks/1w2j12qeluzit.css'
       - '/_next/static/chunks/3hq2fsi98ozj1.css'
       - '/_next/static/chunks/2t3h9atj3sdd6.css'
+      - '/_next/static/chunks/3vxur-tryd53e.css'
   condition: selection_stylesheet
 identifies:
   family: artex
@@ -76,3 +78,7 @@ tests:
     expect: match
     response:
       http.body: <link rel="stylesheet" href="/_next/static/chunks/2t3h9atj3sdd6.css" data-precedence="next"/>
+  - name: ARTEX v0.7.3 application stylesheet link in isolation
+    expect: match
+    response:
+      http.body: <link rel="stylesheet" href="/_next/static/chunks/3vxur-tryd53e.css" data-precedence="next"/>

@@ -1,0 +1,42 @@
+title: Offensive Tool - Anonymous V2 web console
+id: a4c63b8d-770e-445d-bf23-496dea067cdf
+status: experimental
+description: Detects Anonymous V2 by its exact title and a branded marker in the page.
+references:
+  - https://github.com/OneNessQBAI/AnonymousV2/blob/263e30c25151cb1a5987e01a0b130eb2fd9dc1e7/frontend/index.html#L6
+  - https://github.com/OneNessQBAI/AnonymousV2/blob/263e30c25151cb1a5987e01a0b130eb2fd9dc1e7/frontend/index.html#L17
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: Anonymous V2 — agent workbench
+    http.body|contains: free-agency agent workbench
+  condition: selection
+identifies:
+  product: Anonymous V2
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream console
+    expect: match
+    response:
+      http.title: Anonymous V2 — agent workbench
+      http.body: free-agency agent workbench
+  - name: Neighboring interface
+    expect: no_match
+    response:
+      http.title: Anonymous V1.5
+      http.body: free-agency agent workbench
+  - name: Title without the corroborating artifact
+    expect: no_match
+    response:
+      http.title: Anonymous V2 — agent workbench

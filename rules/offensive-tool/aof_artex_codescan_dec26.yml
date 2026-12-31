@@ -1,0 +1,40 @@
+title: Offensive Tool - CodeScan-Artex console title
+id: f3b81c9b-55b5-4f9c-b14a-3b3bb8fa3d73
+related:
+  - id: 0ce69e91-baee-4475-81ee-4b8eca1a6c3b
+    type: variant-of
+status: experimental
+description: Detects CodeScan-Artex in the ARTEX family by the exact console title.
+# ARTEX clone research inspired by Michał Koczwara (@MichalKoczwara).
+references:
+  - https://github.com/Ernket/CodeScan-Artex/blob/a89b06b8dfce716272f0c124f97f3d8462285d8c/web/src/config/app-config.ts#L10
+  - https://github.com/Ernket/CodeScan-Artex/blob/a89b06b8dfce716272f0c124f97f3d8462285d8c/web/src/app/layout.tsx#L16
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: SCA Audit — 代码审计平台
+  condition: selection
+identifies:
+  product: CodeScan-Artex
+  category: offensive-tool
+  family: artex
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: SCA Audit — 代码审计平台
+    expect: match
+    response:
+      http.title: SCA Audit — 代码审计平台
+  - name: Another ARTEX family console
+    expect: no_match
+    response:
+      http.title: ARTEX — Autonomous Penetration Testing Console

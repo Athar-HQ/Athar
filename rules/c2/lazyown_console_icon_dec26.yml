@@ -1,0 +1,40 @@
+title: C2 - LazyOwn web asset
+id: f0e48fad-b82f-4d87-80ce-d9208066f983
+status: experimental
+description: |
+  Detects the LazyOwn console by its published title and the SHA-256 of its stock
+  favicon. The project documentation also serves this icon.
+references:
+  - https://github.com/ThreatDefence/agentic-attack-detections/blob/41c75f4ec09af0c175f1f1d879c3dff3ae0a30da/exposure/shodan-queries.csv#L118
+  - https://github.com/grisuno/LazyOwn/blob/f31bf545884013872dbcfed92b08d540939ff90c/static/favicon.ico
+  - https://github.com/grisuno/LazyOwn/blob/f31bf545884013872dbcfed92b08d540939ff90c/docs/favicon.ico
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.c2
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: LazyOwn Command and Control Center
+    http.favicon.sha256: 764c378abaa7d801f88d02f57199f6048042fd23d8b231bbdd0132e9064c2cc7
+  condition: selection
+identifies:
+  product: LazyOwn
+  category: c2
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Reported console title and stock icon
+    expect: match
+    response:
+      http.title: LazyOwn Command and Control Center
+      http.favicon.sha256: 764c378abaa7d801f88d02f57199f6048042fd23d8b231bbdd0132e9064c2cc7
+  - name: Project documentation with identical icon
+    expect: no_match
+    response:
+      http.title: 'LazyOwn Framework Doc: README.md'
+      http.favicon.sha256: 764c378abaa7d801f88d02f57199f6048042fd23d8b231bbdd0132e9064c2cc7

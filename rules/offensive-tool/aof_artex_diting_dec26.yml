@@ -1,0 +1,47 @@
+title: Offensive Tool - DITING console title
+id: 5d8f204e-d461-4105-869e-bd949eb3ad00
+related:
+  - id: 0ce69e91-baee-4475-81ee-4b8eca1a6c3b
+    type: variant-of
+status: experimental
+description: Detects DITING in the ARTEX family by the exact console and bootstrap titles.
+# ARTEX clone research inspired by Michał Koczwara (@MichalKoczwara).
+references:
+  - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/web/src/config/app-config.ts#L10
+  - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/bootstrap/page.html#L2
+  - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/web/src/app/layout.tsx#L17
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title:
+      - 谛听 DITING — 个人自主渗透助手
+      - 初始化 · DITING
+  condition: selection
+identifies:
+  product: DITING
+  category: offensive-tool
+  family: artex
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: 谛听 DITING — 个人自主渗透助手
+    expect: match
+    response:
+      http.title: 谛听 DITING — 个人自主渗透助手
+  - name: 初始化 · DITING
+    expect: match
+    response:
+      http.title: 初始化 · DITING
+  - name: Another ARTEX family console
+    expect: no_match
+    response:
+      http.title: ARTEX — Autonomous Penetration Testing Console

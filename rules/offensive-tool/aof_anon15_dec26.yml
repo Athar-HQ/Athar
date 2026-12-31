@@ -1,0 +1,42 @@
+title: Offensive Tool - Anonymous V1.5 web console
+id: db1db7aa-f416-48ac-be5c-d2e4444d5e7e
+status: experimental
+description: Detects Anonymous V1.5 by its exact title and a branded marker in the page.
+references:
+  - https://github.com/OneNessQBAI/AnonymousV1.5/blob/9a19033f0c8636049184afeff2b02a08bcbe45e9/web/app/layout.tsx#L6
+  - https://github.com/OneNessQBAI/AnonymousV1.5/blob/9a19033f0c8636049184afeff2b02a08bcbe45e9/web/app/layout.tsx#L8
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: Anonymous V1.5
+    http.body|contains: Autonomous offensive-security agent platform. A Captain plans
+  condition: selection
+identifies:
+  product: Anonymous V1.5
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream console
+    expect: match
+    response:
+      http.title: Anonymous V1.5
+      http.body: Autonomous offensive-security agent platform. A Captain plans
+  - name: Neighboring interface
+    expect: no_match
+    response:
+      http.title: Anonymous
+      http.body: Autonomous offensive-security agent platform. A Captain plans
+  - name: Title without the corroborating artifact
+    expect: no_match
+    response:
+      http.title: Anonymous V1.5

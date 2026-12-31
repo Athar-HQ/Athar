@@ -1,0 +1,35 @@
+title: Offensive Tool - NyxStrike favicon
+id: a7d50f44-ad91-4fc1-80c9-5894394e8262
+status: experimental
+description: Detects NyxStrike frontend assets by the SHA-256 of the complete shipped favicon.
+references:
+  - https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/frontend/dashboard/assets/favicon-CBc3_nbG.ico
+  - https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/frontend/dashboard/index.html#L5
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256: 3a732c79cd0940418257e8cd989d2682069a3cc9d49ebee8bfe906c1fb362d64
+  condition: selection
+identifies:
+  product: NyxStrike
+  category: offensive-tool
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: frontend/dashboard/assets/favicon-CBc3_nbG.ico
+    expect: match
+    response:
+      http.favicon.sha256: 3a732c79cd0940418257e8cd989d2682069a3cc9d49ebee8bfe906c1fb362d64
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: NyxStrike

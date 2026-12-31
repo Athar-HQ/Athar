@@ -1,0 +1,43 @@
+title: C2 - AdaptixC2 error response version
+id: d15dc02f-a84e-4f9d-8862-1aa0d93c7d69
+status: experimental
+description: Detects the AdaptixC2 teamserver default 404 response by its product-specific version header,
+  including deployments that customize the Server header.
+references:
+  - https://github.com/Adaptix-Framework/AdaptixC2/blob/e99535c9ef4642190f7ea125c2983d1611f1a3f3/AdaptixServer/profile.yaml#L31
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.c2
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.status_code: 404
+    http.headers.adaptix-version: v1.2
+  condition: selection
+identifies:
+  product: AdaptixC2
+  category: c2
+  family: adaptixc2
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Profile error response
+    expect: match
+    response:
+      http.status_code: 404
+      http.headers.adaptix-version: v1.2
+  - name: Generic version header
+    expect: no_match
+    response:
+      http.status_code: 404
+      http.headers.version: v1.2
+  - name: Successful unrelated response
+    expect: no_match
+    response:
+      http.status_code: 200
+      http.headers.adaptix-version: v1.2

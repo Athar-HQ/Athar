@@ -1,0 +1,44 @@
+title: Offensive Tool - ARTEX family (prtseek icon) favicon
+id: 6e40cd46-235a-4a85-bda3-770f25381864
+status: experimental
+description: Detects ARTEX family (prtseek icon) frontend assets by the SHA-256 of the complete shipped
+  favicon files.
+# ARTEX clone research inspired by Michał Koczwara (@MichalKoczwara).
+references:
+  - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/web/src/app/favicon.ico
+  - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/web/src/app/icon.png
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256:
+      - a16eb990e9412b3cbb1e29d0999a40171356b42ef4bd1a1f18f983abcc9a356a
+      - e40ae2fc5be99853147d8f23af36eaa3ed00e3efe3ef6da8e3eb936e3dcb53e9
+  condition: selection
+identifies:
+  product: ARTEX family (prtseek icon)
+  category: offensive-tool
+  family: artex
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: web/src/app/favicon.ico
+    expect: match
+    response:
+      http.favicon.sha256: a16eb990e9412b3cbb1e29d0999a40171356b42ef4bd1a1f18f983abcc9a356a
+  - name: web/src/app/icon.png
+    expect: match
+    response:
+      http.favicon.sha256: e40ae2fc5be99853147d8f23af36eaa3ed00e3efe3ef6da8e3eb936e3dcb53e9
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: ARTEX family (prtseek icon)

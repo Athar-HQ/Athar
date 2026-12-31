@@ -1,0 +1,41 @@
+title: Offensive Tool - Cairn console animations
+id: 12bfae93-57f1-4904-b2e6-936c1d6429eb
+status: experimental
+description: Detects Cairn consoles retaining both CSS animation definitions in the served HTML, including
+  rebranded interfaces.
+# Research credit: Spectrum Security, Swarm Chasing.
+references:
+  - https://github.com/oritera/Cairn/blob/8e7e0ea67552383851dfcabfba0c4e9c8d007878/cairn/src/cairn/server/static/index.html#L175
+  - https://github.com/oritera/Cairn/blob/8e7e0ea67552383851dfcabfba0c4e9c8d007878/cairn/src/cairn/server/static/index.html#L190
+  - https://www.spectrum.security/blog/offensive-ai-tools-in-the-wild
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.body|contains|all:
+      - '@keyframes reasonBeaconPulse'
+      - '@keyframes intentChipGlow'
+  condition: selection
+identifies:
+  product: Cairn
+  category: offensive-tool
+  family: cairn
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Console stylesheet
+    expect: match
+    response:
+      http.body: '@keyframes reasonBeaconPulse { } @keyframes intentChipGlow { }'
+  - name: Only one animation copied
+    expect: no_match
+    response:
+      http.body: '@keyframes reasonBeaconPulse { }'

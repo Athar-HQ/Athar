@@ -1,0 +1,35 @@
+title: Offensive Tool - Flounder favicon
+id: a96c37a9-fd85-4432-a420-e6557c78e6aa
+status: experimental
+description: Detects Flounder frontend assets by the SHA-256 of the complete shipped favicon.
+references:
+  - https://github.com/adshao/flounder/blob/6d03197c4f2631df43e7c74f9d10ad72e54ec8fc/src/server/ui/public/favicon.png
+  - https://github.com/adshao/flounder/blob/6d03197c4f2631df43e7c74f9d10ad72e54ec8fc/src/server/ui/index.html#L7
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256: ed50f0f0e256ecb0d6b1f85f08823b059a6acb3282de8dc79d7f86331ead7698
+  condition: selection
+identifies:
+  product: Flounder
+  category: offensive-tool
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: src/server/ui/public/favicon.png
+    expect: match
+    response:
+      http.favicon.sha256: ed50f0f0e256ecb0d6b1f85f08823b059a6acb3282de8dc79d7f86331ead7698
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: Flounder

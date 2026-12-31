@@ -1,0 +1,38 @@
+title: Offensive Tool - ARIA-X Bearer challenge
+id: 261fce6b-123a-40ca-b6cd-9034b4295b0a
+status: experimental
+description: Detects the ARIA-X authentication gate by HTTP 401 and the branded Bearer challenge emitted
+  by its handler.
+references:
+  - https://github.com/01NGVI-QINGYI/ARIA-X/blob/a7fa761fdcfd29c94126e37f83988a144d0b36c1/src/aria_x/server/app.py#L310
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.status_code: 401
+    http.headers.www-authenticate: Bearer realm="ARIA-X"
+  condition: selection
+identifies:
+  product: ARIA-X
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Unauthorized response
+    expect: match
+    response:
+      http.status_code: 401
+      http.headers.www-authenticate: Bearer realm="ARIA-X"
+  - name: Token name in preflight only
+    expect: no_match
+    response:
+      http.status_code: 200
+      http.headers.access-control-allow-headers: X-ARIA-X-Token

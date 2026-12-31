@@ -1,0 +1,42 @@
+title: Offensive Tool - ARIA-X web console
+id: d49d4117-2ae6-44fc-a7ec-da121e78f5f0
+status: experimental
+description: Detects ARIA-X by its exact title and a branded marker in the page.
+references:
+  - https://github.com/01NGVI-QINGYI/ARIA-X/blob/a7fa761fdcfd29c94126e37f83988a144d0b36c1/src/aria_x/web/index.html#L8
+  - https://github.com/01NGVI-QINGYI/ARIA-X/blob/a7fa761fdcfd29c94126e37f83988a144d0b36c1/src/aria_x/web/index.html#L7
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: ARIA-X · Engagement Console
+    http.body|contains: ARIA-X console — autonomous security engagement control plane.
+  condition: selection
+identifies:
+  product: ARIA-X
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream console
+    expect: match
+    response:
+      http.title: ARIA-X · Engagement Console
+      http.body: ARIA-X console — autonomous security engagement control plane.
+  - name: Neighboring interface
+    expect: no_match
+    response:
+      http.title: Engagement Console
+      http.body: ARIA-X console — autonomous security engagement control plane.
+  - name: Title without the corroborating artifact
+    expect: no_match
+    response:
+      http.title: ARIA-X · Engagement Console

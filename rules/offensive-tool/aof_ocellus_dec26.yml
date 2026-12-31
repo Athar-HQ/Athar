@@ -1,0 +1,43 @@
+title: Offensive Tool - Ocellus web console
+id: 25c29df5-0db5-4859-b12d-8ac3fc7ba296
+status: experimental
+description: Detects Ocellus by its exact title and a branded marker in the page.
+references:
+  - https://github.com/yu2u/ocellus/blob/c899f218fe277bfe64e6892ddb7163a41faa3109/apps/web/index.html#L6
+  - https://github.com/yu2u/ocellus/blob/c899f218fe277bfe64e6892ddb7163a41faa3109/apps/web/index.html#L17
+  - https://github.com/ccobcode/ocellus/blob/e31bbf69a342f617c90643fa0235d6bd75fe9895/README.md#L11
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title: Ocellus
+    http.body|contains: '"@ocellus/design": "/plugin-runtime/design.js"'
+  condition: selection
+identifies:
+  product: Ocellus
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream console
+    expect: match
+    response:
+      http.title: Ocellus
+      http.body: '"@ocellus/design": "/plugin-runtime/design.js"'
+  - name: Neighboring interface
+    expect: no_match
+    response:
+      http.title: Ocellus Bridge
+      http.body: '"@ocellus/design": "/plugin-runtime/design.js"'
+  - name: Title without the corroborating artifact
+    expect: no_match
+    response:
+      http.title: Ocellus

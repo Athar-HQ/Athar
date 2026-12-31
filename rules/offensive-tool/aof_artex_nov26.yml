@@ -5,8 +5,15 @@ description: |
   Detects the web console of the ARTEX family, an agentic offensive framework
   deployed under many brand names (ARTEX, AntiFox, NKW, LMTex, MiniHunter,
   SHRIKE, SKARN, GOOGTEX and others), by localized console title suffixes and exact branded titles.
-  The rule extracts the brand preceding the separator.
+  Where the title puts the brand first, the rule extracts it before the separator.
+# ARTEX clone research inspired by Michał Koczwara (@MichalKoczwara).
 references:
+  - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/web/src/config/app-config.ts#L10
+  - https://github.com/bluechips-zhao/DITING/blob/74e3a9852ad174b11cbc9638bd710ac25af64f5f/bootstrap/page.html#L2
+  - https://github.com/Team-intN18-SoybeanSeclab/prtseek/blob/0aa119647d0fa4ea0f601549c413c6f709e1e6a5/web/src/config/app-config.ts#L10
+  - https://github.com/Ernket/CodeScan-Artex/blob/a89b06b8dfce716272f0c124f97f3d8462285d8c/web/src/config/app-config.ts#L10
+  - https://github.com/h121h/ARTIFEX/blob/e5e6cefdf135405c6c0452403022143ec450e82d/web/src/i18n/messages/interface.ts#L5296
+  - https://brandefense.io/odin-research/reports/operation-ledgerswarm-one-operator-s-ai-agent-campaign-against-payments/
   - https://github.com/bdg9412/artex-ko-plus/blob/556495c52ce724f02858b02d0efd61af93dcac1b/web/src/config/app-config.ts
   - https://github.com/khadafigans/Bob-Research-Labs/blob/bde49f228b7a4d8b201388e67434eb8d17e05bf7/web/src/config/app-config.ts
   - https://github.com/jiwoochris/artex-global/blob/06b36d7219244c5e2b6467394f60eca160c785cf/web/src/config/app-config.ts
@@ -14,9 +21,9 @@ references:
   - https://hunt.io/blog/artex-south-korea-bank-infrastructure
   - https://x.com/MalGamy12/status/2115089738403037207
   - https://x.com/SansLimit3/status/2118049610996564345
-author: Gameel Ali (@MalGamy12)
+author: "Gameel Ali (@MalGamy12), @Syndikalist"
 date: 2026-11-24
-modified: 2026-12-12
+modified: 2026-12-30
 tags:
   - attack.resource_development
   - attack.t1588.002
@@ -37,6 +44,14 @@ detection:
         - '自律型ペネトレーションテストコンソール'
         - 'Consola de Pruebas de Penetración Autónomas'
     - http.title:
+        - '谛听 DITING — 个人自主渗透助手'
+        - '初始化 · DITING'
+        - 'prtseek — 研究终端'
+        - 'SCA Audit — 代码审计平台'
+        - 'ARTIFEX — 自主滲透測試主控台'
+        - 'ARTIFEX — Autonomous Penetration Testing Console'
+        - 'ARTEX - Autonomous Red-Team Expert'
+        - 'ARTEX - 攻防安全运营'
         - 'ARTEX — Autonomous Pentest Console'
         - 'AntiFox — Autonomous Pentest Console'
         - 'ARTEX — Autonomous security assessment console'
@@ -54,12 +69,57 @@ identifies:
 extract:
   brand:
     field: http.title
-    regex: '^(?P<brand>.+?)\s*[—–\-:·]\s*(?:Agent Security Workbench$|Autonomous security assessment console|自律型ペネトレーションテスト管理画面|Bảng điều khiển kiểm thử xâm nhập tự động|自主渗透测试控制台|자율 침투 테스트 콘솔|自律型ペネトレーションテストコンソール|(?i:We''re coming to root your server!|攻防安全运营|공격·방어 보안 운영|Autonomous Pentest Console|Consola de Pruebas de Penetración Autónomas|Autonomous Penetration Testing Console|Console de teste de penetração autônomo|Консоль автономного пентеста))'
+    regex: '^(?P<brand>.+?)\s*[—–\-:·]\s*(?:Autonomous Red-Team Expert$|个人自主渗透助手$|研究终端$|代码审计平台$|自主滲透測試主控台$|Agent Security Workbench$|Autonomous security assessment console|自律型ペネトレーションテスト管理画面|Bảng điều khiển kiểm thử xâm nhập tự động|自主渗透测试控制台|자율 침투 테스트 콘솔|自律型ペネトレーションテストコンソール|(?i:We''re coming to root your server!|攻防安全运营|공격·방어 보안 운영|Autonomous Pentest Console|Consola de Pruebas de Penetración Autónomas|Autonomous Penetration Testing Console|Console de teste de penetração autônomo|Консоль автономного пентеста))'
 confidence: high
 falsepositives:
   - Authorised deployments by red teams (the tooling is dual-use)
   - Unrelated products whose title uses the same descriptive phrase
 tests:
+  # Additional fixtures derived from the cited upstream artifacts.
+  - name: 谛听 DITING — 个人自主渗透助手
+    expect: match
+    response:
+      http.title: 谛听 DITING — 个人自主渗透助手
+    extracted:
+      brand: 谛听 DITING
+  - name: 初始化 · DITING
+    expect: match
+    response:
+      http.title: 初始化 · DITING
+  - name: prtseek — 研究终端
+    expect: match
+    response:
+      http.title: prtseek — 研究终端
+    extracted:
+      brand: prtseek
+  - name: SCA Audit — 代码审计平台
+    expect: match
+    response:
+      http.title: SCA Audit — 代码审计平台
+    extracted:
+      brand: SCA Audit
+  - name: ARTIFEX — 自主滲透測試主控台
+    expect: match
+    response:
+      http.title: ARTIFEX — 自主滲透測試主控台
+    extracted:
+      brand: ARTIFEX
+  - name: ARTEX - Autonomous Red-Team Expert
+    expect: match
+    response:
+      http.title: ARTEX - Autonomous Red-Team Expert
+    extracted:
+      brand: ARTEX
+  - name: ARTEX - 攻防安全运营
+    expect: match
+    response:
+      http.title: ARTEX - 攻防安全运营
+    extracted:
+      brand: ARTEX
+  - name: Generic initialized service
+    expect: no_match
+    response:
+      http.title: 初始化
   - name: Bob Research Labs 1 title
     expect: match
     response:

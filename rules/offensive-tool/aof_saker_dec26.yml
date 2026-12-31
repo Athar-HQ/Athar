@@ -1,0 +1,46 @@
+title: Offensive Tool - Saker web console
+id: 498a8686-05bc-4e9b-9665-cd64d653358b
+status: experimental
+description: Detects the Saker interface by the console or wall title together with its branded SVG icon
+  reference.
+references:
+  - https://github.com/kksty/saker/blob/505050e35a34fb924ca7d086ae33c53e372da686/web/index.html#L16
+  - https://github.com/kksty/saker/blob/505050e35a34fb924ca7d086ae33c53e372da686/web/wall/index.html#L8
+  - https://github.com/kksty/saker/blob/505050e35a34fb924ca7d086ae33c53e372da686/web/index.html#L17
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.title:
+      - Saker
+      - Saker 态势大屏
+    http.body|contains: /saker-favicon.svg
+  condition: selection
+identifies:
+  product: Saker
+  category: offensive-tool
+confidence: high
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Console
+    expect: match
+    response:
+      http.title: Saker
+      http.body: /saker-favicon.svg
+  - name: Wall
+    expect: match
+    response:
+      http.title: Saker 态势大屏
+      http.body: /saker-favicon.svg
+  - name: Unrelated Saker page
+    expect: no_match
+    response:
+      http.title: Saker

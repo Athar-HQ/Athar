@@ -1,0 +1,36 @@
+title: Offensive Tool - Red Blade console branding
+id: 3182c329-6b97-4be6-a40f-5e1b68bc5e02
+status: experimental
+description: Detects Red Blade console branding in the page body as documented in Spectrum Security’s
+  published observation.
+# Research credit: Spectrum Security. Positive is a reduced report-derived fixture.
+references:
+  - https://www.spectrum.security/blog/offensive-ai-tools-in-the-wild
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.offensive-tool
+  - aof
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.body|contains: 红刃 · 红队攻击
+  condition: selection
+identifies:
+  product: Red Blade
+  category: offensive-tool
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Reported console wording
+    expect: match
+    response:
+      http.body: 红刃 · 红队攻击
+  - name: Generic red-team page
+    expect: no_match
+    response:
+      http.body: 红队攻击
