@@ -1,0 +1,35 @@
+title: C2 - Covenant favicon
+id: 670ea1cf-7007-41ce-9ac6-8f86f14f0712
+status: experimental
+description: Detects Covenant frontend assets by the SHA-256 of the complete shipped favicon.
+references:
+  - https://github.com/cobbr/Covenant/blob/5decc3ccfab04e6e881ed00c9de649740dac8ad1/Covenant/wwwroot/images/favicon.ico
+  - https://github.com/cobbr/Covenant/blob/5decc3ccfab04e6e881ed00c9de649740dac8ad1/Covenant/Pages/_Host.cshtml#L13
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.c2
+target:
+  protocol: http
+  tls: auto
+detection:
+  selection:
+    http.favicon.sha256: 1637271fc58a48e9b2e725ce12bad3241f55bfd30f43c2f61b702c6b2a9245d0
+  condition: selection
+identifies:
+  product: Covenant
+  category: c2
+  family: covenant
+confidence: medium
+falsepositives:
+  - A mirror, archived page or honeypot that reproduces the matching interface.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Covenant/wwwroot/images/favicon.ico
+    expect: match
+    response:
+      http.favicon.sha256: 1637271fc58a48e9b2e725ce12bad3241f55bfd30f43c2f61b702c6b2a9245d0
+  - name: Similar product title with no matching icon
+    expect: no_match
+    response:
+      http.title: Covenant

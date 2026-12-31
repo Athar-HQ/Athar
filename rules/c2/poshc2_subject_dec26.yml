@@ -1,0 +1,45 @@
+title: C2 - PoshC2 certificate subject
+id: 15184559-5df5-4027-a46a-73d48cc0e7ca
+status: experimental
+description: Detects the PoshC2 certificate defaults by the subject organization Pajfds and organizational
+  unit Jethpro.
+references:
+  - https://github.com/nettitude/PoshC2/blob/44ed6c056bab73c9326e536fa64322c1bbb812fc/poshc2/server/Config.py#L163
+  - https://github.com/nettitude/PoshC2/blob/44ed6c056bab73c9326e536fa64322c1bbb812fc/poshc2/server/Cert.py#L29
+  - https://censys.com/blog/unlocking-the-potential-of-x-509-certificate-data-f0-9f-94-93/
+author: '@Syndikalist'
+date: '2026-12-30'
+tags:
+  - category.c2
+target:
+  protocol: tcp
+  tls: required
+detection:
+  selection:
+    tls.cert.subject.o: Pajfds
+    tls.cert.subject.dn|re: (?:^|,)\s*OU=Jethpro(?:,|$)
+  condition: selection
+identifies:
+  product: PoshC2
+  category: c2
+  family: poshc2
+confidence: high
+falsepositives:
+  - Other services that copy the PoshC2 certificate defaults.
+tests:
+  # Reduced fixtures derived from the cited sources.
+  - name: Upstream subject
+    expect: match
+    response:
+      tls.cert.subject.o: Pajfds
+      tls.cert.subject.dn: CN=P18055077,OU=Jethpro,O=Pajfds,L=Minnetonka,ST=Minnesota,C=US
+  - name: Similar organizational unit
+    expect: no_match
+    response:
+      tls.cert.subject.o: Pajfds
+      tls.cert.subject.dn: CN=P18055077,OU=Jethpro Labs,O=Pajfds,L=Minnetonka,ST=Minnesota,C=US
+  - name: Different organization
+    expect: no_match
+    response:
+      tls.cert.subject.o: Example
+      tls.cert.subject.dn: CN=P18055077,OU=Jethpro,O=Example,L=Minnetonka,ST=Minnesota,C=US
