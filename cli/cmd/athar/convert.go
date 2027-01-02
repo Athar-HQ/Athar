@@ -13,6 +13,7 @@ import (
 
 	"github.com/Athar-HQ/Athar/cli/internal/color"
 	"github.com/Athar-HQ/Athar/cli/internal/convert"
+	"github.com/Athar-HQ/Athar/cli/internal/output"
 )
 
 func cmdConvert(args []string, stdout, stderr io.Writer) int {
@@ -40,7 +41,7 @@ func cmdConvert(args []string, stdout, stderr io.Writer) int {
 		return exitUsage
 	}
 	fail := func(format string, a ...any) int {
-		fmt.Fprintf(stderr, "athar convert: "+format+"\n", a...)
+		fmt.Fprintf(stderr, "athar convert: %s\n", output.PrintableMessage(fmt.Sprintf(format, a...)))
 		return exitUsage
 	}
 	if len(paths) == 0 {
@@ -114,9 +115,9 @@ func cmdConvert(args []string, stdout, stderr io.Writer) int {
 				first = false
 				if res.Template == "" {
 					mark := map[string]string{"nuclei": "#", "nse": "--"}[engine]
-					fmt.Fprintf(stdout, "%s %s: %s, no %s template\n", mark, cr.Rule.Path, res.Fidelity, engine)
+					fmt.Fprintf(stdout, "%s %s: %s, no %s template\n", mark, output.Printable(cr.Rule.Path), res.Fidelity, engine)
 					for _, n := range res.Notes {
-						fmt.Fprintf(stdout, "%s Note: %s\n", mark, n)
+						fmt.Fprintf(stdout, "%s Note: %s\n", mark, output.Printable(n))
 					}
 					continue
 				}
@@ -131,7 +132,7 @@ func cmdConvert(args []string, stdout, stderr io.Writer) int {
 			if i > 0 {
 				fmt.Fprintln(stdout)
 			}
-			fmt.Fprintf(stdout, "%s  %s\n", c.Bold(r.Title), c.Dim(r.Path))
+			fmt.Fprintf(stdout, "%s  %s\n", c.Bold(output.Printable(r.Title)), c.Dim(output.Printable(r.Path)))
 		}
 		for _, engine := range engines {
 			res, err := convert.Convert(r, engine)
@@ -165,10 +166,10 @@ func cmdConvert(args []string, stdout, stderr io.Writer) int {
 				}{r.ID, r.Path, r.Title, res, file})
 				continue
 			}
-			query := res.Query
+			query := output.Printable(res.Query)
 			switch {
 			case file != "":
-				query = file
+				query = output.Printable(file)
 			case res.Template != "":
 				query = c.Dim("template below")
 			case query == "":
@@ -177,7 +178,7 @@ func cmdConvert(args []string, stdout, stderr io.Writer) int {
 			fmt.Fprintf(stdout, "  %s %s %s\n",
 				c.Cyan(fmt.Sprintf("%-8s", engine)), fidelity(c, res.Fidelity), query)
 			for _, n := range res.Notes {
-				fmt.Fprintf(stdout, "  %s %s\n", strings.Repeat(" ", 8+1+12), c.Dim("note: "+n))
+				fmt.Fprintf(stdout, "  %s %s\n", strings.Repeat(" ", 8+1+12), c.Dim("note: "+output.Printable(n)))
 			}
 			if res.Template != "" && file == "" {
 				fmt.Fprintf(stdout, "\n%s\n", strings.TrimRight(res.Template, "\n"))

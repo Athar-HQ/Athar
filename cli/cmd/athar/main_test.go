@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -309,6 +310,63 @@ func TestScanCommand(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(results); !bytes.Contains(b, []byte(`"brand":"NKW"`)) {
 		t.Errorf("results file = %q", b)
+	}
+}
+
+// A rule may be a third party's. No control character in it may reach the
+// terminal, whichever command prints it: not from a field, not through an
+// error or a warning, and not from the name of its file.
+func TestRuleTextIsEscaped(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("<title>Panel</title>"))
+	}))
+	defer srv.Close()
+	target := strings.TrimPrefix(srv.URL, "http://")
+	all := strings.Join(append(append([]string{}, convert.Engines...), convert.Scanners...), ",")
+	name := "\x1b[31mrule.yml"
+	if runtime.GOOS == "windows" { // no control characters in file names there
+		name = "rule.yml"
+	}
+	for what, field := range map[string]string{
+		"a rule that matches": `http.title: Panel`,
+		"a value":             `http.title: "\e[31mvalue"`,
+		"a header name":       `"http.headers.\e[31mname": x`,
+		"a compile error":     `"http.headers.\e[31mname|nope": x`,
+		"a field scan skips":  `tls.jarm: "\e[31mvalue"`,
+	} {
+		file := filepath.Join(t.TempDir(), name)
+		if err := os.WriteFile(file, []byte(`
+title: "\e[31mtitle"
+id: 5b0e7c1d-2a3f-4d6e-8b9a-0c1d2e3f4a5b
+status: experimental
+author: "\e[31mauthor"
+target: { protocol: http }
+detection:
+  selection:
+    `+field+`
+  condition: selection
+identifies: { product: Example, category: web-server }
+confidence: high
+tests:
+  - { name: "\e[31mtest", expect: match, response: { http.title: Other } }
+`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		for _, args := range [][]string{
+			{"verify", file},
+			{"convert", "-t", all, file},
+			{"convert", "-t", "nuclei", file},
+			{"convert", "-t", "nse", file},
+			{"scan", "-r", file, target},
+		} {
+			_, out, errOut := runCLI(args...)
+			if out+errOut == "" {
+				t.Errorf("%s: athar %s printed nothing", what, args[0])
+			}
+			if i := strings.IndexByte(out+errOut, 0x1b); i >= 0 {
+				t.Errorf("%s: athar %s wrote a raw escape: %.80q", what, strings.Join(args[:len(args)-1], " "), (out + errOut)[i:])
+			}
+		}
 	}
 }
 

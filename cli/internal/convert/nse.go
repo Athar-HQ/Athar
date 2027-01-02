@@ -479,19 +479,18 @@ func convertNSE(r *rule.Rule) (Result, error) {
 	}
 	add("condition", cond)
 
-	comment := func(s string) string { return strings.NewReplacer("\r", " ", "\n", " ").Replace(s) }
 	var b strings.Builder
-	fmt.Fprintf(&b, "-- Athar rule data for athar.nse, converted by athar convert from %s", comment(filepath.ToSlash(r.Path)))
+	fmt.Fprintf(&b, "-- Athar rule data for athar.nse, converted by athar convert from %s", commentText(filepath.ToSlash(r.Path)))
 	if r.ID != "" {
-		fmt.Fprintf(&b, " (Athar rule %s)", comment(r.ID))
+		fmt.Fprintf(&b, " (Athar rule %s)", commentText(r.ID))
 	}
 	b.WriteString(".\n")
 	if r.Author != "" {
-		fmt.Fprintf(&b, "-- Rule by %s, licensed under the Detection Rule License 1.1:\n-- %s\n", comment(r.Author), DRLURL)
+		fmt.Fprintf(&b, "-- Rule by %s, licensed under the Detection Rule License 1.1:\n-- %s\n", commentText(r.Author), DRLURL)
 	}
 	fmt.Fprintf(&b, "-- Fidelity: %s\n", res.Fidelity)
 	for _, note := range res.Notes {
-		fmt.Fprintf(&b, "-- Note: %s\n", comment(note))
+		fmt.Fprintf(&b, "-- Note: %s\n", commentText(note))
 	}
 	b.WriteString("return {\n" + strings.Join(entries, "\n") + "\n}\n")
 	res.TemplateID = NSEID(r)
