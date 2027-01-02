@@ -93,10 +93,25 @@ func tokenize(s string) []string {
 	return strings.Fields(s)
 }
 
+// MaxDepth bounds how deeply parentheses and "not" may nest. The parser is
+// recursive, so without a bound a condition such as a million opening
+// parentheses overflows the stack and kills the process.
+const MaxDepth = 64
+
 type parser struct {
 	toks  []string
 	pos   int
 	names []string
+	depth int
+}
+
+// enter records one more level of nesting and fails past MaxDepth.
+func (p *parser) enter() error {
+	p.depth++
+	if p.depth > MaxDepth {
+		return fmt.Errorf("condition nests deeper than %d levels", MaxDepth)
+	}
+	return nil
 }
 
 func (p *parser) peek() string {
@@ -155,6 +170,10 @@ func (p *parser) and() (Node, error) {
 func (p *parser) unary() (Node, error) {
 	if p.peek() == "not" {
 		p.next()
+		if err := p.enter(); err != nil {
+			return nil, err
+		}
+		defer func() { p.depth-- }()
 		x, err := p.unary()
 		if err != nil {
 			return nil, err
@@ -170,6 +189,10 @@ func (p *parser) primary() (Node, error) {
 		return nil, fmt.Errorf("unexpected end of condition")
 	case "(":
 		p.next()
+		if err := p.enter(); err != nil {
+			return nil, err
+		}
+		defer func() { p.depth-- }()
 		x, err := p.or()
 		if err != nil {
 			return nil, err
