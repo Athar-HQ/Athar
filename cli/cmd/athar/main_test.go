@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"net"
@@ -309,6 +310,30 @@ func TestScanCommand(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(results); !bytes.Contains(b, []byte(`"brand":"NKW"`)) {
 		t.Errorf("results file = %q", b)
+	}
+}
+
+// failWriter fails every write, as a file on a full disk does.
+type failWriter struct{}
+
+func (failWriter) Write([]byte) (int, error) { return 0, errors.New("disk full") }
+
+// Results that can't be written must not look like a scan that found nothing.
+func TestScanWriteError(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`<title>Autonomous Penetration Testing Console</title><a href="/function/tasks">`))
+	}))
+	defer srv.Close()
+	fixture := filepath.Join(t.TempDir(), "family.yml")
+	if err := os.WriteFile(fixture, []byte(convertFixture), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, format := range []string{"-json", "-no-color"} {
+		var errOut bytes.Buffer
+		args := []string{"scan", "-r", fixture, format, strings.TrimPrefix(srv.URL, "http://")}
+		if code := run(args, failWriter{}, &errOut); code != exitUsage || !strings.Contains(errOut.String(), "writing results: disk full") {
+			t.Errorf("%s: exit %d, want %d and the write error\n%s", format, code, exitUsage, errOut.String())
+		}
 	}
 }
 
