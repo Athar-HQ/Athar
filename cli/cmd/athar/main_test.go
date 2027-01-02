@@ -313,6 +313,27 @@ func TestScanCommand(t *testing.T) {
 	}
 }
 
+// Repeated and overlapping targets are checked and reported once.
+func TestScanDuplicateTargets(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`<title>NKW — Autonomous Penetration Testing Console</title><a href="/function/tasks">`))
+	}))
+	defer srv.Close()
+	target := strings.TrimPrefix(srv.URL, "http://")
+	host, port, _ := net.SplitHostPort(target)
+
+	code, out, errOut := runCLI("scan", "-r", "../../../rules", "-p", port, target, host, target, host, host+"/32")
+	if code != exitOK {
+		t.Fatalf("exit %d\n%s", code, errOut)
+	}
+	if n := strings.Count(out, "\n"); n != 1 {
+		t.Errorf("%d output lines, want 1:\n%s", n, out)
+	}
+	if want := "1 host, 1 check, 1 open, 1 match"; !strings.Contains(errOut, want) {
+		t.Errorf("stderr misses %q:\n%s", want, errOut)
+	}
+}
+
 // failWriter fails every write, as a file on a full disk does.
 type failWriter struct{}
 
@@ -334,27 +355,6 @@ func TestScanWriteError(t *testing.T) {
 		if code := run(args, failWriter{}, &errOut); code != exitUsage || !strings.Contains(errOut.String(), "writing results: disk full") {
 			t.Errorf("%s: exit %d, want %d and the write error\n%s", format, code, exitUsage, errOut.String())
 		}
-	}
-}
-
-// Repeated and overlapping targets are checked and reported once.
-func TestScanDuplicateTargets(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`<title>NKW — Autonomous Penetration Testing Console</title><a href="/function/tasks">`))
-	}))
-	defer srv.Close()
-	target := strings.TrimPrefix(srv.URL, "http://")
-	host, port, _ := net.SplitHostPort(target)
-
-	code, out, errOut := runCLI("scan", "-r", "../../../rules", "-p", port, target, host, target, host, host+"/32")
-	if code != exitOK {
-		t.Fatalf("exit %d\n%s", code, errOut)
-	}
-	if n := strings.Count(out, "\n"); n != 1 {
-		t.Errorf("%d output lines, want 1:\n%s", n, out)
-	}
-	if want := "1 host, 1 check, 1 open, 1 match"; !strings.Contains(errOut, want) {
-		t.Errorf("stderr misses %q:\n%s", want, errOut)
 	}
 }
 
