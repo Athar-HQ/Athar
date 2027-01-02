@@ -665,10 +665,11 @@ func reBraces(re string) string {
 	return b.String()
 }
 
-// yamlComment makes s safe in a # comment. A line break would end the
-// comment and leave the rest of s as YAML, and a YAML file can't hold other
-// control characters.
-func yamlComment(s string) string {
+// commentText makes s safe in a one-line comment of a template or a Lua
+// file. A line break would end the comment and leave the rest of s as YAML or
+// Lua. Other control characters can't be in a YAML file, and would reach the
+// terminal when athar convert prints the file there.
+func commentText(s string) string {
 	return strings.TrimSpace(strings.Map(func(r rune) rune {
 		if unicode.IsControl(r) || r == 0x2028 || r == 0x2029 { // line and paragraph separator
 			return ' '
@@ -971,17 +972,17 @@ func convertNuclei(r *rule.Rule) (Result, error) {
 	}
 	enc.Close()
 	var head strings.Builder
-	fmt.Fprintf(&head, "# Converted by athar convert from %s", yamlComment(filepath.ToSlash(r.Path)))
+	fmt.Fprintf(&head, "# Converted by athar convert from %s", commentText(filepath.ToSlash(r.Path)))
 	if r.ID != "" {
-		fmt.Fprintf(&head, " (Athar rule %s)", yamlComment(r.ID))
+		fmt.Fprintf(&head, " (Athar rule %s)", commentText(r.ID))
 	}
 	head.WriteString(".\n")
 	if r.Author != "" {
-		fmt.Fprintf(&head, "# Rule by %s, licensed under the Detection Rule License 1.1:\n# %s\n", yamlComment(r.Author), DRLURL)
+		fmt.Fprintf(&head, "# Rule by %s, licensed under the Detection Rule License 1.1:\n# %s\n", commentText(r.Author), DRLURL)
 	}
 	fmt.Fprintf(&head, "# Fidelity: %s\n", res.Fidelity)
 	for _, note := range res.Notes {
-		fmt.Fprintf(&head, "# Note: %s\n", yamlComment(note))
+		fmt.Fprintf(&head, "# Note: %s\n", commentText(note))
 	}
 	res.TemplateID = t.ID
 	res.Template = head.String() + body.String()

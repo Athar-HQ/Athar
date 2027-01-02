@@ -86,6 +86,38 @@ func TestTextEscapesExtracted(t *testing.T) {
 	}
 }
 
+// Title, category and author come from the rule, which may be a third
+// party's. They are escaped like extracted values.
+func TestTextEscapesRuleText(t *testing.T) {
+	r := argos
+	r.Extracted = nil
+	r.Title = "Fake\x1b]8;;http://x\x07link\u202e"
+	r.Category = "a\nb"
+	r.Author = "\x1b[2Jme"
+	var buf bytes.Buffer
+	if err := NewText(&buf, color.New(false)).Write(r); err != nil {
+		t.Fatal(err)
+	}
+	want := `144.202.110.94:443 (tls)  Fake\x1b]8;;http://x\x07link\u202e  [a\nb] [high]  by \x1b[2Jme` + "\n"
+	if buf.String() != want {
+		t.Errorf("got  %q\nwant %q", buf.String(), want)
+	}
+}
+
+// A message keeps its own line breaks, but a line can't start at the margin,
+// where it would read as another message.
+func TestPrintableMessage(t *testing.T) {
+	for in, want := range map[string]string{
+		"x.yml: no title": "x.yml: no title",
+		"x.yml: yaml: unmarshal errors:\n  line 3: cannot unmarshal !!seq into string": "x.yml: yaml: unmarshal errors:\n      line 3: cannot unmarshal !!seq into string",
+		"unknown field a\x1b[2J\nwarning: forged\r":                                    "unknown field a\\x1b[2J\n    warning: forged\\r",
+	} {
+		if got := PrintableMessage(in); got != want {
+			t.Errorf("PrintableMessage(%q)\n got %q\nwant %q", in, got, want)
+		}
+	}
+}
+
 func TestTextColors(t *testing.T) {
 	var buf bytes.Buffer
 	NewText(&buf, color.New(true)).Write(argos)

@@ -64,7 +64,7 @@ func cmdScan(args []string, stdout, stderr io.Writer) int {
 		return exitUsage
 	}
 	fail := func(format string, a ...any) int {
-		fmt.Fprintf(stderr, "athar scan: "+format+"\n", a...)
+		fmt.Fprintf(stderr, "athar scan: %s\n", output.PrintableMessage(fmt.Sprintf(format, a...)))
 		return exitUsage
 	}
 
@@ -157,7 +157,7 @@ func cmdScan(args []string, stdout, stderr io.Writer) int {
 	}
 	s := scan.New(compiled, opts)
 	for _, w := range s.Warnings() {
-		fmt.Fprintln(stderr, ce.Yellow("warning:"), w)
+		fmt.Fprintln(stderr, ce.Yellow("warning:"), output.PrintableMessage(w))
 	}
 
 	var sink output.Sink = output.NewText(out, color.For(out, *noColor))
@@ -169,7 +169,7 @@ func cmdScan(args []string, stdout, stderr io.Writer) int {
 	defer stop()
 	targets, unresolved := s.Resolve(ctx, targets)
 	for _, w := range unresolved {
-		fmt.Fprintln(stderr, ce.Yellow("warning:"), w)
+		fmt.Fprintln(stderr, ce.Yellow("warning:"), output.PrintableMessage(w))
 	}
 	if len(targets) == 0 {
 		return fail("no target resolves; nothing scanned")
