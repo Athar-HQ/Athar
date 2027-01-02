@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -649,5 +650,25 @@ func TestLogSilentPort(t *testing.T) {
 	want := "open " + silent + " no response (tried TLS, HTTP)\nopen " + web + " http 200 \"Login\"\n"
 	if log.String() != want {
 		t.Errorf("log:\n got %q\nwant %q", log.String(), want)
+	}
+}
+
+type failingWriter struct{}
+
+func (failingWriter) Write([]byte) (int, error) { return 0, errors.New("disk full") }
+
+// A record that can't be written is not counted, and the error is returned
+// so that athar scan can exit non-zero instead of reporting success.
+func TestWriteErrorIsReported(t *testing.T) {
+	srv := httptest.NewServer(page("NKW — Autonomous Penetration Testing Console"))
+	defer srv.Close()
+	u, _ := url.Parse(srv.URL)
+	tg, err := probe.ParseTarget(u.Host)
+	if err != nil {
+		t.Fatal(err)
+	}
+	st := New(repoRules(t), opts()).Run(context.Background(), []probe.Target{tg}, output.NewJSON(failingWriter{}))
+	if st.Open != 1 || st.Matches != 0 || st.WriteErr == nil || !strings.Contains(st.WriteErr.Error(), "disk full") {
+		t.Errorf("stats = %+v", st)
 	}
 }
